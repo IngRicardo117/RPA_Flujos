@@ -1,0 +1,233 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Procesa_Compensaciones" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Cfg" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="In_Ruta_Logs" Type="InArgument(x:String)" />
+    <x:Property Name="In_Region" Type="InArgument(x:String)" />
+    <x:Property Name="In_Fecha_ejecucion" Type="InArgument(s:DateTime)" />
+    <x:Property Name="In_Dt_Bancos" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_Dt_Centros" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_Ruta_Plantillas" Type="InArgument(x:String)" />
+    <x:Property Name="Out_Business_Rule_Exception" Type="OutArgument(ui:BusinessRuleException)" />
+    <x:Property Name="In_Ruta_Temp" Type="InArgument(x:String)" />
+    <x:Property Name="In_Nombre_Archivo" Type="InArgument(x:String)" />
+    <x:Property Name="In_CarpetaDeLaRegion" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Procesa_Compensaciones.In_Region>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones.In_Region>
+  <this:Procesa_Compensaciones.In_Fecha_ejecucion>
+    <InArgument x:TypeArguments="s:DateTime" />
+  </this:Procesa_Compensaciones.In_Fecha_ejecucion>
+  <this:Procesa_Compensaciones.In_Dt_Bancos>
+    <InArgument x:TypeArguments="sd:DataTable" />
+  </this:Procesa_Compensaciones.In_Dt_Bancos>
+  <this:Procesa_Compensaciones.In_Dt_Centros>
+    <InArgument x:TypeArguments="sd:DataTable" />
+  </this:Procesa_Compensaciones.In_Dt_Centros>
+  <this:Procesa_Compensaciones.In_Ruta_Plantillas>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones.In_Ruta_Plantillas>
+  <this:Procesa_Compensaciones.In_Ruta_Temp>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones.In_Ruta_Temp>
+  <this:Procesa_Compensaciones.In_Nombre_Archivo>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones.In_Nombre_Archivo>
+  <this:Procesa_Compensaciones.In_CarpetaDeLaRegion>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones.In_CarpetaDeLaRegion>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1152,1178</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Procesa_Compensaciones_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="60">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="58">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Procesa_Compensaciones" sap:VirtualizedContainerService.HintSize="462,1113" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:Comment sap:VirtualizedContainerService.HintSize="400,248" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// El desarrollo se divide en ventanas &#xA;&#xA;---1er ventana--- &#xA;&#xA;*Sociedad  &#xA;*Fecha contabilización &#xA;*Fecha de documento &#xA;*Texto de compensación &#xA;*Moneda &#xA;*Periodo&#xA;&#xA;---2da ventana---&#xA;&#xA;*Sociedad&#xA;*Cuenta&#xA;*Clase" />
+    <Sequence DisplayName="Copia archivo en caso de ejecución doble al mismo dia " sap:VirtualizedContainerService.HintSize="400,81" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:Boolean" Name="Archivo_Existe" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:PathExists Resource="{x:Null}" DisplayName="Path Exists" Exists="[Archivo_Existe]" sap:VirtualizedContainerService.HintSize="846,118.666666666667" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[In_CarpetaDeLaRegion+In_Nombre_Archivo]" PathType="File">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:PathExists>
+      <If Condition="[Archivo_Existe]" sap:VirtualizedContainerService.HintSize="846,250" sap2010:WorkflowViewState.IdRef="If_1">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <Sequence DisplayName="Copia el archivo de historial" sap:VirtualizedContainerService.HintSize="400,84.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:CopyFile ContinueOnError="{x:Null}" Destination="[In_Ruta_Temp+In_Nombre_Archivo]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="338,158" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True" Path="[In_CarpetaDeLaRegion+In_Nombre_Archivo]" />
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Copia el archivo de la carpeta plantillas" sap:VirtualizedContainerService.HintSize="400,84.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:CopyFile ContinueOnError="{x:Null}" Destination="[In_Ruta_Temp+In_Nombre_Archivo]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="338,158" sap2010:WorkflowViewState.IdRef="CopyFile_2" Overwrite="True" Path="[In_Ruta_Plantillas+&quot;Plantilla_Compensaciones.xlsx&quot;]" />
+          </Sequence>
+        </If.Else>
+      </If>
+    </Sequence>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[In_Cfg(&quot;Asset_Name_SAP&quot;)]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Actividad de ingreso a SAP, accede al ambiente del argumento y a la transacción indicada" DisplayName="Login_SAP F-51.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="400,155" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Login_SAP.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">
+          <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="In_Cfg" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">
+          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Logs" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP">
+          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Transaccion_SAP_F51&quot;)" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Asset_Ingreso_SAP">
+          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Asset_Name_SAP&quot;)+In_Region" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ambiente_SAP">
+          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Ambiente_SAP&quot;)" />
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_estado">
+          <Literal x:TypeArguments="x:String" xml:space="preserve">Procesamiento F-51: </Literal>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Carpeta_Orchestrator">
+          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Carpeta_Orchestrator_&quot;+In_Region)" />
+        </InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Ingresa_F51.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="400,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Ingresa_F51.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Region">[In_Region]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="In_Fecha_ejecucion">[In_Fecha_ejecucion]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+        <InArgument x:TypeArguments="ui:BusinessRuleException" x:Key="Out_Business_Rule_Exception">[Out_Business_Rule_Exception]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Ingresa_Datos_F51_Tratar_PAs.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="400,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Ingresa_Datos_F51_Tratar_PAs.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Bancos">[In_Dt_Bancos]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Centros">[In_Dt_Centros]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">[In_Ruta_Plantillas]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Hoja_Plantilla_Combinaciones">[In_Cfg("Hoja_Plantilla_Combinaciones")]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="In_Fecha_ejecucion">[In_Fecha_ejecucion]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Region">[In_Region]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Hoja_Layout_Compensaciones">[In_Cfg("Hoja_Layout_Compensacion")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+        <InArgument x:TypeArguments="ui:BusinessRuleException" x:Key="Out_Business_Rule_Exception">[Out_Business_Rule_Exception]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_estado" xml:space="preserve">Procesamiento F-51: </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Archivo_Compensaciones">[In_Ruta_Temp+In_Nombre_Archivo]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP">[In_Cfg("Transaccion_SAP_F51")]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">[In_Cfg]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Archivo_Combinaciones_Python">[In_Ruta_Plantillas+In_Cfg("Archivo_Combinaciones_Python")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Aplicativo_Python">[In_Cfg("Ruta_Instalacion_Python_"+In_Region)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Ruta_Temp">[In_Ruta_Temp]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_CarpetaDeLaRegion">[In_CarpetaDeLaRegion]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="In_Fecha_Limite_Inferior_Filtrado_F51">[date.now.AddDays(-Convert.ToInt32(In_Cfg("Dias_Filtrado_F51_"+In_Region)))]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

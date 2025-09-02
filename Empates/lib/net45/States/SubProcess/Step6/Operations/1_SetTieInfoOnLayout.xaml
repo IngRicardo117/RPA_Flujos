@@ -1,0 +1,1348 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="_1_SetTieInfoOnLayout" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:atcc="clr-namespace:Apptividad.Telcel.Core.CustomActivities;assembly=Apptividad.Telcel.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InWorkDirectory" Type="InArgument(x:String)" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="OutEmpatesLayoutFilePathList" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InBankParamsDT" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InPreviousWorkDay" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1776,6224</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>_1_SetTieInfoOnLayout_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="24">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="28">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Este flujo de trabajo está dividido en tres partes:&#xA;1. Se obtiene la información del archivo de SAP.&#xA;2. Se inserta la información obtenida en la plantilla de trabajo.&#xA;3. Se identifican las transacciones que se concilian y las que no para posteriormente insertarlas en la plantilla." DisplayName="SetTieInfoOnLayout" sap:VirtualizedContainerService.HintSize="1786,6159" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vEmpatesFilePathList" />
+      <Variable x:TypeArguments="sd:DataTable" Name="vSapTransactionsDT" />
+      <Variable x:TypeArguments="x:String" Name="vPathFileLayoutEmpatesUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetParametrosUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetConciliarUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetTempWorkUDC" />
+      <Variable x:TypeArguments="x:String" Name="vDefaultCellWriteUDC" />
+      <Variable x:TypeArguments="x:String" Name="vCellNameEmpatesTwDateUDC" />
+      <Variable x:TypeArguments="sd:DataTable" Name="vToExcelResultDT" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="Lista_Provisional" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Se obtienen los archivos de conciliación manual exportados por SAP" DisplayName="Invocar Workflow GetFilesByBanks" sap:VirtualizedContainerService.HintSize="1724,130" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="States/Utils/GetFilesByBanks.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InWorkDirectory">[InWorkDirectory]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InFileFormatUDC">OUTPUT_SAP_EMPATES_FORMAT</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InFileDescription">PARTIDAS ABIERTAS PARA CONCILIACIÓN MANUAL SAP</InArgument>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutFilePathList">[vEmpatesFilePathList]</OutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="InBankParamsDT">[InBankParamsDT]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Verify Error of GetFilesByBanks" sap:VirtualizedContainerService.HintSize="1724,5806" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="1688,5618" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Default="NO EXISTEN ARCHIVOS PARA PROCESAR EMPATES RESULTANTES DEL STEP 5 EN EL DIRECTORIO DE TRABAJO, PENDIENTE PARA PROCESAR POR EL ROBOT." Name="MSG_NO_EMPATES_FILE_TO_PROC" />
+            <Variable x:TypeArguments="x:Boolean" Name="vInputFilePathHasElements" />
+            <Variable x:TypeArguments="x:Boolean" Name="vEmpatesFilePathListHasElements" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Obtiene bandera para determinar si la lista de archivos de entrada por región, contiene elementos para procesar." sap:VirtualizedContainerService.HintSize="1626,112" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_1" InObjectList="[vEmpatesFilePathList]" OutIsListHasElements="[vEmpatesFilePathListHasElements]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </au:ValidateListHasElements>
+          <If sap2010:Annotation.AnnotationText="Se valida si la lista de archivos de empates por región, contiene elementos para procesar." Condition="[vEmpatesFilePathListHasElements]" DisplayName="Verify if path list has elements" sap:VirtualizedContainerService.HintSize="1626,5355" sap2010:WorkflowViewState.IdRef="If_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="1319,5165" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Convertir cada archivo de texto a Excel" DisplayName="For Each Empates Source File" sap:VirtualizedContainerService.HintSize="1257,4962" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[vEmpatesFilePathList.Keys.ToArray]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:String" Name="vRegion" />
+                      </ActivityAction.Argument>
+                      <Sequence sap2010:Annotation.AnnotationText="Se procesa cada archivo de texto exportado desde SAP y se lo convierte a Excel para poder continuar con el procesamiento por parte del robot" DisplayName="Process Empates Source FIle" sap:VirtualizedContainerService.HintSize="1152,4796" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Name="vEmpatesFilePath" />
+                          <Variable x:TypeArguments="x:String" Name="vErrorMessage" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Assign vErrorMessage" sap:VirtualizedContainerService.HintSize="1090,61" sap2010:WorkflowViewState.IdRef="Assign_16">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Assign vEmpatesFilePath" sap:VirtualizedContainerService.HintSize="1090,61" sap2010:WorkflowViewState.IdRef="Assign_14">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vEmpatesFilePath]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[vEmpatesFilePathList(vRegion)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <If sap2010:Annotation.AnnotationText="Se realiza conversión de TXT a Excel" Condition="[vEmpatesFilePath.ToUpperInvariant.EndsWith(&quot;TXT&quot;)]" DisplayName="Verify if document requires conversion TXT-XLSX" sap:VirtualizedContainerService.HintSize="1090,4452" sap2010:WorkflowViewState.IdRef="If_13">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence sap:VirtualizedContainerService.HintSize="1054,4233" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                              <Sequence.Variables>
+                                <Variable x:TypeArguments="x:String" Name="vTextContent" />
+                              </Sequence.Variables>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="992,92" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Trace" Message="[String.Format(&quot;TXT to XLSX conversion started for file {0}&quot;, vEmpatesFilePath)]" />
+                              <Assign sap:VirtualizedContainerService.HintSize="992,60" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="scg:List(x:String)">[Lista_Provisional]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of string)]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Assign vTextContent" sap:VirtualizedContainerService.HintSize="992,60" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vTextContent]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[File.ReadAllText(vEmpatesFilePath).Replace("""", String.Empty)]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Sequence sap2010:Annotation.AnnotationText="12/04/2022: Se añadio para sustituir la apptividad, ya que esta fallaba al no lograr adaptarse a la descarga del txt de SAP" DisplayName="TXTaEXCEL" sap:VirtualizedContainerService.HintSize="992,3039" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                <Sequence.Variables>
+                                  <Variable x:TypeArguments="s:String[]" Name="FilasDelArchivo" />
+                                  <Variable x:TypeArguments="x:String" Name="rutaArchivo" />
+                                  <Variable x:TypeArguments="s:String[]" Name="camposDeLaFila" />
+                                  <Variable x:TypeArguments="x:String" Name="resultado" />
+                                  <Variable x:TypeArguments="sd:DataTable" Name="DT_Result" />
+                                  <Variable x:TypeArguments="x:Int32" Name="Contador" />
+                                  <Variable x:TypeArguments="sd:DataTable" Name="Dt_Provisional" />
+                                  <Variable x:TypeArguments="s:String[]" Name="Array_Provisional" />
+                                </Sequence.Variables>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign DisplayName="Obtiene cada fila del archivo .txt" sap:VirtualizedContainerService.HintSize="950,60" sap2010:WorkflowViewState.IdRef="Assign_20">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="s:String[]">[FilasDelArchivo]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="s:String[]">[File.ReadAllLines(vEmpatesFilePath)]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Por cada fila..." sap:VirtualizedContainerService.HintSize="950,1860" sap2010:WorkflowViewState.IdRef="ForEach`1_4" Values="[FilasDelArchivo]">
+                                  <ui:ForEach.Body>
+                                    <ActivityAction x:TypeArguments="x:String">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="x:String" Name="fila" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="...separa en campos para validar que contenga los 12 campos requeridos del layout" sap:VirtualizedContainerService.HintSize="914,1725" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Assign DisplayName="Quita espacios en los extremos de la fila" sap:VirtualizedContainerService.HintSize="872,60" sap2010:WorkflowViewState.IdRef="Assign_21">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[fila]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[fila.Trim]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Remplaza tabulaciones por Pipes" sap:VirtualizedContainerService.HintSize="872,60" sap2010:WorkflowViewState.IdRef="Assign_22">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[fila]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[fila.Replace(vbTab,"|")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Reemplaza doble pipe por un solo" sap:VirtualizedContainerService.HintSize="872,60" sap2010:WorkflowViewState.IdRef="Assign_23">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[fila]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[fila.Replace("||","|")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Vacia cadena resultado" sap:VirtualizedContainerService.HintSize="872,60" sap2010:WorkflowViewState.IdRef="Assign_24">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[resultado]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">
+                                              <Literal x:TypeArguments="x:String" Value="" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <If Condition="[fila=&quot;&quot; Or fila.StartsWith(&quot;Cta.mayor&quot;) Or fila.StartsWith(&quot;Sociedad&quot;) Or fila.StartsWith(&quot;Ledger&quot;) Or fila.StartsWith(&quot;Lib.mayor&quot;) Or fila.StartsWith(&quot;*&quot;)]" DisplayName="Si la fila esta vacia o no corresponde a las cabeceras de las tablas..." sap:VirtualizedContainerService.HintSize="872,1233" sap2010:WorkflowViewState.IdRef="If_15">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <If.Then>
+                                            <ui:Continue sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Continue_2" />
+                                          </If.Then>
+                                          <If.Else>
+                                            <Sequence DisplayName="... separa la fila en campos según los pipes" sap:VirtualizedContainerService.HintSize="627,1083" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <Assign DisplayName="Concatena los 10 rimeros campos con los 2 ultimos" sap:VirtualizedContainerService.HintSize="585,60" sap2010:WorkflowViewState.IdRef="Assign_25">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[fila]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">[fila.Substring(0,fila.LastIndexOf("|")).ToString+"|"+fila.Substring(fila.LastIndexOf("|"))]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Separa la fila en campos" sap:VirtualizedContainerService.HintSize="585,60" sap2010:WorkflowViewState.IdRef="Assign_26">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="s:String[]">[camposDeLaFila]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="s:String[]">[Split(fila,"|")]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <If Condition="[camposDeLaFila.Count = 12]" DisplayName="Si al separar el registro, se generan 12 campos..." sap:VirtualizedContainerService.HintSize="585,537" sap2010:WorkflowViewState.IdRef="If_16">
+                                                <If.Then>
+                                                  <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Por cada campo de la fila..." sap:VirtualizedContainerService.HintSize="340,387" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[camposDeLaFila]">
+                                                    <ui:ForEach.Body>
+                                                      <ActivityAction x:TypeArguments="x:String">
+                                                        <ActivityAction.Argument>
+                                                          <DelegateInArgument x:TypeArguments="x:String" Name="campo" />
+                                                        </ActivityAction.Argument>
+                                                        <Sequence DisplayName="...concatena en var 'resultado'" sap:VirtualizedContainerService.HintSize="304,252" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                          <Assign DisplayName="Quita espacios en la cadena del campo" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_27">
+                                                            <Assign.To>
+                                                              <OutArgument x:TypeArguments="x:String">[campo]</OutArgument>
+                                                            </Assign.To>
+                                                            <Assign.Value>
+                                                              <InArgument x:TypeArguments="x:String">[campo.Trim]</InArgument>
+                                                            </Assign.Value>
+                                                          </Assign>
+                                                          <Assign DisplayName="Concatena el resultado" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_28">
+                                                            <Assign.To>
+                                                              <OutArgument x:TypeArguments="x:String">[resultado]</OutArgument>
+                                                            </Assign.To>
+                                                            <Assign.Value>
+                                                              <InArgument x:TypeArguments="x:String">[resultado+campo+"|"]</InArgument>
+                                                            </Assign.Value>
+                                                          </Assign>
+                                                        </Sequence>
+                                                      </ActivityAction>
+                                                    </ui:ForEach.Body>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:ForEach>
+                                                </If.Then>
+                                                <If.Else>
+                                                  <ui:Continue sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Continue_1" />
+                                                </If.Else>
+                                              </If>
+                                              <Assign DisplayName="Remueve el último Pipe (columna)" sap:VirtualizedContainerService.HintSize="585,60" sap2010:WorkflowViewState.IdRef="Assign_31">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[resultado]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">[resultado.Remove(resultado.Count-1)]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <AddToCollection x:TypeArguments="x:String" Collection="[Lista_Provisional]" DisplayName="Add To Collection" sap:VirtualizedContainerService.HintSize="585,22" sap2010:WorkflowViewState.IdRef="AddToCollection`1_1" Item="[resultado]" />
+                                              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="585,52" sap2010:WorkflowViewState.IdRef="CommentOut_7">
+                                                <ui:CommentOut.Body>
+                                                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,226" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <ui:AppendLine DisplayName="Agrega el resultado de la concatención al un .csv" FileName="[vEmpatesFilePath.Replace(&quot;.txt&quot;,&quot;.csv&quot;)]" sap:VirtualizedContainerService.HintSize="334,134" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[resultado]">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                    </ui:AppendLine>
+                                                  </Sequence>
+                                                </ui:CommentOut.Body>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </ui:CommentOut>
+                                            </Sequence>
+                                          </If.Else>
+                                        </If>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:ForEach.Body>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:ForEach>
+                                <ui:BuildDataTable DataTable="[Dt_Provisional]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="950,59" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Column1&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column2&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column3&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column4&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column5&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column6&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column7&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column8&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column9&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column10&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column11&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Column12&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+                                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="950,349" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[Lista_Provisional]">
+                                  <ui:ForEach.Body>
+                                    <ActivityAction x:TypeArguments="x:String">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="x:String" Name="item" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="304,214" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_37">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="s:String[]">[Array_Provisional]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="s:String[]">[Split(item,"|")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{Array_Provisional(0).ToString,Array_Provisional(1).ToString,Array_Provisional(2).ToString,Array_Provisional(3).ToString,Array_Provisional(4).ToString,Array_Provisional(5).ToString,Array_Provisional(6).ToString,Array_Provisional(7).ToString,Array_Provisional(8).ToString,Array_Provisional(9).ToString,Array_Provisional(10).ToString,Array_Provisional(11).ToString}]" DataTable="[Dt_Provisional]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:ForEach.Body>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:ForEach>
+                                <Assign sap:VirtualizedContainerService.HintSize="950,60" sap2010:WorkflowViewState.IdRef="Assign_36">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="sd:DataTable">[vToExcelResultDT]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="sd:DataTable">[Dt_Provisional]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="950,52" sap2010:WorkflowViewState.IdRef="CommentOut_9">
+                                  <ui:CommentOut.Body>
+                                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,247" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:WriteCsvFile Encoding="{x:Null}" AddHeaders="False" DataTable="[Dt_Provisional]" Delimitator="Comma" DisplayName="Write CSV" FilePath="[vEmpatesFilePath.Replace(&quot;.txt&quot;,&quot;.csv&quot;)]" sap:VirtualizedContainerService.HintSize="334,155" sap2010:WorkflowViewState.IdRef="WriteCsvFile_1" />
+                                    </Sequence>
+                                  </ui:CommentOut.Body>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:CommentOut>
+                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="950,52" sap2010:WorkflowViewState.IdRef="CommentOut_8">
+                                  <ui:CommentOut.Body>
+                                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,226" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:AppendCsvFile Encoding="{x:Null}" DataTable="[Dt_Provisional]" Delimitator="Comma" DisplayName="Append to CSV" FilePath="[vEmpatesFilePath.Replace(&quot;.txt&quot;,&quot;.csv&quot;)]" sap:VirtualizedContainerService.HintSize="334,134" sap2010:WorkflowViewState.IdRef="AppendCsvFile_2" />
+                                    </Sequence>
+                                  </ui:CommentOut.Body>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:CommentOut>
+                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="950,52" sap2010:WorkflowViewState.IdRef="CommentOut_10">
+                                  <ui:CommentOut.Body>
+                                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,247" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:ReadCsvFile Encoding="{x:Null}" DataTable="[vToExcelResultDT]" Delimitator="Pipe" DisplayName="Lee el CSV resultante" FilePath="[vEmpatesFilePath.Replace(&quot;.txt&quot;,&quot;.csv&quot;)]" sap:VirtualizedContainerService.HintSize="334,155" sap2010:WorkflowViewState.IdRef="ReadCsvFile_1" IncludeColumnNames="False" />
+                                    </Sequence>
+                                  </ui:CommentOut.Body>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:CommentOut>
+                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="950,52" sap2010:WorkflowViewState.IdRef="CommentOut_11">
+                                  <ui:CommentOut.Body>
+                                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="242,114" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:Delete ContinueOnError="{x:Null}" DisplayName="Borra el archivo CSV" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Delete_1" Path="[vEmpatesFilePath.Replace(&quot;.txt&quot;,&quot;.csv&quot;)]" />
+                                    </Sequence>
+                                  </ui:CommentOut.Body>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:CommentOut>
+                              </Sequence>
+                              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="992,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                                <ui:CommentOut.Body>
+                                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="242,190" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <atcc:TextToDTMaxColumns InQtySkipLines="{x:Null}" InTextPath="{x:Null}" sap2010:Annotation.AnnotationText="Se formatean las líneas del archivo de texto para obtener un datatable que pueda convertirse a un archivo Excel" DisplayName="Text to DT max columns" sap:VirtualizedContainerService.HintSize="200,98" sap2010:WorkflowViewState.IdRef="TextToDTMaxColumns_1" InSeparator="[vBTab]" InTextContent="[vTextContent]" OutDTResult="[vToExcelResultDT]" OutErrorMessage="[vErrorMessage]">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </atcc:TextToDTMaxColumns>
+                                  </Sequence>
+                                </ui:CommentOut.Body>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:CommentOut>
+                              <If Condition="[String.IsNullOrEmpty(vErrorMessage)]" DisplayName="Verify vErrorMessage" sap:VirtualizedContainerService.HintSize="992,619" sap2010:WorkflowViewState.IdRef="If_11">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <If.Then>
+                                  <Sequence sap:VirtualizedContainerService.HintSize="400,460" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign DisplayName="Replace Empates File on List " sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vEmpatesFilePathList(vRegion)]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vEmpatesFilePath.Replace(Path.GetExtension(vEmpatesFilePath), ".xlsx")]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:WriteRange AddHeaders="False" DataTable="[vToExcelResultDT]" DisplayName="Write Range Result Data" sap:VirtualizedContainerService.HintSize="338,116" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Sheet1" StartingCell="A1" WorkbookPath="[vEmpatesFilePathList(vRegion)]" />
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,92" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Trace" Message="[String.Format(&quot;TXT to XLSX conversion finished for file {0}. Output file Path: {1}&quot;, vEmpatesFilePath, vEmpatesFilePathList(vRegion))]" />
+                                  </Sequence>
+                                </If.Then>
+                                <If.Else>
+                                  <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="En caso de error, se continúa con la siguiente iteración" DisplayName="Invoke Workflow Acummulate error" sap:VirtualizedContainerService.HintSize="334,119" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="States\Utils\AcumulateLines.xaml">
+                                    <ui:InvokeWorkflowFile.Arguments>
+                                      <InArgument x:TypeArguments="x:String" x:Key="InCurrentText">[OutErrorMessage]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="InNewText">[String.Format("ERROR EN LA CONVERSIÓN DEL ARCHIVO EN LA RUTA {0} A UN DATATABLE PARA SU POSTERIOR PASO A EXCEL. POR FAVOR, REVISE LA EXCEPCIÓN INTERNA PARA MAYOR DETALLE: {1}", vEmpatesFilePath, vErrorMessage)]</InArgument>
+                                      <OutArgument x:TypeArguments="x:String" x:Key="OutResult">[OutErrorMessage]</OutArgument>
+                                    </ui:InvokeWorkflowFile.Arguments>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </ui:InvokeWorkflowFile>
+                                </If.Else>
+                              </If>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:ForEach>
+                <If Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify Error Message after Excel Conversion" sap:VirtualizedContainerService.HintSize="1257,52" sap2010:WorkflowViewState.IdRef="If_12">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence DisplayName="Empates Layout Processing" sap:VirtualizedContainerService.HintSize="749,1632" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="x:String" Name="vCellNameEmpatesLimiteInferiorUDC" />
+                        <Variable x:TypeArguments="x:String" Name="vCellNameEmpatesLimiteSuperiorUDC" />
+                        <Variable x:TypeArguments="x:Double" Name="vMaxLimitDiffEmpates" />
+                        <Variable x:TypeArguments="x:Double" Name="vMinLimitDiffEmpates" />
+                        <Variable x:TypeArguments="x:String" Name="vMaxLimitDiffEmpatesUDC" />
+                        <Variable x:TypeArguments="x:String" Name="vMinLimitDiffEmpatesUDC" />
+                      </Sequence.Variables>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap2010:Annotation.AnnotationText="Se inicializa el diccionario que contendrá las rutas con las plantillas de trabajo de empates" DisplayName="Inicializar OutEmpatesLayoutFilePathList" sap:VirtualizedContainerService.HintSize="707,120" sap2010:WorkflowViewState.IdRef="Assign_1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[OutEmpatesLayoutFilePathList]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String)]</InArgument>
+                        </Assign.Value>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Assign>
+                      <Sequence sap2010:Annotation.AnnotationText="Se obtienen parámetros de hojas y celdas de trabajo para el proceso de empates." DisplayName="Get Parameters from UDC" sap:VirtualizedContainerService.HintSize="707,128" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_EMPATES_TEMPLATE_WORK que permite identificar la hoja de trabajo donde se ingresará la información obtenida de SAP." DisplayName="GetValue SHEET_NAME_EMPATES_TEMPLATE_WORK" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_1" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_EMPATES_TEMPLATE_WORK" OutValue="[vSheetTempWorkUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SHEET_NAME_EMPATES_TEMPLATE_WORK" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSheetTempWorkUDC]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SHEET_NAME_EMPATES_TEMPLATE_WORK</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR LA HOJA DE TRABAJO DONDE SE INGRESARÁ LA INFORMACIÓN OBTENIDA DE SAP</InArgument>
+                            <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_EMPATES_CONCILIAR que permite identificar la hoja de trabajo donde se ingresará la información de registros que se van a conciliar." DisplayName="GetValue SHEET_NAME_EMPATES_CONCILIAR" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_3" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_EMPATES_CONCILIAR" OutValue="[vSheetConciliarUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SHEET_NAME_EMPATES_CONCILIAR" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSheetConciliarUDC]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SHEET_NAME_EMPATES_CONCILIAR</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR LA HOJA DE TRABAJO DONDE SE INGRESARÁN LOS REGISTROS QUE SE VAN A CONCILIAR</InArgument>
+                            <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_EMPATES_PARAMETROS que permite identificar la hoja de trabajo donde se manejan los parámetros para el proceso de empates." DisplayName="GetValue SHEET_NAME_EMPATES_PARAMETROS" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_4" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_EMPATES_PARAMETROS" OutValue="[vSheetParametrosUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SHEET_NAME_EMPATES_PARAMETROS" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSheetParametrosUDC]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SHEET_NAME_EMPATES_PARAMETROS</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR LA HOJA DE TRABAJO DONDE SE HACE MANEJO DE LOS PARÁMETROS PARA EL PROCESO DE EMPATES</InArgument>
+                            <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC PATH_FILE_BUSINESS_RULES_LAYOUT_EMPATES que permite obtener la ruta de la plantilla para realizar empates" DisplayName="GetValuePATH_FILE_BUSINESS_RULES_LAYOUT_EMPATES" sap:VirtualizedContainerService.HintSize="334,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_5" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="PATH_FILE_BUSINESS_RULES_LAYOUT_EMPATES" OutValue="[vPathFileLayoutEmpatesUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC PATH_FILE_BUSINESS_RULES_LAYOUT_EMPATES" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vPathFileLayoutEmpatesUDC]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCName">PATH_FILE_BUSINESS_RULES_LAYOUT_EMPATES</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">OBTENER LA RUTA DE LA PLANTILLA PARA REALIZAR LOS EMPATES</InArgument>
+                            <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_DEFAULT_STARTING_WRITE_EMPATES que permite establecer la celda de partida para escribir datos en una hoja de Excel" DisplayName="GetValueCELL_DEFAULT_STARTING_WRITE_EMPATES" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_6" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_DEFAULT_STARTING_WRITE_EMPATES" OutValue="[vDefaultCellWriteUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC CELL_DEFAULT_STARTING_WRITE_EMPATES" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vDefaultCellWriteUDC]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCName">CELL_DEFAULT_STARTING_WRITE_EMPATES</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">ESTABLECER LA CELDA DE PARTIDA PARA ESCRIBIR DATOS EN UNA HOJA DE EXCEL</InArgument>
+                            <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_TEMP_WORK_DATE que permite identificar la celda donde se ingresa la información de la fecha del proceso de empates" DisplayName="GetValueCELL_NAME_EMPATES_TEMP_WORK_DATE" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_7" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_TEMP_WORK_DATE" OutValue="[vCellNameEmpatesTwDateUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC CELL_NAME_EMPATES_TEMP_WORK_DATE" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vCellNameEmpatesTwDateUDC]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCName">CELL_NAME_EMPATES_TEMP_WORK_DATE</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR LA CELDA DONDE SE INGRESA LA INFORMACIÓN DE FECHA DEL PROCESO DE EMPATES</InArgument>
+                            <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeWorkflowFile>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_LIMITE_INFERIOR que permite identificar la celda donde se ingresa el limite inferior de la diferencia de partidas." DisplayName="GetValue CELL_NAME_EMPATES_LIMITE_INFERIOR" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_8" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_LIMITE_INFERIOR" OutValue="[vCellNameEmpatesLimiteInferiorUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_LIMITE_SUPERIOR que permite identificar la celda donde se ingresa el limite superior de la diferencia de partidas." DisplayName="GetValue CELL_NAME_EMPATES_LIMITE_SUPERIOR" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_9" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_LIMITE_SUPERIOR" OutValue="[vCellNameEmpatesLimiteSuperiorUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC MAX_LIMIT_DIFF_EMPATES que permite identificar el límite superior sobre la sumatoria de partidas de Empate" DisplayName="GetValue MAX_LIMIT_DIFF_EMPATES" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_10" InDefaultValueOPTIONAL="0.99" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="MAX_LIMIT_DIFF_EMPATES" OutValue="[vMaxLimitDiffEmpatesUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC MIN_LIMIT_DIFF_EMPATES que permite identificar el límite inferior sobre la sumatoria de partidas de Empate" DisplayName="GetValue MIN_LIMIT_DIFF_EMPATES" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_11" InDefaultValueOPTIONAL="-0.99" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="MIN_LIMIT_DIFF_EMPATES" OutValue="[vMinLimitDiffEmpatesUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                      </Sequence>
+                      <If sap2010:Annotation.AnnotationText="Se verifica si hubo un error al obtener los parámetros para el procesamiento de empates antes de continuar" Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify parameters errors" sap:VirtualizedContainerService.HintSize="707,1212" sap2010:WorkflowViewState.IdRef="If_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If.Then>
+                          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Se itera sobre cada uno de los archivos de Empates SAP por región" DisplayName="Iterate through file paths" sap:VirtualizedContainerService.HintSize="562,1031" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[vEmpatesFilePathList.Keys]">
+                            <ui:ForEach.Body>
+                              <ActivityAction x:TypeArguments="x:String">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="x:String" Name="vRegion" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="526,865" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                                  <Sequence.Variables>
+                                    <Variable x:TypeArguments="x:String" Name="vCurrentInputFilePath" />
+                                    <Variable x:TypeArguments="x:String" Name="vCurrentWorkFilePath" />
+                                    <Variable x:TypeArguments="x:String" Name="vTextValueReplUDC" />
+                                    <Variable x:TypeArguments="x:String" Name="vAccountStatusTextContent" />
+                                    <Variable x:TypeArguments="x:String" Name="vCurrentEmpatesFilePath" />
+                                    <Variable x:TypeArguments="x:String" Name="vPathFileLayoutEmpates" />
+                                    <Variable x:TypeArguments="x:Boolean" Name="vPathFileLayoutEmpatesExists" />
+                                    <Variable x:TypeArguments="x:String" Name="vLayoutFilePath" />
+                                    <Variable x:TypeArguments="s:String[]" Name="vSapTransactionColumns" />
+                                  </Sequence.Variables>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Sequence sap2010:Annotation.AnnotationText="Obtener Layout para la región específica.&#xA;El resultado de la ruta de la plantilla se encuentra en la variable vLayoutFilePath." DisplayName="Verify Layout Empates" sap:VirtualizedContainerService.HintSize="484,160" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                    <Sequence.Variables>
+                                      <Variable x:TypeArguments="ui:GenericValue" Name="vPathCurrentDir" />
+                                    </Sequence.Variables>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Assign sap2010:Annotation.AnnotationText="Obtengo la ruta del layout de empates por región" DisplayName="Assign File Layout Path" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_7">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vPathFileLayoutEmpates]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Path.GetFullPath(vPathFileLayoutEmpatesUDC.Replace("{REGION}", vRegion))]</InArgument>
+                                      </Assign.Value>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="Se obtiene el directorio actual en el cual se está trabajando los archivos de Empates" DisplayName="Assign vPathCurrentDir" sap:VirtualizedContainerService.HintSize="334,117" sap2010:WorkflowViewState.IdRef="Assign_17">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="ui:GenericValue">[vPathCurrentDir]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="ui:GenericValue">[Path.GetDirectoryName(vEmpatesFilePathList(vRegion))]</InArgument>
+                                      </Assign.Value>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="Asignar ruta del archivo de guardado en carpeta de trabajo." DisplayName="Assign vLayoutFilePath" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vLayoutFilePath]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Path.Combine(vPathCurrentDir, Path.GetFileName(vPathFileLayoutEmpates))]</InArgument>
+                                      </Assign.Value>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </Assign>
+                                    <ui:PathExists sap2010:Annotation.AnnotationText="Obtener bandera para verificar si la ruta de la plantilla de empates válida o no" DisplayName="Path Exists Layout Empates" Exists="[vPathFileLayoutEmpatesExists]" sap:VirtualizedContainerService.HintSize="334,131" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[vPathFileLayoutEmpates]" PathType="File">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </ui:PathExists>
+                                  </Sequence>
+                                  <If sap2010:Annotation.AnnotationText="Verificar si la plantilla existe para la región, de lo contrario se prosigue con la siguiente iteración" Condition="[vPathFileLayoutEmpatesExists]" DisplayName="Verify If Layout Exists" sap:VirtualizedContainerService.HintSize="484,128" sap2010:WorkflowViewState.IdRef="If_9">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <If.Then>
+                                      <Sequence sap:VirtualizedContainerService.HintSize="476,1610" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                        <Sequence.Variables>
+                                          <Variable x:TypeArguments="x:String" Name="vOpenItemsOutputColsUDC" />
+                                        </Sequence.Variables>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <au:ValidateFileAndCopy InFolderPathOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se hace copia del Layout de conciliación inicial a la ruta de trabajo." DisplayName="CopySourceLayoutToWorkDirectory" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="ValidateFileAndCopy_1" InFileNameFromOPTIONAL="[vPathFileLayoutEmpates]" InFileNameTo="[vLayoutFilePath]">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </au:ValidateFileAndCopy>
+                                        <Assign sap2010:Annotation.AnnotationText="Obtengo la ruta actual de acuerdo a la región" DisplayName="Assign vCurrentEmpatesFilePath" sap:VirtualizedContainerService.HintSize="434,104" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vCurrentEmpatesFilePath]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[vEmpatesFilePathList(vRegion)]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <ui:ExcelApplicationScope Password="{x:Null}" sap2010:Annotation.AnnotationText="Obtener nombre de la hoja Excel del archivo que contiene las transacciones resultantes de SAP." DisplayName="Scope for Empates SAP File" sap:VirtualizedContainerService.HintSize="434,470" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" Visible="False" WorkbookPath="[vCurrentEmpatesFilePath]">
+                                          <ui:ExcelApplicationScope.Body>
+                                            <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="376,317" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                                <Sequence.Variables>
+                                                  <Variable x:TypeArguments="x:String" Name="vSheetNameSAP" />
+                                                </Sequence.Variables>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:ExcelGetWorkbookSheet sap2010:Annotation.AnnotationText="Se obtiene el nombre de la única hoja que se espera que tenga el archivo" DisplayName="Get Workbook Sheet" sap:VirtualizedContainerService.HintSize="334,82" sap2010:WorkflowViewState.IdRef="ExcelGetWorkbookSheet_1" Index="0" Sheet="[vSheetNameSAP]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelGetWorkbookSheet>
+                                                <ui:ExcelReadRange AddHeaders="False" sap2010:Annotation.AnnotationText="Se leen todas las transacciones que deben ser  procesadas, del archivo descargado de SAP." DataTable="[vSapTransactionsDT]" DisplayName="Read Range SAP File" sap:VirtualizedContainerService.HintSize="334,103" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" SheetName="[vSheetNameSAP]">
+                                                  <ui:ExcelReadRange.Range>
+                                                    <InArgument x:TypeArguments="x:String">
+                                                      <Literal x:TypeArguments="x:String" Value="" />
+                                                    </InArgument>
+                                                  </ui:ExcelReadRange.Range>
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelReadRange>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </ui:ExcelApplicationScope.Body>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:ExcelApplicationScope>
+                                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+                                          <ui:CommentOut.Body>
+                                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="304,183" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <Assign sap2010:Annotation.AnnotationText="Se eliminan las lineas basura que están al inicio del documento" DisplayName="Assign vSapTransactionsDT" sap:VirtualizedContainerService.HintSize="262,104" sap2010:WorkflowViewState.IdRef="Assign_4">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="sd:DataTable">[vSapTransactionsDT]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="sd:DataTable">[vSapTransactionsDT.AsEnumerable.Where(Function(row) System.Text.RegularExpressions.Regex.IsMatch(row("Column2").ToString.Trim,"^[1-9]\d*$")).CopyToDataTable]</InArgument>
+                                                </Assign.Value>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </Assign>
+                                            </Sequence>
+                                          </ui:CommentOut.Body>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:CommentOut>
+                                        <au:GetValueFromDictionary InIgnoreError="{x:Null}" sap2010:Annotation.AnnotationText="Obtener valor de UDC OPEN_ITEMS_OUTPUT_COLS que permite identificar las columnas a tomar a partir de resultado de partidas abiertas via SAP" DisplayName="Get OPEN_ITEMS_OUTPUT_COLS" sap:VirtualizedContainerService.HintSize="434,130" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_12" InDefaultValueOPTIONAL="Column2,Column3,Column5,Column6,Column7,Column8,Column9,Column10,Column11,Column12,Column13,Column14" InDictionary="[InRPAConstants]" InParameterName="OPEN_ITEMS_OUTPUT_COLS" OutValue="[vOpenItemsOutputColsUDC]">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </au:GetValueFromDictionary>
+                                        <Assign sap2010:Annotation.AnnotationText="Array para definir cuales son las columnas que se van a tener en cuenta para realizar el pase a la plantilla de Empates" DisplayName="Assign vSapTransactionColumns" sap:VirtualizedContainerService.HintSize="434,136" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="s:String[]">[vSapTransactionColumns]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="s:String[]">[vOpenItemsOutputColsUDC.Split(","c)]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                                          <ui:CommentOut.Body>
+                                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="304,183" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <Assign sap2010:Annotation.AnnotationText="Se seleccionan únicamente las columnas que se van a insertar en la plantilla de Empates" DisplayName="Assign vSapTransactionsDT" sap:VirtualizedContainerService.HintSize="262,120" sap2010:WorkflowViewState.IdRef="Assign_10">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="sd:DataTable">[vSapTransactionsDT]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="sd:DataTable">[New DataView(vSapTransactionsDT).ToTable(False, vSapTransactionColumns)]</InArgument>
+                                                </Assign.Value>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </Assign>
+                                            </Sequence>
+                                          </ui:CommentOut.Body>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:CommentOut>
+                                        <Assign sap:VirtualizedContainerService.HintSize="434,60" sap2010:WorkflowViewState.IdRef="Assign_29">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="sd:DataTable">[vSapTransactionsDT]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="sd:DataTable">[vToExcelResultDT]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <ui:ExcelApplicationScope Password="{x:Null}" sap2010:Annotation.AnnotationText="Manipulación de plantilla de empates de acuerdo a transacciones a conciliar." DisplayName="Excel Application Scope Layout Empates" sap:VirtualizedContainerService.HintSize="434,112" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" Visible="False" WorkbookPath="[vLayoutFilePath]">
+                                          <ui:ExcelApplicationScope.Body>
+                                            <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="797,2559" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                                <Sequence.Variables>
+                                                  <Variable x:TypeArguments="sd:DataTable" Name="vTempWorkDT" />
+                                                  <Variable x:TypeArguments="sd:DataTable" Name="vConciliarDT" />
+                                                  <Variable x:TypeArguments="s:String[]" Name="vConciliarColumns" />
+                                                  <Variable x:TypeArguments="x:Boolean" Name="vConciliarDTHasElements" />
+                                                  <Variable x:TypeArguments="scg:List(sd:DataRow)" Name="vConciliarRows" />
+                                                </Sequence.Variables>
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:ExcelWriteCell sap2010:Annotation.AnnotationText="Escribir límite inferior de diferencia sobre sumatoria en partidas" Cell="[vCellNameEmpatesLimiteInferiorUDC]" DisplayName="Write Cell vCellNameEmpatesLimiteInferiorUDC" sap:VirtualizedContainerService.HintSize="755,131" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="[vSheetParametrosUDC]" Text="[vMinLimitDiffEmpatesUDC]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelWriteCell>
+                                                <ui:ExcelWriteCell sap2010:Annotation.AnnotationText="Escribir límite superior de diferencia sobre sumatoria en partidas" Cell="[vCellNameEmpatesLimiteSuperiorUDC]" DisplayName="Write Cell vCellNameEmpatesLimiteSuperiorUDC" sap:VirtualizedContainerService.HintSize="755,131" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="[vSheetParametrosUDC]" Text="[vMaxLimitDiffEmpatesUDC]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelWriteCell>
+                                                <ui:ExcelWriteRange AddHeaders="False" sap2010:Annotation.AnnotationText="Se escribe la información de las transacciones a evaluar en la plantilla de Empates" DataTable="[vSapTransactionsDT]" DisplayName="Write Range SAP Transactions" sap:VirtualizedContainerService.HintSize="755,131" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="[vSheetTempWorkUDC]" StartingCell="[vDefaultCellWriteUDC]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelWriteRange>
+                                                <ui:ExcelWriteCell sap2010:Annotation.AnnotationText="Se inserta la fecha a evaluar en la plantilla de Empates" Cell="[vCellNameEmpatesTwDateUDC]" DisplayName="Write Cell Date to Evaluate" sap:VirtualizedContainerService.HintSize="755,118" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="[vSheetTempWorkUDC]" Text="[InPreviousWorkDay.ToShortDateString]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelWriteCell>
+                                                <ui:ExcelReadRange AddHeaders="True" sap2010:Annotation.AnnotationText="Se hace lectura sobre los datos en la hoja TempWork y se almacenan en un DT" DataTable="[vTempWorkDT]" DisplayName="Read Range TempWork" sap:VirtualizedContainerService.HintSize="755,103" sap2010:WorkflowViewState.IdRef="ExcelReadRange_2" SheetName="[vSheetTempWorkUDC]">
+                                                  <ui:ExcelReadRange.Range>
+                                                    <InArgument x:TypeArguments="x:String">
+                                                      <Literal x:TypeArguments="x:String" Value="" />
+                                                    </InArgument>
+                                                  </ui:ExcelReadRange.Range>
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:ExcelReadRange>
+                                                <Assign sap2010:Annotation.AnnotationText="Identificar filas a conciliar" DisplayName="Assign vConciliarRows" sap:VirtualizedContainerService.HintSize="755,91" sap2010:WorkflowViewState.IdRef="Assign_19">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[vConciliarRows]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="scg:List(sd:DataRow)">[vTempWorkDT.AsEnumerable.Where(Function(row) Nullable.Equals(row("CTS Conciliar(1)").ToString, "1")).ToList]</InArgument>
+                                                  </Assign.Value>
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </Assign>
+                                                <If Condition="[vConciliarRows IsNot Nothing AndAlso vConciliarRows.Any]" sap:VirtualizedContainerService.HintSize="755,269" sap2010:WorkflowViewState.IdRef="If_14">
+                                                  <If.Then>
+                                                    <Assign sap2010:Annotation.AnnotationText="Se filtran las transacciones a conciliar. Para esto se verifica que la columna &quot;CTS Conciliar(1)&quot; tenga como valor &quot;1&quot;" DisplayName="Assign vConciliarDT" sap:VirtualizedContainerService.HintSize="262,120" sap2010:WorkflowViewState.IdRef="Assign_11">
+                                                      <Assign.To>
+                                                        <OutArgument x:TypeArguments="sd:DataTable">[vConciliarDT]</OutArgument>
+                                                      </Assign.To>
+                                                      <Assign.Value>
+                                                        <InArgument x:TypeArguments="sd:DataTable">[vConciliarRows.CopyToDataTable]</InArgument>
+                                                      </Assign.Value>
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                    </Assign>
+                                                  </If.Then>
+                                                </If>
+                                                <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Validar si el DT vConciliarDT tiene elementos" DisplayName="ValidateListHasElements vConciliarDT" sap:VirtualizedContainerService.HintSize="755,66" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[vConciliarDT]" OutIsListHasElements="[vConciliarDTHasElements]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </au:ValidateListHasElements>
+                                                <If sap2010:Annotation.AnnotationText="Acciones a realizar en caso de que el DT vConciliarDT tenga elementos" Condition="[vConciliarDTHasElements]" DisplayName="Verify if vConciliarDT has elements" sap:VirtualizedContainerService.HintSize="755,1107" sap2010:WorkflowViewState.IdRef="If_5">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <If.Then>
+                                                    <Sequence sap:VirtualizedContainerService.HintSize="376,927" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <Assign sap2010:Annotation.AnnotationText="Array para definir cuales son las columnas que se van a tener en cuenta para realizar el pase de información a conciliar a la plantilla de Empates" DisplayName="Assign vConciliarColumns" sap:VirtualizedContainerService.HintSize="334,136" sap2010:WorkflowViewState.IdRef="Assign_12">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="s:String[]">[vConciliarColumns]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="s:String[]">[new String() {"Lib.mayor","Fe.contab.","Clas","Asignación","Nº documento","Texto","CT","Importe en ML","Referencia","Fe.valor","Doc.comp.","Usuario" }]</InArgument>
+                                                        </Assign.Value>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </Assign>
+                                                      <Assign sap2010:Annotation.AnnotationText="Seleccionar solamente las columnas que son necesarias" DisplayName="Assign vConciliarDT" sap:VirtualizedContainerService.HintSize="334,104" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="sd:DataTable">[vConciliarDT]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="sd:DataTable">[New DataView(vConciliarDT).ToTable(False, vConciliarColumns)]</InArgument>
+                                                        </Assign.Value>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </Assign>
+                                                      <ui:ForEachRow CurrentIndex="{x:Null}" DataTable="[vConciliarDT]" DisplayName="Por cada documento a conciliar" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+                                                        <ui:ForEachRow.Body>
+                                                          <ActivityAction x:TypeArguments="sd:DataRow">
+                                                            <ActivityAction.Argument>
+                                                              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="doc" />
+                                                            </ActivityAction.Argument>
+                                                            <Assign DisplayName="...Convierte No.doc a tipo cadena" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:Object">[doc(4)]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:Object">[doc(4).ToString]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </ActivityAction>
+                                                        </ui:ForEachRow.Body>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </ui:ForEachRow>
+                                                      <ui:FilterDataTable sap2010:Annotation.AnnotationText="27/04/2022: Se añadió este filtro para remover los registros que sean de tipo &quot;23&quot;, y que sean de la misma fecha del cargo bancario (docs &quot;32&quot;)" DataTable="[vConciliarDT]" DisplayName="Remueve docs 23 que sean de 2 días atrás" FilterRowsMode="Remove" sap:VirtualizedContainerService.HintSize="334,119" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[vConciliarDT]" SelectColumnsMode="Keep">
+                                                        <ui:FilterDataTable.Filters>
+                                                          <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                                                            <ui:FilterOperationArgument BooleanOperator="And" Operator="CONTAINS">
+                                                              <ui:FilterOperationArgument.Column>
+                                                                <InArgument x:TypeArguments="x:Int32">[1]</InArgument>
+                                                              </ui:FilterOperationArgument.Column>
+                                                              <ui:FilterOperationArgument.Operand>
+                                                                <InArgument x:TypeArguments="x:String">[InWorkDate.AddDays(-1).ToString("dd.MM.yyyy")]</InArgument>
+                                                              </ui:FilterOperationArgument.Operand>
+                                                            </ui:FilterOperationArgument>
+                                                            <ui:FilterOperationArgument BooleanOperator="And" Operator="STARTSWITH">
+                                                              <ui:FilterOperationArgument.Column>
+                                                                <InArgument x:TypeArguments="x:Int32">[4]</InArgument>
+                                                              </ui:FilterOperationArgument.Column>
+                                                              <ui:FilterOperationArgument.Operand>
+                                                                <InArgument x:TypeArguments="x:String">["23"]</InArgument>
+                                                              </ui:FilterOperationArgument.Operand>
+                                                            </ui:FilterOperationArgument>
+                                                          </scg:List>
+                                                        </ui:FilterDataTable.Filters>
+                                                        <ui:FilterDataTable.SelectColumns>
+                                                          <scg:List x:TypeArguments="InArgument" Capacity="4">
+                                                            <x:Null />
+                                                          </scg:List>
+                                                        </ui:FilterDataTable.SelectColumns>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </ui:FilterDataTable>
+                                                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,93" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[String.Format(&quot;SE HAN ENCONTRADO UN TOTAL DE {0} TRANSACCIONES PARA CONCILIAR PARA LA REGIÓN {1}&quot;, vConciliarDT.Rows.Count, vRegion)]" />
+                                                      <ui:ExcelWriteRange AddHeaders="False" sap2010:Annotation.AnnotationText="Se escribe la información de las transacciones a conciliar en la plantilla de Empates" DataTable="[vConciliarDT]" DisplayName="Write Range SAP Transactions" sap:VirtualizedContainerService.HintSize="334,131" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_2" SheetName="[vSheetConciliarUDC]" StartingCell="A2">
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </ui:ExcelWriteRange>
+                                                    </Sequence>
+                                                  </If.Then>
+                                                  <If.Else>
+                                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,93" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Trace" Message="[String.Format(&quot;NO SE HAN ENCONTRADO TRANSACCIONES PARA CONCILIAR PARA LA REGIÓN {0}&quot;, vRegion)]" />
+                                                  </If.Else>
+                                                </If>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </ui:ExcelApplicationScope.Body>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:ExcelApplicationScope>
+                                      </Sequence>
+                                    </If.Then>
+                                    <If.Else>
+                                      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow Acummulate error" sap:VirtualizedContainerService.HintSize="334,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="States\Utils\AcumulateLines.xaml">
+                                        <ui:InvokeWorkflowFile.Arguments>
+                                          <InArgument x:TypeArguments="x:String" x:Key="InCurrentText">[OutErrorMessage]</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="InNewText">[String.Format("LA PLANTILLA DE EMPATES PARA LA REGIÓN {0}, NO EXISTE EN LA RUTA {1}", vRegion, vPathFileLayoutEmpates)]</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="OutResult">[OutErrorMessage]</InArgument>
+                                        </ui:InvokeWorkflowFile.Arguments>
+                                      </ui:InvokeWorkflowFile>
+                                    </If.Else>
+                                  </If>
+                                  <If sap2010:Annotation.AnnotationText="Si no existen errores en esta iteración se agrega la ruta del item procesado al diccionario de datos de salida." Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify Error Message" sap:VirtualizedContainerService.HintSize="484,405" sap2010:WorkflowViewState.IdRef="If_1">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <If.Then>
+                                      <InvokeMethod sap2010:Annotation.AnnotationText="Se agrega la ruta del archivo de la plantilla de trabajo de Empates en el diccionario de salida Key=Región&#xA;Value=InputFilePath" DisplayName="Add On OutEmpatesLayoutFilePathList" sap:VirtualizedContainerService.HintSize="238,211" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add">
+                                        <InvokeMethod.TargetObject>
+                                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[OutEmpatesLayoutFilePathList]</InArgument>
+                                        </InvokeMethod.TargetObject>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <InArgument x:TypeArguments="x:String">[vRegion]</InArgument>
+                                        <InArgument x:TypeArguments="x:String">[vLayoutFilePath]</InArgument>
+                                      </InvokeMethod>
+                                    </If.Then>
+                                  </If>
+                                </Sequence>
+                              </ActivityAction>
+                            </ui:ForEach.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:ForEach>
+                        </If.Then>
+                      </If>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Assign sap2010:Annotation.AnnotationText="Asignar mensaje de error indicando que no existen archivos pendientes por procesar" DisplayName="Assign OutErrorMessage" sap:VirtualizedContainerService.HintSize="262,117" sap2010:WorkflowViewState.IdRef="Assign_6">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[MSG_NO_EMPATES_FILE_TO_PROC]</InArgument>
+                </Assign.Value>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Assign>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

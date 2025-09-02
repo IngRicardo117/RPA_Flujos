@@ -1,0 +1,495 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LoginSapEmpates" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:al="clr-namespace:Apptividad_Core.Login;assembly=Apptividad.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:aue="clr-namespace:Apptividad_Core.Utils.Exceptions;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutSapLoginSuccess" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="OutSapUser" Type="OutArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1342,5765</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>LoginSapEmpates_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="44">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Security</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="50">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Se facilita el Login de SAP para el RPA de Empates" DisplayName="LoginSapEmpates" sap:VirtualizedContainerService.HintSize="829,5600" sap2010:WorkflowViewState.IdRef="Sequence_18">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="vCredentialsAssetSapName" />
+      <Variable x:TypeArguments="ss:SecureString" Name="vSapPassword" />
+      <Variable x:TypeArguments="x:String" Name="vSapLogonConnectionNameUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSapLogonNumRetriesUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSapLogonRetryIntervalUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSapLoginClientUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSapLoginLanguageUDC" />
+      <Variable x:TypeArguments="x:Int32" Name="vCount" />
+      <Variable x:TypeArguments="x:String" Name="vSapIsSecureLoginUDC" />
+      <Variable x:TypeArguments="x:Boolean" Name="vIsSecureLogin" />
+      <Variable x:TypeArguments="x:String" Name="vSapLoginPassword" />
+      <Variable x:TypeArguments="x:String" Name="vSapLoginRetryCountUDC" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap2010:Annotation.AnnotationText="Se obtienen los parámetros requeridos para el proceso" DisplayName="Get Parameters from UDC" sap:VirtualizedContainerService.HintSize="787,2907" sap2010:WorkflowViewState.IdRef="Sequence_13">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGON_CONNECTION_NAME que indica el nombre de la conexión para realizar Logon en SAP" DisplayName="UDC SAP_LOGON_CONNECTION_NAME" sap:VirtualizedContainerService.HintSize="725,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_14" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGON_CONNECTION_NAME" OutValue="[vSapLogonConnectionNameUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGON_NUM_RETRIES que indica el número máximo de intentos para realizar Logon en SAP" DisplayName="UDC SAP_LOGON_NUM_RETRIES" sap:VirtualizedContainerService.HintSize="725,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_15" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGON_NUM_RETRIES" OutValue="[vSapLogonNumRetriesUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGON_RETRY_INTERVAL que indica el intervalo entre intentos para realizar Logon en SAP" DisplayName="UDC SAP_LOGON_RETRY_INTERVAL" sap:VirtualizedContainerService.HintSize="725,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_16" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGON_RETRY_INTERVAL" OutValue="[vSapLogonRetryIntervalUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_RETRY_COUNT que indica la cantidad de reintento para hacer login cuando este falla" DisplayName="UDC SAP_LOGIN_RETRY_COUNT" sap:VirtualizedContainerService.HintSize="725,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_17" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_RETRY_COUNT" OutValue="[vSapLoginRetryCountUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_CLIENT que indica el nombre de la conexión para realizar Logon en SAP" DisplayName="UDC SAP_LOGIN_CLIENT" sap:VirtualizedContainerService.HintSize="725,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_18" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_CLIENT" OutValue="[vSapLoginClientUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_LANGUAGE que indica el idioma en la sesión de trabajo en SAP" DisplayName="UDC SAP_LOGIN_LANGUAGE" sap:VirtualizedContainerService.HintSize="725,94" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_19" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_LANGUAGE" OutValue="[vSapLoginLanguageUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CREDENTIALS_ASSET_SAP_NAME para identificar el key del Asset que contiene las credenciales de acceso a SAP." DisplayName="UDC CREDENTIALS_ASSET_SAP_NAME" sap:VirtualizedContainerService.HintSize="725,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_20" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CREDENTIALS_ASSET_SAP_NAME" OutValue="[vCredentialsAssetSapName]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_IS_SECURE_LOGIN que identifica si el Login de SAP se hace de forma segura o no" DisplayName="UDC SAP_IS_SECURE_LOGIN" sap:VirtualizedContainerService.HintSize="725,94" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_21" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_IS_SECURE_LOGIN" OutValue="[vSapIsSecureLoginUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <Assign DisplayName="IsSecureLogin" sap:VirtualizedContainerService.HintSize="725,60" sap2010:WorkflowViewState.IdRef="Assign_9">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[vIsSecureLogin]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[Convert.ToBoolean(vSapIsSecureLoginUDC)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[vIsSecureLogin]" DisplayName="Check Secure Flag" sap:VirtualizedContainerService.HintSize="725,1522" sap2010:WorkflowViewState.IdRef="If_6">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="438,1374" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+            <TryCatch.Try>
+              <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[vCredentialsAssetSapName]" DisplayName="Get Credential SAP" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetRobotCredential_5" Password="[vSapPassword]" Username="[OutSapUser]" />
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,1004" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="vException" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Exception" sap:VirtualizedContainerService.HintSize="376,935" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <aue:GetExceptionMessage InSeparatorOPTIONAL="{x:Null}" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="GetExceptionMessage_3" InException="[vException]" OutMessage="[OutErrorMessage]" />
+                    <Assign sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_15">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[String.Format("NO SE LOGRÓ OBTENER LAS CREDENCIALES DE SAP DESDE EL ASSET {0} DEL ORQUESTADOR, SE TOMATARÁN LAS CREDENCIALES DESDE LOS UDCS. ERROR DEL ORQUESTADOR: {1}", vCredentialsAssetSapName, OutErrorMessage)]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log Exception" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Error" Message="[String.Format(&quot;{0}{1}{2}&quot;, OutErrorMessage, Environment.NewLine, If(vException IsNot Nothing, vException.ToString, String.Empty))]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:LogMessage>
+                    <Assign sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_16">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Sequence DisplayName="Plain SAP Login" sap:VirtualizedContainerService.HintSize="334,450" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign DisplayName="IsSecureLogin" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_17">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Boolean">[vIsSecureLogin]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_USER que permite ingresar usuario de SAP en caso de Login no seguro" DisplayName="UDC SAP_LOGIN_USER" sap:VirtualizedContainerService.HintSize="262,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_24" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_USER" OutValue="[OutSapUser]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </au:GetValueFromDictionary>
+                      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_PASSWORD que permite ingresar contraseña de SAP en caso de Login no seguro" DisplayName="UDC SAP_LOGIN_PASSWORD" sap:VirtualizedContainerService.HintSize="262,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_25" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_PASSWORD" OutValue="[vSapLoginPassword]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </au:GetValueFromDictionary>
+                    </Sequence>
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Plain SAP Login" sap:VirtualizedContainerService.HintSize="242,350" sap2010:WorkflowViewState.IdRef="Sequence_12">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_USER que permite ingresar usuario de SAP en caso de Login no seguro" DisplayName="UDC SAP_LOGIN_USER" sap:VirtualizedContainerService.HintSize="200,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_22" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_USER" OutValue="[OutSapUser]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </au:GetValueFromDictionary>
+            <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_LOGIN_PASSWORD que permite ingresar contraseña de SAP en caso de Login no seguro" DisplayName="UDC SAP_LOGIN_PASSWORD" sap:VirtualizedContainerService.HintSize="200,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_23" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_LOGIN_PASSWORD" OutValue="[vSapLoginPassword]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </au:GetValueFromDictionary>
+          </Sequence>
+        </If.Else>
+      </If>
+    </Sequence>
+    <ui:InterruptibleDoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="787,1966" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_2">
+      <ui:InterruptibleDoWhile.Body>
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="751,1801" sap2010:WorkflowViewState.IdRef="Sequence_16">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[String.IsNullOrEmpty(OutErrorMessage) or Not OutSapLoginSuccess]" DisplayName="OutSapLoginSuccess?" sap:VirtualizedContainerService.HintSize="709,1518" sap2010:WorkflowViewState.IdRef="If_9">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="564,1371" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:KillProcess Process="{x:Null}" ContinueOnError="True" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="522,22" sap2010:WorkflowViewState.IdRef="KillProcess_3" ProcessName="saplogon" />
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="522,51" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Trace" Message="[String.Format(&quot;SAP LOGON: Seleccionando conexión &quot;&quot;{0}&quot;&quot;...&quot;, vSapLogonConnectionNameUDC)]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:LogMessage>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="522,51" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Trace" Message="[String.Format(&quot;SAP LOGIN: Iniciando sesión con usuario &quot;&quot;{0}&quot;&quot;...&quot;, OutSapUser)]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:LogMessage>
+                <TryCatch DisplayName="Try Logon/Login SAP" sap:VirtualizedContainerService.HintSize="522,1035" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <TryCatch.Try>
+                    <If Condition="[vIsSecureLogin]" DisplayName="Check Secure Flag" sap:VirtualizedContainerService.HintSize="484,211" sap2010:WorkflowViewState.IdRef="If_8">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <al:LoginSAP InLoginPlainPassword="{x:Null}" sap2010:Annotation.AnnotationText="Logon/Login de SAP Unificado" DisplayName="Try Logon/Login SAP" sap:VirtualizedContainerService.HintSize="200,64" sap2010:WorkflowViewState.IdRef="LoginSAP_6" InLoginClient="[vSapLoginClientUDC]" InLoginIsSecure="True" InLoginLanguage="[If(String.IsNullOrEmpty(vSapLoginLanguageUDC), &quot;ES&quot;, vSapLoginLanguageUDC)]" InLoginSecurePassword="[vSapPassword]" InLoginSelector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" InLoginUsername="[OutSapUser]" InLogonConnectionName="[vSapLogonConnectionNameUDC]" InLogonNumberOfRetries="[If(String.IsNullOrEmpty(vSapLogonNumRetriesUDC), 5, CInt(vSapLogonNumRetriesUDC))]" InLogonPath="C:\Program Files (x86)\SAP\FrontEnd\SAPgui\saplogon.exe" InLogonRetryInterval="[If(String.IsNullOrEmpty(vSapLogonRetryIntervalUDC), 2000, CInt(vSapLogonRetryIntervalUDC))]" OutErrorMessage="[OutErrorMessage]" OutLoginSuccess="[OutSapLoginSuccess]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </al:LoginSAP>
+                      </If.Then>
+                      <If.Else>
+                        <al:LoginSAP InLoginSecurePassword="{x:Null}" sap2010:Annotation.AnnotationText="Logon/Login de SAP Unificado" DisplayName="Try Logon/Login SAP" sap:VirtualizedContainerService.HintSize="200,64" sap2010:WorkflowViewState.IdRef="LoginSAP_7" InLoginClient="[vSapLoginClientUDC]" InLoginIsSecure="False" InLoginLanguage="[If(String.IsNullOrEmpty(vSapLoginLanguageUDC), &quot;ES&quot;, vSapLoginLanguageUDC)]" InLoginPlainPassword="[vSapLoginPassword]" InLoginSelector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP' /&gt;" InLoginUsername="[OutSapUser]" InLogonConnectionName="[vSapLogonConnectionNameUDC]" InLogonNumberOfRetries="[If(String.IsNullOrEmpty(vSapLogonNumRetriesUDC), 5, CInt(vSapLogonNumRetriesUDC))]" InLogonPath="C:\Program Files (x86)\SAP\FrontEnd\SAPgui\saplogon.exe" InLogonRetryInterval="[If(String.IsNullOrEmpty(vSapLogonRetryIntervalUDC), 2000, CInt(vSapLogonRetryIntervalUDC))]" OutErrorMessage="[OutErrorMessage]" OutLoginSuccess="[OutSapLoginSuccess]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </al:LoginSAP>
+                      </If.Else>
+                    </If>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="488,514" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="vException" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Exception" sap:VirtualizedContainerService.HintSize="376,445" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign DisplayName="OutSapLoginSuccess=FALSE" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_10">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Boolean">[OutSapLoginSuccess]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <aue:GetExceptionMessage InSeparatorOPTIONAL="{x:Null}" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="GetExceptionMessage_2" InException="[vException]" OutMessage="[OutErrorMessage]" />
+                          <Assign sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_11">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[String.Format("OCURRIÓ UN ERROR AL INTENTAR HACER SAP LOGON CON LA CONEXIÓN {0} O AL INTENTAR HACER SAP LOGIN CON EL USUARIO {1}. POR FAVOR REVISAR EL DETALLE DEL ERROR PARA RESOLVERLO. DETALLE DE ERROR: {1}", vSapLogonConnectionNameUDC, OutSapUser, OutErrorMessage)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:LogMessage DisplayName="Log Exception" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Error" Message="[String.Format(&quot;{0}{1}{2}&quot;, OutErrorMessage, Environment.NewLine, If(vException IsNot Nothing, vException.ToString, String.Empty))]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:LogMessage>
+                        </Sequence>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
+              </Sequence>
+            </If.Then>
+          </If>
+          <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_12">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[vCount]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[vCount +1]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[Not OutSapLoginSuccess]" DisplayName="MessageLog" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="If_7">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="376,245" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[String.Format(&quot;SE VA A REALIZAR EL INTENTO {0} DE {1} DE INICIO DE SESIÓN EN SAP [USUARIO: {2}, CONEXIÓN: {3}], PORQUE SE PRESENTÓ EL SIGUIENTE PROBLEMA: {4}&quot;, vCount, vSapLoginRetryCountUDC, OutSapUser, vSapLogonConnectionNameUDC, OutErrorMessage)]" />
+                <Delay Duration="[TimeSpan.FromMilliseconds(Convert.ToDouble(vSapLogonRetryIntervalUDC))]" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="Delay_2" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Acceso exitoso a SAP&quot;]" />
+            </If.Else>
+          </If>
+        </Sequence>
+      </ui:InterruptibleDoWhile.Body>
+      <ui:InterruptibleDoWhile.Condition>
+        <mva:VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Not OutSapLoginSuccess AndAlso vCount&lt;Convert.ToInt32(vSapLoginRetryCountUDC)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_1" />
+      </ui:InterruptibleDoWhile.Condition>
+    </ui:InterruptibleDoWhile>
+    <If Condition="[OutSapLoginSuccess]" sap:VirtualizedContainerService.HintSize="787,524" sap2010:WorkflowViewState.IdRef="If_10">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_13">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+      <If.Else>
+        <Sequence sap2010:Annotation.AnnotationText="Como ya no hay más intentos, se notifica el error antes " DisplayName="Terminate" sap:VirtualizedContainerService.HintSize="376,376" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_14">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format("SE AGOTARON LOS {0} INTENTOS DE INICIO DE SESIÓN EN SAP [USUARIO: {1}, CONEXIÓN: {2}], PORQUE SE PRESENTÓ EL SIGUIENTE PROBLEMA: {3}", vSapLoginRetryCountUDC, OutSapUser, vSapLogonConnectionNameUDC, OutErrorMessage)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Error" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Error" Message="[OutErrorMessage]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+          <ui:KillProcess Process="{x:Null}" ContinueOnError="True" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="KillProcess_4" ProcessName="saplogon" />
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

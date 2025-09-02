@@ -1,0 +1,257 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="UpdateLayoutPostingInformation" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ae="clr-namespace:Apptividad_Core.EmailLibrary;assembly=Apptividad.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InPapeletasCorresponsalesInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InPapeletasInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InWorkOutputPath" Type="InArgument(x:String)" />
+    <x:Property Name="OutLayoutInformacionPosteoOutputFilePath" Type="OutArgument(x:String)" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1002,2034</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>UpdateLayoutPostingInformation_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="62">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>Apptividad_Core.Utils</x:String>
+      <x:String>Apptividad_Core.EmailLibrary</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Microsoft.Win32</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Globalization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="54">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>Apptividad.Core</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="UpdateLayoutPostingInformation" sap:VirtualizedContainerService.HintSize="805,1869" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="vPapeletasYCorresponsalesDataTable" />
+      <Variable x:TypeArguments="s:DateTime" sap2010:Annotation.AnnotationText="Se registra el momento en el que inicia el sub-proceso" Default="[System.DateTime.Now]" Name="vStartProcessStep" />
+      <Variable x:TypeArguments="x:String" Name="vBusinessRulesFilePath" />
+      <Variable x:TypeArguments="s:DateTime" Name="vStartDateFilter" />
+      <Variable x:TypeArguments="x:String" Default="dd/MM/yyyy" Name="DATE_FORMAT_DEFAULT" />
+      <Variable x:TypeArguments="s:String[]" Default="[{ &quot;MM/dd/yyyy HH:mm:ss&quot;, &quot;MM/dd/yyyy HH:mm:ss tt&quot;, &quot;dd/MM/yyyy HH:mm:ss&quot;, &quot;dd/MM/yyyy HH:mm:ss tt&quot; }]" Name="DATE_FORMATS" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetContentDataBallotsAndCorrespondents" sap:VirtualizedContainerService.HintSize="763,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States/SubProcess/Step2/Operations/GetContentDataBallotsAndCorrespondents.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="InPapeletasCorresponsalesInputFilePath">[InPapeletasCorresponsalesInputFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InPapeletasInputFilePath">[InPapeletasInputFilePath]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutPapeletasYCorresponsalesDataTable">[vPapeletasYCorresponsalesDataTable]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign sap:VirtualizedContainerService.HintSize="763,60" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:DateTime">[vStartDateFilter]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:DateTime">[new DateTime(inWorkDate.Year,inworkdate.Month,1).AddDays(-1)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="763,51" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="304,152" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[vPapeletasYCorresponsalesDataTable]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[vPapeletasYCorresponsalesDataTable.Select("[Column2] &gt;='#"+ vStartDateFilter.ToShortDateString + "#'").CopyToDataTable]</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <If sap2010:Annotation.AnnotationText="Evaluar si no se obtuvo mensaje de error al intentar obtener el contenido de los archivos fuentes de entrada de PAPELETAS y PAPELETAS CORRESPONSALES" Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Not String.IsNullOrWhiteSpace(OutErrorMessage)" sap:VirtualizedContainerService.HintSize="763,662" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="377,443" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="335,60" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[vPapeletasYCorresponsalesDataTable]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[vPapeletasYCorresponsalesDataTable.AsEnumerable().Where(Function(row) datetime.ParseExact(row("Column2").ToString,DATE_FORMATS,CultureInfo.InvariantCulture,DateTimeStyles.None).CompareTo(vStartDateFilter) &gt;= 0).CopyToDataTable]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <au:GetCompleteUDCPath sap:VirtualizedContainerService.HintSize="335,22" sap2010:WorkflowViewState.IdRef="GetCompleteUDCPath_1" InCurrentProjectPath="[System.Environment.CurrentDirectory]" InRPAConstants="[InRPAConstants]" InUdcIdOfPath="PATH_FILE_BUSINESS_RULES_LAYOUT_INFORMACION_POSTEO" OutCompleteUDCPath="[vBusinessRulesFilePath]" />
+          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="* Crear una copia de la plantilla de Excel de reglas de negocio &quot;Layout Información Posteo&quot;&#xA;* Actualizar la hoja de trabajo &quot;InfoBase&quot; en la copia de la plantilla de Excel con el contenido de los archivos fuentes de entrada de PAPELETAS y PAPELETAS CORRESPONSALES" DisplayName="SetBusinessRules PapeletasYCorresponsales" sap:VirtualizedContainerService.HintSize="335,189" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="States/Utils/CreateCopyBusinessRulesData.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="InBusinessRulesFilePath">[vBusinessRulesFilePath]</InArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="InDataTable">[vPapeletasYCorresponsalesDataTable]</InArgument>
+              <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InSheetName">InfoBase</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InWorkOutputPath">[InWorkOutputPath]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="OutCopyBusinessRulesOutputFilePath">[OutLayoutInformacionPosteoOutputFilePath]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+              <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If sap2010:Annotation.AnnotationText="Se se notifica error por correo electrónico, si se obtuvo algún de los siguientes errores:&#xA;* No se pudo obtener el contenido de los contenido de los archivos fuentes de entrada de PAPELETAS y PAPELETAS CORRESPONSALES&#xA;* No se pudo actualizar la copia en la plantilla de Excel de reglas de negocio &quot;Layout Información Posteo&quot;" Condition="[Not String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="HasErrorThenNotifyByEmail" sap:VirtualizedContainerService.HintSize="763,595" sap2010:WorkflowViewState.IdRef="If_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="242,176" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="vEmailMessageFormat" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:GetValueFromDictionary sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_1" InDefaultValueOPTIONAL="[&quot;ERROR EN EL RPA AL INTENTAR CREAR LA COPIA DE LA PLANTILLA DE EXCEL DE REGLAS DE NEGOCIO &quot;&quot;{0}&quot;&quot;.{1}POR FAVOR REVISAR EL DETALLE DE ERROR ADJUNTO PARA TRATAR DE DETERMINAR LA CAUSA DEL PROBLEMA E INTENTAR SOLUCIONARLO.{1}Si no logra solventar el problema por su propia cuenta, por favor contactar al equipo de soporte de Apptividad.&quot;]" InDictionary="[InRPAConstants]" InIgnoreError="True" InParameterName="EMAIL_MESSAGE_FORMAT_SOURCE_FILES" OutValue="[vEmailMessageFormat]" />
+          <ae:SendNotificationEmail InAttachments="{x:Null}" InHelpLink="{x:Null}" InNotificationEmailTemplateFilePath="{x:Null}" DisplayName="SendErrorNotificationEmail" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="SendNotificationEmail_1" InCompanyName="[InRPAConstants(&quot;COMPANY_NAME&quot;)]" InFrom="[InRPAConstants(&quot;EMAIL_FROM&quot;)]" InIsHtmlBody="[Convert.ToBoolean(InRPAConstants(&quot;EMAIL_ISHTML&quot;))]" InIsSecureConnection="[Convert.ToBoolean(InRPAConstants(&quot;EMAIL_SLT&quot;))]" InJsonProjectFilePath="[String.Format(&quot;{0}\project.json&quot;, System.Environment.CurrentDirectory)]" InMessageDetail="[OutErrorMessage]" InMessageFooter="[InRPAConstants(&quot;ERROR_MESSAGE_CANNOT_CONTINUE&quot;)]" InMessageTitle="[string.Format(vEmailMessageFormat, InRPAConstants(&quot;PATH_FILE_BUSINESS_RULES_LAYOUT_INFORMACION_POSTEO&quot;), System.Environment.NewLine)]" InName="[InRPAConstants(&quot;EMAIL_NAME&quot;)]" InPassword="[InRPAConstants(&quot;EMAIL_PASSWORD&quot;)]" InPort="[Convert.ToInt32(InRPAConstants(&quot;EMAIL_PORT&quot;))]" InServer="[InRPAConstants(&quot;EMAIL_SERVER&quot;)]" InSubject="[String.Format(&quot;[{0}]: RPA {1}&quot;, InRPAConstants(&quot;COMPANY_NAME&quot;), InRPAConstants(&quot;ID_SERVICE&quot;))]" InTo="[InRPAConstants(&quot;EMAIL_TO&quot;)]" InTypeMail="[InRPAConstants(&quot;EMAIL_TYPE&quot;)]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="476,380" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ExcelApplicationScope Password="{x:Null}" CreateNewFile="False" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="434,288" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" Visible="False" WorkbookPath="[OutLayoutInformacionPosteoOutputFilePath]">
+            <ui:ExcelApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="376,179" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ExcelWriteCell Cell="FECHA_EJECUCION" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="334,87" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="CATALOGOS_CAC" Text="[InWorkDate.ToShortDateString]" />
+                </Sequence>
+              </ActivityAction>
+            </ui:ExcelApplicationScope.Body>
+          </ui:ExcelApplicationScope>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:LogMessage sap2010:Annotation.AnnotationText="Imprime cuánto se tardó en finalizar el sub-proceso" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="763,122" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[String.Format(&quot;The process of Step 2 lasted {0} to complete&quot;, System.DateTime.Now - vStartProcessStep)]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

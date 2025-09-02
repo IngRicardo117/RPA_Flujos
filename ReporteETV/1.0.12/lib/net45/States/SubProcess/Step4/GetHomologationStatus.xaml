@@ -1,0 +1,278 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GetHomologationStatus" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ad="clr-namespace:Apptividad_Core.DataTableFilter;assembly=Apptividad.Core" xmlns:ae="clr-namespace:Apptividad_Core.EmailLibrary;assembly=Apptividad.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InLayoutInformacionPosteoOutputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InWorkOutputPath" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1021,2598</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>GetHomologationStatus_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="35">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Microsoft.Win32</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>Apptividad_Core.Utils</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>Apptividad_Core.DataTableFilter</x:String>
+      <x:String>Apptividad_Core.EmailLibrary</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="56">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>Apptividad.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="GetHomologationStatus" sap:VirtualizedContainerService.HintSize="1031,2433" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="Homologacion_CAC_ETV" Name="SHEET_HOMOLOGACION" />
+      <Variable x:TypeArguments="sd:DataTable" Name="vHomologacionNADataTable" />
+      <Variable x:TypeArguments="x:String" Name="vErrorMessage" />
+      <Variable x:TypeArguments="x:Boolean" Name="vIsListHasElements" />
+      <Variable x:TypeArguments="sd:DataTable" Name="vHomologacionNADataTableFilteredByRegion" />
+      <Variable x:TypeArguments="x:String" Name="vRegiones" />
+      <Variable x:TypeArguments="s:DateTime" sap2010:Annotation.AnnotationText="Se registra el momento en el que inicia el sub-proceso" Default="[System.DateTime.Now]" Name="vStartProcessStep" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtro por Filas:&#xA;* CAC HOMOLOGADO = &quot;N/A&quot;&#xA;&#xA;Filtro por Columnas:&#xA;* REGION&#xA;* FECHA&#xA;* IMPORTE&#xA;* PAPELETA&#xA;* CAC HOMOLOGAD" DisplayName="GetDataTableFromExcel" sap:VirtualizedContainerService.HintSize="989,234" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States\Utils\DataTable\GetDataTableFromExcel.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">True</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+        <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InLayoutInformacionPosteoOutputFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">Layout Información de Posteo</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">[SHEET_HOMOLOGACION]</InArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL">[{ "REGION", "FECHA", "IMPORTE", "PAPELETA", "CAC HOMOLOGADO" }]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "CAC HOMOLOGADO", "N/A" }
+}]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[vHomologacionNADataTable]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <au:ValidateListHasElements DisplayName="EvaluateHomologacionNADataTable" sap:VirtualizedContainerService.HintSize="989,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[vHomologacionNADataTable]" OutIsListHasElements="[vIsListHasElements]" />
+    <If Condition="[vIsListHasElements And String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="ValidateHomologacionNADataTable" sap:VirtualizedContainerService.HintSize="989,1700" sap2010:WorkflowViewState.IdRef="If_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="953,1523" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" DisplayName="GetValueREGIONES" sap:VirtualizedContainerService.HintSize="911,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_1" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="REGIONES" OutValue="[vRegiones]" />
+          <If Condition="[Not String.IsNullOrWhiteSpace(vRegiones)]" DisplayName="IsRegionesExists" sap:VirtualizedContainerService.HintSize="911,1369" sap2010:WorkflowViewState.IdRef="If_4">
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="604,1211" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="vEmailMessageFormat" />
+                  <Variable x:TypeArguments="x:String" Name="vBusinessRulesLayoutHomologacionNaFilePath" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <au:GetCompleteUDCPath sap:VirtualizedContainerService.HintSize="562,22" sap2010:WorkflowViewState.IdRef="GetCompleteUDCPath_1" InCurrentProjectPath="[System.Environment.CurrentDirectory]" InRPAConstants="[InRPAConstants]" InUdcIdOfPath="PATH_FILE_BUSINESS_RULES_LAYOUT_HOMOLOGACION_NA" OutCompleteUDCPath="[vBusinessRulesLayoutHomologacionNaFilePath]" />
+                <au:GetValueFromDictionary sap:VirtualizedContainerService.HintSize="562,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_2" InDefaultValueOPTIONAL="[&quot;SE ENCONTRARON REGISTROS NO HOMOLAGADOS (CON ESTADO &quot;&quot;N/A&quot;&quot;) EN LA COLUMNA &quot;&quot;CAC HOMOLOGADO&quot;&quot; PARA LA REGIÓN {0}, EN EL ARCHIVO DE SALIDA DE RESULTADOS {1}.{2}POR FAVOR REVISAR EL ARCHIVO ADJUNTO PARA TRATAR DE RESOLVER MANUALMENTE LA INCONSISTENCIA EN LA HOMOLOGACIÓN DE CAC's.&quot;]" InDictionary="[InRPAConstants]" InIgnoreError="True" InParameterName="EMAIL_MESSAGE_FORMAT_SOURCE_FILES" OutValue="[vEmailMessageFormat]" />
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="562,995" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[vRegiones.Split({&quot;,&quot;}, StringSplitOptions.None)]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:String" Name="vRegion" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="526,861" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ad:FilterDataTableByLinQExpresion sap:VirtualizedContainerService.HintSize="484,22" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_1" InDataTable="[vHomologacionNADataTable]" InLinQExpresion="[(from row in vHomologacionNADataTable.AsEnumerable Where  Convert.ToString(row(&quot;REGION&quot;)).Equals(vRegion.Replace(&quot;R&quot;, &quot;&quot;).Replace(&quot;0&quot;, &quot;&quot;))).ToArray()]" OutDataTableFiltered="[vHomologacionNADataTableFilteredByRegion]" />
+                        <au:ValidateListHasElements DisplayName="EvaluateHomologacionNADataTableFilteredByRegion" sap:VirtualizedContainerService.HintSize="484,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[vHomologacionNADataTableFilteredByRegion]" OutIsListHasElements="[vIsListHasElements]" />
+                        <If Condition="[vIsListHasElements]" DisplayName="ValidateHomologacionNADataTableFilteredByRegion" sap:VirtualizedContainerService.HintSize="484,645" sap2010:WorkflowViewState.IdRef="If_1">
+                          <If.Then>
+                            <Sequence sap:VirtualizedContainerService.HintSize="377,468" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                              <Sequence.Variables>
+                                <Variable x:TypeArguments="x:String" Name="vEmailTo" />
+                                <Variable x:TypeArguments="x:String" Name="vLayoutHomologacionNAOutputFilePathByRegion" />
+                              </Sequence.Variables>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="CreateCopyBusinessRulesData" sap:VirtualizedContainerService.HintSize="335,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="States/Utils/CreateCopyBusinessRulesData.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="InBusinessRulesFilePath">[vBusinessRulesLayoutHomologacionNaFilePath]</InArgument>
+                                  <InArgument x:TypeArguments="sd:DataTable" x:Key="InDataTable">[vHomologacionNADataTableFilteredByRegion]</InArgument>
+                                  <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="InSheetName">[SHEET_HOMOLOGACION]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="InWorkOutputPath">[String.Format("{0}\{1}", InWorkOutputPath, vRegion)]</InArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="OutCopyBusinessRulesOutputFilePath">[vLayoutHomologacionNAOutputFilePathByRegion]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+                                  <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:InvokeWorkflowFile>
+                              <Assign DisplayName="AccumulateError" sap:VirtualizedContainerService.HintSize="335,60" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[String.Format("{0}{1}{2}", OutErrorMessage, System.Environment.NewLine, vErrorMessage).Trim]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="ReturnContactEmailByRegion" sap:VirtualizedContainerService.HintSize="335,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="States\Utils\ReturnContactEmailByRegion.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="InRegion">[vRegion]</InArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="OutEmailTo">[vEmailTo]</OutArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:InvokeWorkflowFile>
+                              <ae:SendNotificationEmail InHelpLink="{x:Null}" InMessageFooter="{x:Null}" InNotificationEmailTemplateFilePath="{x:Null}" DisplayName="SendErrorNotificationEmail" sap:VirtualizedContainerService.HintSize="335,22" sap2010:WorkflowViewState.IdRef="SendNotificationEmail_1" InAttachments="[{ vLayoutHomologacionNAOutputFilePathByRegion }]" InCompanyName="[InRPAConstants(&quot;COMPANY_NAME&quot;)]" InFrom="[InRPAConstants(&quot;EMAIL_FROM&quot;)]" InIsHtmlBody="[Convert.ToBoolean(InRPAConstants(&quot;EMAIL_ISHTML&quot;))]" InIsSecureConnection="[Convert.ToBoolean(InRPAConstants(&quot;EMAIL_SLT&quot;))]" InJsonProjectFilePath="[String.Format(&quot;{0}\project.json&quot;, System.Environment.CurrentDirectory)]" InMessageDetail="[OutErrorMessage]" InMessageTitle="[String.Format(&quot;Existen CAC no homologados para la región {0} en archivo de salida {1}&quot;, vRegion, InLayoutInformacionPosteoOutputFilePath, System.Environment.NewLine)]" InName="[InRPAConstants(&quot;EMAIL_NAME&quot;)]" InPassword="[InRPAConstants(&quot;EMAIL_PASSWORD&quot;)]" InPort="[Convert.ToInt32(InRPAConstants(&quot;EMAIL_PORT&quot;))]" InServer="[InRPAConstants(&quot;EMAIL_SERVER&quot;)]" InSubject="[String.Format(&quot;[{0}]: RPA {1}&quot;, InRPAConstants(&quot;COMPANY_NAME&quot;), InRPAConstants(&quot;ID_SERVICE&quot;))]" InTo="[vEmailTo]" InTypeMail="[InRPAConstants(&quot;EMAIL_TYPE&quot;)]" />
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:ForEach>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Assign DisplayName="AcumulateError" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_7">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[String.Format("{0}{1}NO SE PUEDE EVALUAR EL RESULTADO DE HOMOLOGACIÓN DE CAC's POR REGIÓN.{1}NO ESTÁ DEFINIDO EL UDCID DE REGIONES. POR FAVOR CREAR LA CONFIGURACIÓN PARA EL UDCID DE REGIONES Y EN UDCVALUEA DEFINIR LA LISTA DE REGIONES QUE EL RPA DEBE DE PROCESAR.", OutErrorMessage, System.Environment.NewLine).Trim]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign sap2010:Annotation.AnnotationText="Se limpia la variable de salida de resultado de error; éste paso es opcional, por lo que no se requiere que se detenga el RPA" DisplayName="ResetError" sap:VirtualizedContainerService.HintSize="989,132" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:LogMessage sap2010:Annotation.AnnotationText="Imprime cuánto se tardó en finalizar el sub-proceso" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="262,93" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[String.Format(&quot;The process of Step 4 lasted {0} to complete&quot;, System.DateTime.Now - vStartProcessStep)]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

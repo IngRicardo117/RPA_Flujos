@@ -1,0 +1,489 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Activity mc:Ignorable="sap sap2010" x:Class="ValidateReportsByTypePay" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:atcc="clr-namespace:Apptividad.Telcel.Core.CustomActivities;assembly=Apptividad.Telcel.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InOutRegion" Type="InOutArgument(scg:KeyValuePair(x:String, scg:Dictionary(x:String, x:String)))" />
+    <x:Property sap2010:Annotation.AnnotationText="KEY: String: ReportName&#xA;VALUE: Dictionary:&#xA;      KEY: String: ReportRegex&#xA;      VALUE: String: ReportFilePath" Name="OutRegexAndFilePathByReport" Type="OutArgument(scg:Dictionary(x:String, scg:Dictionary(x:String, x:String)))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1387,1404</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ValidateReportsByTypePay_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="42">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Globalization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="26">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="ValidateReportsByTypePay" sap:VirtualizedContainerService.HintSize="526,1159" sap2010:WorkflowViewState.IdRef="Sequence_12">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="dd-MM-yyyyHH_mm_ss" Name="DATE_REPORT_FILTER_FORMAT" />
+      <Variable x:TypeArguments="x:String" Default="\d{2}-\d{2}-\d{4}\d{2}_\d{2}_\d{2}" Name="DATE_REPORT_FILTER_REGEX" />
+      <Variable x:TypeArguments="x:Boolean" Default="True" Name="vIsValidatedToRunOpenPay" />
+      <Variable x:TypeArguments="x:Boolean" Default="True" Name="vIsValidatedToRunVesta" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, s:String[])" sap2010:Annotation.AnnotationText="KEY: String: Tipo Reporte&#xA;VALUE: String Array:&#xA;      (0): String: Formato Nombre Archivo&#xA;      (1): String: Ruta Esperada Archivo" Default="[New Dictionary(Of String, String())]" Name="vReportNotFoundList" />
+      <Variable x:TypeArguments="x:String" Name="vUdcValue" />
+      <Variable x:TypeArguments="x:String" Name="vFtpPathByRegion" />
+      <Variable x:TypeArguments="x:String" Name="vSharedPathByRegion" />
+      <Variable x:TypeArguments="x:String" Name="vFilePathByRegion" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="InitVariables" sap:VirtualizedContainerService.HintSize="484,66" sap2010:WorkflowViewState.IdRef="Sequence_15">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vRegexList" />
+        <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vParameterKeyAndValueList" />
+        <Variable x:TypeArguments="s:DateTime" Default="[InWorkDate.AddDays(-1)]" Name="vBeforeWorkDate" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetUdcValue FTP_PATH" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="States/Utils/UDC/GetValueAndValidateUDC.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCId">FTP_PATH</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutUDCValue">[vUdcValue]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <Assign DisplayName="GetFtpPathByRegion" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_23">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[vFtpPathByRegion]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[String.Format("{0}{1}R{2}", vUdcValue, If(vUdcValue.EndsWith("/"), String.Empty, "/"), InOutRegion.Key)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetUdcValue FTP_PATH_SHARED_DIRECTORY" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="States/Utils/UDC/GetValueAndValidateUDC.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCId">PATH_SHARED_DIRECTORY</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutUDCValue">[vUdcValue]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <Assign DisplayName="GetSharedPathByRegion" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_24">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[vSharedPathByRegion]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[String.Format("{0}{1}R{2}", vUdcValue, If(vUdcValue.EndsWith("\"), String.Empty, "\"), InOutRegion.Key)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="ParameterKeyAndValueList" sap:VirtualizedContainerService.HintSize="262,64" sap2010:WorkflowViewState.IdRef="Assign_27">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[vParameterKeyAndValueList]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "{REGION}", InOutRegion.Key },
+	{ "{DATE_WORK_REPORT}", InWorkDate.ToString("dd-MM-yyyy") },
+	{ "{DATE_WORK_REPORT_VESTA}", InWorkDate.ToString("yyyy_MM_dd") },
+	{ "{DATE_TODAY}", String.Format("{0:dd} {1} {0:yyyy}", InWorkDate, System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(InWorkDate.ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es"))).ToUpper) },
+	{ "{DATE_YESTERDAY}", String.Format("{0:dd} {1} {0:yyyy}", vBeforeWorkDate, System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(vBeforeWorkDate.ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es"))).ToUpper) }
+}]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="RegexList" sap:VirtualizedContainerService.HintSize="262,64" sap2010:WorkflowViewState.IdRef="Assign_25">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[vRegexList]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{
+		"Estados de Cuentas",
+		"INPUT_ACCOUNT_STATEMENTS_REGEX"
+	},
+	{
+		"Open Pay Reporte de Activaciones",
+		"INPUT_OPENPAY_ACTIVATIONS_REPORT_REGEX"
+	},
+	{
+		"Open Pay Reporte Complemento de Transacciones",
+		"INPUT_OPENPAY_TRANSACTION_REPORT_COMPLEMENT_REGEX"
+	},
+	{
+		"OpenPay Reporte de Cancelaciones",
+		"INPUT_OPENPAY_CANCELATIONS_REPORT_REGEX"
+	},
+	{
+		"Vesta Reporte Universal",
+		"INPUT_VESTA_UNIVERSAL_REPORT_REGEX"
+	}
+}]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="RegexAndFilePathByReport" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_16">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))">[OutRegexAndFilePathByReport]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))">[New Dictionary(Of String, Dictionary(Of String, String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[vRegexList]">
+        <ui:ForEach.Body>
+          <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="vRegex" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="280,408" sap2010:WorkflowViewState.IdRef="Sequence_16">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="vRegexValue" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetINPUT_REGEX_FORMAT" sap:VirtualizedContainerService.HintSize="238,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="States/Utils/UDC/GetValueAndValidateUDC.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="InUDCId">[vRegex.Value]</InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="OutUDCValue">[vUdcValue]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:InvokeWorkflowFile>
+              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="SetINPUT_REGEX" sap:VirtualizedContainerService.HintSize="238,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="States\Utils\GetValueFromFormat.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="InStringFormat">[vUdcValue]</InArgument>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InParameterKeyAndValueList">[vParameterKeyAndValueList]</InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="OutValueResult">[vRegexValue]</OutArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:InvokeWorkflowFile>
+              <InvokeMethod DisplayName="SetRegex" sap:VirtualizedContainerService.HintSize="238,134" sap2010:WorkflowViewState.IdRef="InvokeMethod_17" MethodName="Add">
+                <InvokeMethod.TargetObject>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))">[OutRegexAndFilePathByReport]</InArgument>
+                </InvokeMethod.TargetObject>
+                <InArgument x:TypeArguments="x:String">[vRegex.Key]</InArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{
+		vRegexValue,
+		String.Empty
+	}
+}]</InArgument>
+              </InvokeMethod>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEach.Body>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:ForEach>
+    </Sequence>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="FindSourcesFiles" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="States/Utils/FindInFolder/FindSourcesFiles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InInputFolderPath">[InOutRegion.Value("Downloads")]</InArgument>
+        <InOutArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))" x:Key="InOutRegexAndFilePathByReport">[OutRegexAndFilePathByReport]</InOutArgument>
+        <InArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" x:Key="InDateReportFilter">[New KeyValuePair(Of String, String)(DATE_REPORT_FILTER_REGEX, DATE_REPORT_FILTER_FORMAT)]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[String.IsNullOrWhiteSpace(OutRegexAndFilePathByReport(&quot;Estados de Cuentas&quot;).Values.FirstOrDefault) AndAlso Convert.ToBoolean(InRPAConstants(&quot;VALIDATE_ACCOUNT_STATEMENTS&quot;))]" DisplayName="Se Obtuvo Estados de Cuentas?" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="If_14">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="304,526" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="FilePathByRegion" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_28">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vFilePathByRegion]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format("{0}\EDOS DE CTA AL {1:dd} {2} {1:yyyy}.xlsx", vSharedPathByRegion, InWorkDate, System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(InWorkDate.ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es"))).ToUpper)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <InvokeMethod DisplayName="AddError" sap:VirtualizedContainerService.HintSize="262,134" sap2010:WorkflowViewState.IdRef="InvokeMethod_14" MethodName="Add">
+            <InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, s:String[])">[vReportNotFoundList]</InArgument>
+            </InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="x:String">Estados de Cuentas</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[{ "EDOS DE CTA AL dd MES aaaa.xlsx", vFilePathByRegion }]</InArgument>
+          </InvokeMethod>
+          <Assign DisplayName="IsValidatedToRunOpenPay=FALSE" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_17">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[vIsValidatedToRunOpenPay]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="IsValidatedToRunVesta=FALSE" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_18">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[vIsValidatedToRunVesta]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[String.IsNullOrWhiteSpace(OutRegexAndFilePathByReport(&quot;Open Pay Reporte Complemento de Transacciones&quot;).Values.FirstOrDefault) AndAlso Convert.ToBoolean(InRPAConstants(&quot;VALIDATE_OPENPAY_TRANSACTION_REPORT_COMPLEMENT&quot;))]" DisplayName="Se Obtuvo Open Pay Reporte Complemento de Transacciones?" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="If_15">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="304,426" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="FilePathByRegion" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_29">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vFilePathByRegion]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format("{0}/TransactionReportComplementR{1}_{2:dd-MM-yyyyhh_mm_ss}.csv", vFtpPathByRegion, InOutRegion.Key, InWorkDate)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <InvokeMethod DisplayName="AddError" sap:VirtualizedContainerService.HintSize="262,134" sap2010:WorkflowViewState.IdRef="InvokeMethod_15" MethodName="Add">
+            <InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, s:String[])">[vReportNotFoundList]</InArgument>
+            </InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="x:String">Open Pay Reporte Complemento de Transacciones</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[{ "TransactionReportComplementR#_dd-mm-aaaahh_mm_ss.csv", vFilePathByRegion }]</InArgument>
+          </InvokeMethod>
+          <Assign DisplayName="IsValidatedToRunOpenPay=FALSE" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_19">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[vIsValidatedToRunOpenPay]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[String.IsNullOrWhiteSpace(OutRegexAndFilePathByReport(&quot;Vesta Reporte Universal&quot;).Values.FirstOrDefault) AndAlso Convert.ToBoolean(InRPAConstants(&quot;VALIDATE_VESTA_UNIVERSAL_REPORT&quot;))]" DisplayName="Se ObtuvoVesta Reporte Universal?" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="If_16">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="304,426" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="FilePathByRegion" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_30">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vFilePathByRegion]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format("{0}\{1:yyyy_MM_dd}_REPORTE_UNIVERSAL_VESTA.xlsx", vSharedPathByRegion, InWorkDate)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <InvokeMethod DisplayName="AddError" sap:VirtualizedContainerService.HintSize="262,134" sap2010:WorkflowViewState.IdRef="InvokeMethod_16" MethodName="Add">
+            <InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, s:String[])">[vReportNotFoundList]</InArgument>
+            </InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="x:String">Vesta Reporte Universal</InArgument>
+            <InArgument x:TypeArguments="s:String[]">[{ "aaaa_mm_dd_REPORTE_UNIVERSAL_VESTA.xlsx", vFilePathByRegion }]</InArgument>
+          </InvokeMethod>
+          <Assign DisplayName="IsValidatedToRunVesta=FALSE" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_20">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[vIsValidatedToRunVesta]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[InOutRegion.Value.ContainsKey(&quot;IsValidatedToRunOpenPay&quot;)]" DisplayName="IsValidatedToRunOpenPay" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="If_17">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Assign DisplayName="IsValidatedToRunOpenPay" sap:VirtualizedContainerService.HintSize="262.4,60" sap2010:WorkflowViewState.IdRef="Assign_21">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[InOutRegion.Value("IsValidatedToRunOpenPay")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[vIsValidatedToRunOpenPay.ToString]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+      <If.Else>
+        <InvokeMethod DisplayName="IsValidatedToRunOpenPay" sap:VirtualizedContainerService.HintSize="236.8,133.6" sap2010:WorkflowViewState.IdRef="InvokeMethod_12" MethodName="Add">
+          <InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[InOutRegion.Value]</InArgument>
+          </InvokeMethod.TargetObject>
+          <InArgument x:TypeArguments="x:String">IsValidatedToRunOpenPay</InArgument>
+          <InArgument x:TypeArguments="x:String">[vIsValidatedToRunOpenPay.ToString]</InArgument>
+        </InvokeMethod>
+      </If.Else>
+    </If>
+    <If Condition="[InOutRegion.Value.ContainsKey(&quot;IsValidatedToRunVesta&quot;)]" DisplayName="IsValidatedToRunVesta" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="If_18">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Assign DisplayName="IsValidatedToRunVesta" sap:VirtualizedContainerService.HintSize="262.4,60" sap2010:WorkflowViewState.IdRef="Assign_22">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[InOutRegion.Value("IsValidatedToRunVesta")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[vIsValidatedToRunVesta.ToString]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+      <If.Else>
+        <InvokeMethod DisplayName="IsValidatedToRunVesta" sap:VirtualizedContainerService.HintSize="236.8,133.6" sap2010:WorkflowViewState.IdRef="InvokeMethod_13" MethodName="Add">
+          <InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[InOutRegion.Value]</InArgument>
+          </InvokeMethod.TargetObject>
+          <InArgument x:TypeArguments="x:String">IsValidatedToRunVesta</InArgument>
+          <InArgument x:TypeArguments="x:String">[vIsValidatedToRunVesta.ToString]</InArgument>
+        </InvokeMethod>
+      </If.Else>
+    </If>
+    <If Condition="[vReportNotFoundList IsNot Nothing AndAlso vReportNotFoundList.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="484,415" sap2010:WorkflowViewState.IdRef="If_19">
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="242,267" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="vErrorMessageUDC" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Trace" Message="[String.Join(Environment.NewLine, vReportNotFoundList.Select(Function(report) String.Format(&quot;No se obtuvo el reporte de &quot;&quot;{0}&quot;&quot;, con formato de &quot;&quot;{1}&quot;&quot;&quot;, report.Key, report.Value(0))))]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+          <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" DisplayName="ERROR_105" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_4" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="ERROR_105" OutValue="[vErrorMessageUDC]" />
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_13" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;br/&gt;&lt;table border='1'&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tipo Reporte&lt;/th&gt;&lt;th&gt;Formato Nombre Archivo&lt;/th&gt;&lt;th&gt;Ruta Esperada Archivo&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{1}&lt;/tbody&gt;&lt;/table&gt;&lt;/li&gt;&quot;, vErrorMessageUDC, String.Join(String.Empty, vReportNotFoundList.Select(Function(report) String.Format(&quot;&lt;tr&gt;&lt;td&gt;{0}&lt;/td&gt;&lt;td&gt;{1}&lt;/td&gt;&lt;td&gt;{2}&lt;/td&gt;&lt;/tr&gt;&quot;, report.Key, report.Value(0), report.Value(1)))))]" OutResultMessage="[OutErrorMessage]" />
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

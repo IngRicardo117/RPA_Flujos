@@ -1,0 +1,260 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="_2_GenerateDynamicParams" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InEmpatesLayoutFilePathList" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1391,2636</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>_2_GenerateDynamicParams_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="21">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="46">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Se recibe una lista de archivos para procesamiento de parámetros dinámicos.&#xA;&#xA;Por el momento esta configuración solo se hace para la región 9, sin embargo, quedará parametrizada en los UDCs" DisplayName="GenerateDynamicParams" sap:VirtualizedContainerService.HintSize="1255,2531" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="vEmpatesLayoutFilePathListHasElements" />
+      <Variable x:TypeArguments="x:String" Default="NO EXISTEN ARCHIVOS PENDIENTES PARA GENERAR PARÁMETROS DINÁMICOS DE EMPATES RESULTANTES DEL STEP 6 EN EL DIRECTORIO DE TRABAJO, PENDIENTE PARA PROCESAR POR EL ROBOT." Name="MSG_NO_EMPATES_FILE_TO_PROC" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Obtiene bandera para determinar si la lista de archivos de empates por región, contiene elementos para procesar." sap:VirtualizedContainerService.HintSize="1213,109" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_1" InObjectList="[InEmpatesLayoutFilePathList]" OutIsListHasElements="[vEmpatesLayoutFilePathListHasElements]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </au:ValidateListHasElements>
+    <If sap2010:Annotation.AnnotationText="Verificar bandera para conocer si hay archivos de empates por procesar" Condition="[vEmpatesLayoutFilePathListHasElements]" DisplayName="Verify vEmpatesLayoutFilePathListHasElements" sap:VirtualizedContainerService.HintSize="1213,2233" sap2010:WorkflowViewState.IdRef="If_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Iterar sobre cada archivo de empates por Región." DisplayName="Iterate on Empates Files" sap:VirtualizedContainerService.HintSize="906,2054" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[InEmpatesLayoutFilePathList.Keys]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="x:String">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:String" Name="vRegion" />
+              </ActivityAction.Argument>
+              <Sequence sap2010:Annotation.AnnotationText="Procesamiento individual de cada archivo por región." DisplayName="Process Empates File" sap:VirtualizedContainerService.HintSize="870,1889" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:Boolean" Name="vEmpatesIsDynamic" />
+                  <Variable x:TypeArguments="x:String" Name="vEmpatesIsDynamicUDC" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence sap2010:Annotation.AnnotationText="Obtener parámetros para el procesamiento de parámetros dinámicos de empates por región" DisplayName="Get Parameters Per Region UDC" sap:VirtualizedContainerService.HintSize="828,427" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC EMPATES_IS_DYNAMIC_R# que permite identificar si se debe manejar parámetros dinámicos para empates en la región específica." DisplayName="GetValue EMPATES_IS_DYNAMIC" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_1" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="[String.Format(&quot;EMPATES_IS_DYNAMIC_{0}&quot;, vRegion)]" OutValue="[vEmpatesIsDynamicUDC]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </au:GetValueFromDictionary>
+                  <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC EMPATES_IS_DYNAMIC_R# " DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vEmpatesIsDynamicUDC]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InUDCName">[String.Format("EMPATES_IS_DYNAMIC_{0}", vRegion)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR SI SE GENERAN PARÁMETROS DINÁMICOS PARA EL PROCESAMIENTO DE EMPATES</InArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+                <If sap2010:Annotation.AnnotationText="Verifica si existieron errores al obtener los parámetros para la región actual. Si no existen errores prosigue con el procesamiento dinámico." Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify Get Params Error" sap:VirtualizedContainerService.HintSize="828,308" sap2010:WorkflowViewState.IdRef="If_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Procesamiento de parámetros dinámicos para Región 9" DisplayName="Invoke Workflow Dyn Params OneToOne" sap:VirtualizedContainerService.HintSize="379,118" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="States/SubProcess/Step6/Operations/GenerateAddTextCatalog.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="InEmpatesFilePath">[InEmpatesLayoutFilePathList(vRegion)]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="InGenerationType">INIT</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="InRegion">[vRegion]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:InvokeWorkflowFile>
+                  </If.Then>
+                </If>
+                <If sap2010:Annotation.AnnotationText="Verifica si existieron errores al generar las reglas uno a uno a partir de los datos de partidas abiertas." Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify Dynamic OneToOne Rules Error" sap:VirtualizedContainerService.HintSize="828,951" sap2010:WorkflowViewState.IdRef="If_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence sap:VirtualizedContainerService.HintSize="683,772" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap2010:Annotation.AnnotationText="Convertir valor de UDC a bandera para verificar si se deben generar parámetros dinámicos o no" DisplayName="Assign vEmpatesIsDynamic" sap:VirtualizedContainerService.HintSize="641,117" sap2010:WorkflowViewState.IdRef="Assign_1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Boolean">[vEmpatesIsDynamic]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Boolean">[Convert.ToBoolean(vEmpatesIsDynamicUDC)]</InArgument>
+                        </Assign.Value>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Assign>
+                      <If sap2010:Annotation.AnnotationText="Verificar si la región requiere establecer parámetros dinámicos" Condition="[vEmpatesIsDynamic]" DisplayName="Verify If Must Generate Dynamic Params" sap:VirtualizedContainerService.HintSize="641,523" sap2010:WorkflowViewState.IdRef="If_1">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If.Then>
+                          <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Se establece un condicional por región, ya que en este momento la única parametrización dinámica soportada es para la región 9." DisplayName="Switch vRegion" Expression="[vRegion]" sap:VirtualizedContainerService.HintSize="496,344" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                            <Switch.Default>
+                              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Acumular Error durante toda la ejecución de las iteraciones" DisplayName="Invoke Workflow Acummulate Lines" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="States\Utils\AcumulateLines.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="InCurrentText">[OutErrorMessage]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="InNewText">[String.Format("PARAMETRIZACIÓN DINÁMICA DE EMPATES NO SOPORTADA PARA LA REGIÓN {0}", vRegion)]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="OutResult">[OutErrorMessage]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:InvokeWorkflowFile>
+                            </Switch.Default>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" x:Key="R9" sap2010:Annotation.AnnotationText="Procesamiento de parámetros dinámicos" DisplayName="Invoke Workflow Dyn Params" sap:VirtualizedContainerService.HintSize="379,118" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="States/SubProcess/Step6/Operations/GenerateAddTextCatalog.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                                <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="InEmpatesFilePath">[InEmpatesLayoutFilePathList(vRegion)]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="InGenerationType">DYN</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="InRegion">[vRegion]</InArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:InvokeWorkflowFile>
+                          </Switch>
+                        </If.Then>
+                      </If>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:ForEach>
+      </If.Then>
+      <If.Else>
+        <Assign sap2010:Annotation.AnnotationText="En caso de no existir archivos por procesar arrojar mensaje de error" DisplayName="Assign OutErrorMessage" sap:VirtualizedContainerService.HintSize="262,102" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[MSG_NO_EMPATES_FILE_TO_PROC]</InArgument>
+          </Assign.Value>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Assign>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

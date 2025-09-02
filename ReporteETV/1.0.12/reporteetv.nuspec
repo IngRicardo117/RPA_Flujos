@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>ReporteETV</id>
+    <version>1.0.12</version>
+    <authors>VORG008</authors>
+    <owners>VORG008</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Robot para automatizar el proceso de generar reporte de posteo que sirve para validar las facturas para cada ETV.</description>
+    <releaseNotes>RAM: Fix on KillProcess continue on error para evitar fatal error cuando el comando se ejecuta en servidor con procesos concurrentes.</releaseNotes>
+    <dependencies>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="Apptividad.Core" version="[1.0.12]" />
+        <dependency id="ChangeColumnDatatype.Activities" version="[1.0.1]" />
+        <dependency id="Newtonsoft.Json" version="[11.0.2]" />
+        <dependency id="UiPath.Excel.Activities" version="[2.8.6]" />
+        <dependency id="UiPath.Mail.Activities" version="[1.10.4]" />
+        <dependency id="UiPath.System.Activities" version="[20.4.0]" />
+        <dependency id="UiPath.UIAutomation.Activities" version="[20.10.6]" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

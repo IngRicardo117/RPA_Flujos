@@ -1,0 +1,214 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GenerarConciliacionInicial" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InWorkDirectory" Type="InArgument(x:String)" />
+    <x:Property Name="InBankParamsDT" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InPreviousWorkDay" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>745,2103</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>GenerarConciliacionInicial_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="46">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="48">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GenerateInitialConciliation" sap:VirtualizedContainerService.HintSize="644,1958" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:DateTime" sap2010:Annotation.AnnotationText="Se registra el momento en el que inicia el sub-proceso" Default="[System.DateTime.Now]" Name="vStartProcessStep" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Ruta del directorio donde se obtienen los archivos de entrada fuente" Name="vPathSharedDirectory" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vWorkFilePathList" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vConcilInitFilePathList" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Flujo encargado de validar la ruta compartida. En caso de ejecución local (identificada por parámetro), se formateará la ruta relativa para tomar el directorio de ejecución." DisplayName="Invocar Workflow ValidatePathSharedDirectory" sap:VirtualizedContainerService.HintSize="602,144" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States\SubProcess\Step1\Operations\1_ValidatePathSharedDirectory.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutPathSharedDirectory">[vPathSharedDirectory]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <If sap2010:Annotation.AnnotationText="Si el directorio compartido fue validado exitosamente, se procede con el siguiente paso." Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Verificar Error en ValidatePathSharedDirectory" sap:VirtualizedContainerService.HintSize="602,353" sap2010:WorkflowViewState.IdRef="If_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Almacenar Estado de Cuenta se encargará de las siguientes acciones:&#xA;1. Obtener archivo de estado de cuenta de la carpeta compartida para la region actual.&#xA;2. Almacenar archivo en la carpeta de trabajo." DisplayName="Invocar Workflow StoreAccountStatus" sap:VirtualizedContainerService.HintSize="379,174" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="States/SubProcess/Step1/Operations/2_StoreAccountStatus.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InWorkDirectory">[InWorkDirectory]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutWorkFilePathList">[vWorkFilePathList]</OutArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InPathSharedDirectory">[vPathSharedDirectory]</InArgument>
+            <InArgument x:TypeArguments="sd:DataTable" x:Key="InBankParamsDT">[InBankParamsDT]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+    </If>
+    <If sap2010:Annotation.AnnotationText="Evaluar mensaje de error en flujo de almacenamiento de estado de cuenta. Si no existe error se continúa con la ejecución" Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Verificar Error en StoreAccountStatus" sap:VirtualizedContainerService.HintSize="602,364" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Formatear Estado de Cuenta se encargará de las siguientes acciones:&#xA;1. Extraer información del archivo de texto en variable para su uso posterior.&#xA;2. Procesar lineas y generar DataTable." DisplayName="Invocar Workflow FormatAccountStatus" sap:VirtualizedContainerService.HintSize="379,174" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="States/SubProcess/Step1/Operations/3_FormatAccountStatus.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InWorkFilePathList">[vWorkFilePathList]</InArgument>
+            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutConcilInitFilePathList">[vConcilInitFilePathList]</OutArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InWorkDirectory">[InWorkDirectory]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+    </If>
+    <If sap2010:Annotation.AnnotationText="Evaluar mensaje de error en proceso de formateo de registros de estado de cuenta. Si no existe error se continúa con la ejecución. " Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Verificar Error en FormatAccountStatus" sap:VirtualizedContainerService.HintSize="602,319" sap2010:WorkflowViewState.IdRef="If_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Acumulación de transacciones en Estados de Cuenta de forma mensual para cada región y banco" DisplayName="Invocar Workflow AccumulateMontlyTransactions" sap:VirtualizedContainerService.HintSize="379,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="States\SubProcess\Step1\Operations\5_AccumulateMonthlyTransactions.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InConcilInitFilePathList">[vConcilInitFilePathList]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+    </If>
+    <If sap2010:Annotation.AnnotationText="Evaluar mensaje de error en generación de acumulados de transacciones de forma mensual." Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Verificar Error en AccumulateMontlyTransactions" sap:VirtualizedContainerService.HintSize="602,364" sap2010:WorkflowViewState.IdRef="If_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Almacenar Conciliación Inicial se encargará de lo siguiente:&#xA;1. Insertar información procesada en DataTable del paso 2.&#xA;2. Insertar información en plantilla de trabajo.&#xA;3. Verificar si conciliación es diferente de 0.&#xA;4. Almacenar archivo resultante en carpeta de trabajo." DisplayName="Invocar Workflow StoreInitialConciliation" sap:VirtualizedContainerService.HintSize="379,174" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="States/SubProcess/Step1/Operations/4_VerifyInitialConciliation.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InConcilInitFilePathList">[vConcilInitFilePathList]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+    </If>
+    <ui:LogMessage sap2010:Annotation.AnnotationText="Imprime cuánto se tardó en finalizar el sub-proceso" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="602,122" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[String.Format(&quot;The process of Step 1 lasted {0} to complete&quot;, System.DateTime.Now - vStartProcessStep)]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

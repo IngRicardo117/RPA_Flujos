@@ -1,0 +1,359 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Descarga_OID_FTP" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:p="http://schemas.uipath.com/workflow/activities/ftp" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Password_FTP" Type="InArgument(x:String)" />
+    <x:Property Name="In_User_FTP" Type="InArgument(x:String)" />
+    <x:Property Name="In_Puerto_FTP" Type="InArgument(x:Int32)" />
+    <x:Property Name="In_IP_FTP" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Descarga_FTP" Type="InArgument(x:String)" />
+    <x:Property Name="In_Region" Type="InArgument(x:String)" />
+    <x:Property Name="In_Fecha_Ejecucion" Type="InArgument(s:DateTime)" />
+    <x:Property Name="In_Nombre_Insumo_OID" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Plantillas" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Log" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Temp" Type="InArgument(x:String)" />
+    <x:Property Name="In_Nombre_Reporte_OID" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Descarga_OID_FTP.In_Password_FTP>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_Password_FTP>
+  <this:Descarga_OID_FTP.In_User_FTP>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_User_FTP>
+  <this:Descarga_OID_FTP.In_Puerto_FTP>
+    <InArgument x:TypeArguments="x:Int32" />
+  </this:Descarga_OID_FTP.In_Puerto_FTP>
+  <this:Descarga_OID_FTP.In_IP_FTP>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_IP_FTP>
+  <this:Descarga_OID_FTP.In_Ruta_Descarga_FTP>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_Ruta_Descarga_FTP>
+  <this:Descarga_OID_FTP.In_Ruta_Plantillas>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_Ruta_Plantillas>
+  <this:Descarga_OID_FTP.In_Ruta_Log>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_Ruta_Log>
+  <this:Descarga_OID_FTP.In_Ruta_Temp>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_Ruta_Temp>
+  <this:Descarga_OID_FTP.In_Nombre_Reporte_OID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Descarga_OID_FTP.In_Nombre_Reporte_OID>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1192,792</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Descarga_OID_FTP_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="38">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.FTP</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.FTP.Enums</x:String>
+      <x:String>UiPath.FTP.Activities</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="42">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.FTP</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Descarga_OID_FTP" sap:VirtualizedContainerService.HintSize="400,81" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <p:WithFtpSession ClientCertificatePassword="{x:Null}" ClientCertificatePath="{x:Null}" ClientCertificateSecurePassword="{x:Null}" SecurePassword="{x:Null}" AcceptAllCertificates="True" CertificatePasswordInputModeSwitch="Password" ContinueOnError="False" DisplayName="FTP Scope" sap:VirtualizedContainerService.HintSize="496,640" Host="[In_IP_FTP]" sap2010:WorkflowViewState.IdRef="WithFtpSession_1" Password="[In_Password_FTP]" PasswordInputModeSwitch="Password" Port="[In_Puerto_FTP]" UseSftp="True" Username="[In_User_FTP]">
+      <p:WithFtpSession.Body>
+        <ActivityAction x:TypeArguments="p:IFtpSession">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="p:IFtpSession" Name="FtpSession" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="462,553" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="scg:IEnumerable(p:FtpObjectInfo)" Name="Lista_Archivos_FTP" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="400,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Funciones\Logs\LogWarn.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Log]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog">Inicia descarga de archivo OID.</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <Sequence DisplayName="Organiza Carpetas FTP OID" sap:VirtualizedContainerService.HintSize="400,81" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <p:EnumerateObjects ContinueOnError="False" DisplayName="Enumerate Objects" Files="[Lista_Archivos_FTP]" sap:VirtualizedContainerService.HintSize="582,90" sap2010:WorkflowViewState.IdRef="EnumerateObjects_2" Recursive="False" RemotePath="[In_Ruta_Descarga_FTP]" />
+              <ui:ForEach x:TypeArguments="p:FtpObjectInfo" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="582,1087" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[Lista_Archivos_FTP]">
+                <ui:ForEach.Body>
+                  <ActivityAction x:TypeArguments="p:FtpObjectInfo">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="p:FtpObjectInfo" Name="archivo" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="546,963" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="x:String" Name="Region" />
+                        <Variable x:TypeArguments="x:String" Name="Dia" />
+                        <Variable x:TypeArguments="x:String" Name="Mes" />
+                        <Variable x:TypeArguments="x:String" Name="Año" />
+                      </Sequence.Variables>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If Condition="[archivo.Type.ToString=&quot;Directory&quot;]" sap:VirtualizedContainerService.HintSize="484,247" sap2010:WorkflowViewState.IdRef="If_2">
+                        <If.Then>
+                          <ui:Continue sap:VirtualizedContainerService.HintSize="200,25" sap2010:WorkflowViewState.IdRef="Continue_1" />
+                        </If.Then>
+                        <If.Else>
+                          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_8">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="484,209" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                        <ui:MultipleAssign.AssignOperations>
+                          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                              <ui:AssignOperation.To>
+                                <OutArgument x:TypeArguments="x:String">[Region]</OutArgument>
+                              </ui:AssignOperation.To>
+                              <ui:AssignOperation.Value>
+                                <InArgument x:TypeArguments="x:String">[archivo.Name.Substring(archivo.Name.IndexOf("R"),3)]</InArgument>
+                              </ui:AssignOperation.Value>
+                            </ui:AssignOperation>
+                            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+                              <ui:AssignOperation.To>
+                                <OutArgument x:TypeArguments="x:String">[Dia]</OutArgument>
+                              </ui:AssignOperation.To>
+                              <ui:AssignOperation.Value>
+                                <InArgument x:TypeArguments="x:String">[archivo.Name.Substring(archivo.Name.IndexOf(Region)+Region.Count+1).Substring(0,2)]</InArgument>
+                              </ui:AssignOperation.Value>
+                            </ui:AssignOperation>
+                            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                              <ui:AssignOperation.To>
+                                <OutArgument x:TypeArguments="x:String">[Mes]</OutArgument>
+                              </ui:AssignOperation.To>
+                              <ui:AssignOperation.Value>
+                                <InArgument x:TypeArguments="x:String">[archivo.Name.Substring(archivo.Name.IndexOf(Region)+Region.Count+3).Substring(0,2)]</InArgument>
+                              </ui:AssignOperation.Value>
+                            </ui:AssignOperation>
+                            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+                              <ui:AssignOperation.To>
+                                <OutArgument x:TypeArguments="x:String">[Año]</OutArgument>
+                              </ui:AssignOperation.To>
+                              <ui:AssignOperation.Value>
+                                <InArgument x:TypeArguments="x:String">[archivo.Name.Substring(archivo.Name.IndexOf(Region)+Region.Count+5).Substring(0,4)]</InArgument>
+                              </ui:AssignOperation.Value>
+                            </ui:AssignOperation>
+                          </scg:List>
+                        </ui:MultipleAssign.AssignOperations>
+                      </ui:MultipleAssign>
+                      <p:UploadFiles ContinueOnError="False" Create="True" DisplayName="Upload Files" sap:VirtualizedContainerService.HintSize="484,138" sap2010:WorkflowViewState.IdRef="UploadFiles_1" LocalPath="[In_Ruta_Plantillas+&quot;Archivo_muestra.txt&quot;]" Overwrite="True" Recursive="False" RemotePath="[In_Ruta_Descarga_FTP+&quot;/&quot;+Año+&quot;/&quot;+Mes+&quot;/&quot;+Dia+&quot;/&quot;+Region.Replace(&quot;0&quot;,&quot;&quot;)]" />
+                      <p:MoveItem ContinueOnError="False" DisplayName="Move Item" sap:VirtualizedContainerService.HintSize="484,138" sap2010:WorkflowViewState.IdRef="MoveItem_1" NewPath="[In_Ruta_Descarga_FTP+&quot;/&quot;+Año+&quot;/&quot;+Mes+&quot;/&quot;+Dia+&quot;/&quot;+Region.Replace(&quot;0&quot;,&quot;&quot;)+&quot;/&quot;+archivo.Name]" Overwrite="False" RemotePath="[archivo.FullName]" />
+                    </Sequence>
+                  </ActivityAction>
+                </ui:ForEach.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:ForEach>
+            </Sequence>
+            <Sequence sap2010:Annotation.AnnotationText="Descarga el Insumo mas reciente del reporte OID ya que algunas veces no depositan el insumo del día.&#xD;&#xA;&#xD;&#xA;Tambien evalua si el reporte OID contiene información ya que en multiples ocasiones se ha depositado el insumo OID vacio" DisplayName="Descarga Insumo OID" sap:VirtualizedContainerService.HintSize="400,168" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:Boolean" Name="Bandera_Dia_Reporte" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[Bandera_Dia_Reporte=False]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="1150,1591" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1">
+                <ui:InterruptibleDoWhile.Body>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1114,1425" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <p:FileExists ContinueOnError="False" DisplayName="File Exists" Exists="[Bandera_Dia_Reporte]" sap:VirtualizedContainerService.HintSize="1052,90" sap2010:WorkflowViewState.IdRef="FileExists_1" RemotePath="[In_Ruta_Descarga_FTP+&quot;/&quot;+In_Fecha_Ejecucion.Year.ToString+&quot;/&quot;+In_Fecha_Ejecucion.ToString(&quot;MM&quot;)+&quot;/&quot;+In_Fecha_Ejecucion.ToString(&quot;dd&quot;)+&quot;/&quot;+In_Region+&quot;/&quot;+In_Nombre_Insumo_OID+In_Region.Insert(1,&quot;0&quot;)+&quot;_&quot;+In_Fecha_Ejecucion.ToString(&quot;ddMMyyyy&quot;)+&quot;.csv&quot;]" />
+                    <If Condition="[Bandera_Dia_Reporte]" DisplayName="Resta 1 dia al argumento de la fecha para buscar el día que tenga reporte" sap:VirtualizedContainerService.HintSize="1052,1184" sap2010:WorkflowViewState.IdRef="If_3">
+                      <If.Then>
+                        <Sequence DisplayName="Reporte encontrado" sap:VirtualizedContainerService.HintSize="607,1026" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="545,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Funciones\Logs\LogWarn.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Log]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog">["Reporte OID encontrado para el día "+ In_Fecha_Ejecucion.ToString("dd/MM/yyyy")+", comienza descarga de reporte."]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <p:DownloadFiles ContinueOnError="False" Create="False" DisplayName="Download files" sap:VirtualizedContainerService.HintSize="545,138" sap2010:WorkflowViewState.IdRef="DownloadFiles_1" LocalPath="[In_Ruta_Temp+In_Nombre_Reporte_OID]" Overwrite="True" Recursive="False" RemotePath="[In_Ruta_Descarga_FTP+&quot;/&quot;+In_Fecha_Ejecucion.Year.ToString+&quot;/&quot;+In_Fecha_Ejecucion.ToString(&quot;MM&quot;)+&quot;/&quot;+In_Fecha_Ejecucion.ToString(&quot;dd&quot;)+&quot;/&quot;+In_Region+&quot;/&quot;+In_Nombre_Insumo_OID+In_Region.Insert(1,&quot;0&quot;)+&quot;_&quot;+In_Fecha_Ejecucion.ToString(&quot;ddMMyyyy&quot;)+&quot;.csv&quot;]" />
+                          <If Condition="[System.IO.File.ReadAllLines(In_Ruta_Temp+In_Nombre_Reporte_OID).Length &gt; 1]" DisplayName="Evalua si el archhivo OID contiene información sino pasa al siguiente día" sap:VirtualizedContainerService.HintSize="545,584" sap2010:WorkflowViewState.IdRef="If_4">
+                            <If.Else>
+                              <Sequence sap:VirtualizedContainerService.HintSize="400,426" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[Bandera_Dia_Reporte]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Funciones\Logs\LogInfo.xaml">
+                                  <ui:InvokeWorkflowFile.Arguments>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog">["El reporte OID para el día "+ In_Fecha_Ejecucion.ToString("dd/MM/yyyy")+"no contiene información, se resta 1 día para busqueda de reporte."]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Log]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_estado" xml:space="preserve">Descarga Reporte OID: </InArgument>
+                                  </ui:InvokeWorkflowFile.Arguments>
+                                </ui:InvokeWorkflowFile>
+                                <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="s:DateTime">[In_Fecha_Ejecucion]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="s:DateTime">[In_Fecha_Ejecucion.AddDays(-1)]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Resta 1 día" sap:VirtualizedContainerService.HintSize="400,325" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Funciones\Logs\LogInfo.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog">["No existe reporte OID para el día "+ In_Fecha_Ejecucion.ToString("dd/MM/yyyy")+", se resta 1 día para busqueda de reporte."]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Log]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_estado" xml:space="preserve">Descarga Reporte OID: </InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_1">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="s:DateTime">[In_Fecha_Ejecucion]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="s:DateTime">[In_Fecha_Ejecucion.AddDays(-1)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ui:InterruptibleDoWhile.Body>
+              </ui:InterruptibleDoWhile>
+            </Sequence>
+          </Sequence>
+        </ActivityAction>
+      </p:WithFtpSession.Body>
+    </p:WithFtpSession>
+  </Sequence>
+</Activity>

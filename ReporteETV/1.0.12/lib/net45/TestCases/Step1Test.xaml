@@ -1,0 +1,220 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Step1Test" mva:VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1127,2532" sap2010:WorkflowViewState.IdRef="Step1Test_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="22">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="50">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="TestCase del Step1: Validar y obtener los archivos fuentes de entrada del directorio de compartido&#xA;Resultado Esperado:&#xA;* PAPELETAS CORRESPONSALES [MES]. [AÑO].xls (1 archivo)&#xA;* PAPELETAS [MES]. [AÑO].xls (1 archivo)&#xA;* BITÁCORA CONCILIACIÓN [REGION] [MES]. [AÑO].xlsx (9 archivos, 1 por región)&#xA;* BITÁCORA RECOLECCIÓN [REGION] [MES]. [AÑO].xlsx (9 archivos, 1 por región)" DisplayName="Step1Test" sap:VirtualizedContainerService.HintSize="838,2427" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:DateTime" Name="vWorkDate" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vRPAConstants" />
+      <Variable x:TypeArguments="x:String" Name="vErrorMessage" />
+      <Variable x:TypeArguments="x:String" Name="vWorkDirectory" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vOutBitacoraRecoleccionCACInputFilePathList" />
+      <Variable x:TypeArguments="x:String" Name="vOutPapeletasCorresponsalesInputFilePath" />
+      <Variable x:TypeArguments="x:String" Name="vOutPapeletasInputFilePath" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vOutBitacoraConciliacionETVInputFilePathList" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap2010:Annotation.AnnotationText="Definición de variables de entrada requeridas por el proceso principal&#xA;&#xA;Modificar los valores de las variables según las pruebas del TestCase&#xA;&#xA;NOTA&#xA;Para probar con un año diferente, modificar el UDCID=DATE_TODAY del archivo de configuraciones de &quot;TestCases\Data\UDCs.xlsx&quot;" DisplayName="TestCase: Variables de Entrada" sap:VirtualizedContainerService.HintSize="796,320" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Sequence>
+    <Sequence sap2010:Annotation.AnnotationText="* GetRPAConstants: Obtener configuraciones de &quot;TestCases\Data\UDCs.xlsx&quot; e inicializar vRPAConstants&#xA;* DATE_TODAY: Obtener la fecha de trabajo vWorkDate&#xA;* CreateWorkDirectory: Crear y obtener el directorio de trabajo" DisplayName="TestCase: Pre-Condiciones" sap:VirtualizedContainerService.HintSize="796,499" sap2010:WorkflowViewState.IdRef="Sequence_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Preconditions" sap:VirtualizedContainerService.HintSize="484,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="TestCases\Preconditions.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutRPAConstants">[vRPAConstants]</OutArgument>
+          <OutArgument x:TypeArguments="s:DateTime" x:Key="OutWorkDate">[vWorkDate]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutWorkDirectory">[vWorkDirectory]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutWorkOutputPath" />
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[String.IsNullOrWhiteSpace(vErrorMessage)]" sap:VirtualizedContainerService.HintSize="484,208" sap2010:WorkflowViewState.IdRef="If_8">
+        <If.Then>
+          <au:GetCompleteUDCPath sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetCompleteUDCPath_1" InCurrentProjectPath="[System.Environment.CurrentDirectory]" InRPAConstants="[vRPAConstants]" InUdcIdOfPath="PATH_INPUT_SOURCE_FILES" OutCompleteUDCPath="[vRPAConstants(&quot;PATH_INPUT_SOURCE_FILES&quot;)]" />
+        </If.Then>
+      </If>
+    </Sequence>
+    <Sequence sap2010:Annotation.AnnotationText="Proceso principal, secuencia de pasos para ejecutar el propósito del TestCase" DisplayName="TestCase: Proceso" sap:VirtualizedContainerService.HintSize="796,581" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If Condition="[String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="Evaluar si hubo error en CreateWorkDirectory" sap:VirtualizedContainerService.HintSize="566,458" sap2010:WorkflowViewState.IdRef="If_7">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <Sequence DisplayName="Continuar si no hubo error en CreateWorkDirectory" sap:VirtualizedContainerService.HintSize="421,310" sap2010:WorkflowViewState.IdRef="Sequence_7">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="379,91" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Trace" Message="[&quot;EJECUTANDO TEST CASE: STEP 1&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LogMessage>
+            <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Ejecutar Step1" sap:VirtualizedContainerService.HintSize="379,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="States\SubProcess\Step1\GetInputSourceFilesFromSharedPath.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[vRPAConstants]</InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[vWorkDate]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="InWorkDirectory">[vWorkDirectory]</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="OutPapeletasCorresponsalesInputFilePath">[vOutPapeletasCorresponsalesInputFilePath]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="OutPapeletasInputFilePath">[vOutPapeletasInputFilePath]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutBitacoraRecoleccionCACInputFilePathList">[vOutBitacoraRecoleccionCACInputFilePathList]</OutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutBitacoraConciliacionETVInputFilePathList">[vOutBitacoraConciliacionETVInputFilePathList]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </If.Then>
+      </If>
+    </Sequence>
+    <Sequence sap2010:Annotation.AnnotationText="Evalua cada uno de los resultados obtenidos del proceso y se valida si se cumple el TestCase" DisplayName="TestCase: Evaluar Resultados" sap:VirtualizedContainerService.HintSize="796,713" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If Condition="[String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="Evaluar si no hubo error en el proceso" sap:VirtualizedContainerService.HintSize="754,590" sap2010:WorkflowViewState.IdRef="If_3">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <Sequence DisplayName="Continuar si no hay errores" sap:VirtualizedContainerService.HintSize="375.2,441.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Default="SIN DATOS" Name="SIN_DATOS" />
+              <Variable x:TypeArguments="x:Boolean" Name="vIsBitacoraConciliacionETVExits" />
+              <Variable x:TypeArguments="x:Boolean" Name="vIsBitacoraRecoleccionCACExits" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="ValidateBitacoraRecoleccionCACExits" sap:VirtualizedContainerService.HintSize="333.6,88" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="States\Utils\ValidateListHasElements.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:Object" x:Key="InObjectList">[vOutBitacoraRecoleccionCACInputFilePathList]</InArgument>
+                <OutArgument x:TypeArguments="x:Boolean" x:Key="OutIsListHasElements">[vIsBitacoraRecoleccionCACExits]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="ValidateBitacoraConciliacionETVExits" sap:VirtualizedContainerService.HintSize="333.6,88" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="States\Utils\ValidateListHasElements.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:Object" x:Key="InObjectList">[vOutBitacoraConciliacionETVInputFilePathList]</InArgument>
+                <OutArgument x:TypeArguments="x:Boolean" x:Key="OutIsListHasElements">[vIsBitacoraConciliacionETVExits]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="333.6,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;RESULTADO: TEST CASE STEP 1 FINALIZADO CORRECTAMENTE&quot; + System.Environment.NewLine +&#xA;String.Format(&quot;vWorkDirectory: {0}&quot;, If(String.IsNullOrWhiteSpace(vWorkDirectory), SIN_DATOS, vWorkDirectory)) + System.Environment.NewLine +&#xA;String.Format(&quot;vOutPapeletasCorresponsalesInputFilePath: {0}&quot;, If(String.IsNullOrWhiteSpace(vOutPapeletasCorresponsalesInputFilePath), SIN_DATOS, vOutPapeletasCorresponsalesInputFilePath)) + System.Environment.NewLine +&#xA;String.Format(&quot;vOutPapeletasInputFilePath: {0}&quot;, If(String.IsNullOrWhiteSpace(vOutPapeletasInputFilePath), SIN_DATOS, vOutPapeletasInputFilePath)) + System.Environment.NewLine +&#xA;String.Format(&quot;vOutBitacoraRecoleccionCACInputFilePathList: {0}&quot;, If(Not vIsBitacoraRecoleccionCACExits, SIN_DATOS, String.Join(System.Environment.NewLine, vOutBitacoraRecoleccionCACInputFilePathList.Values))) + System.Environment.NewLine +&#xA;String.Format(&quot;vOutBitacoraConciliacionETVInputFilePathList: {0}&quot;, If(Not vIsBitacoraConciliacionETVExits, SIN_DATOS, String.Join(System.Environment.NewLine, vOutBitacoraConciliacionETVInputFilePathList.Values)))]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LogMessage>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="333.6,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[vErrorMessage]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+        </If.Else>
+      </If>
+    </Sequence>
+  </Sequence>
+</Activity>

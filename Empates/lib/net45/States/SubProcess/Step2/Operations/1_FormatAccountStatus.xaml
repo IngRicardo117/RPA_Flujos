@@ -1,0 +1,345 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="_1_FormatearEstadoDeCuenta" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:atec="clr-namespace:Apptividad.Telcel.Empates.CustomActivities;assembly=Apptividad.Telcel.Empates" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InWorkDirectory" Type="InArgument(x:String)" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="OutFormattedAccountStatusFilePathList" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InBankParamsDT" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InPreviousWorkDay" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1368,3761</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>_1_FormatearEstadoDeCuenta_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>Apptividad_Core.Utils</x:String>
+      <x:String>Apptividad.Telcel.Empates.CustomActivities</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="50">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>Apptividad.Core</AssemblyReference>
+      <AssemblyReference>Apptividad.Telcel.Empates</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="En este workflow se formatea el estado de cuenta para preparar el archivo antes de enviarse al convertidor" DisplayName="Format Account Status" sap:VirtualizedContainerService.HintSize="1201,3556" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="vInputFilePathList" />
+      <Variable x:TypeArguments="x:String" Name="vPathWorkInput" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Genera el directorio de descarga en el directorio de trabajo" DisplayName="CombineFolder" sap:VirtualizedContainerService.HintSize="1159,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="States\Utils\CombineFolder.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="InSubdirectory">[InRPAConstants("FOLDER_NAME_INPUT").ToString]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutResultPath">[vPathWorkInput]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InRootPath">[InWorkDirectory]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Desde este workflow se obtienen las rutas de todos los archivos de estados de cuenta que EXISTEN por región en la carpeta de trabajo.&#xA;&#xA;Se reutiliza la operación utilizada en el Step 1." DisplayName="GenerateFilePathsPerRegion" sap:VirtualizedContainerService.HintSize="1159,174" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States/Utils/GenerateFilePathsPerRegion.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InPathRootDirectory">[vPathWorkInput]</InArgument>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="OutFilePathList">[vInputFilePathList]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InFileFormatUDC" />
+        <InArgument x:TypeArguments="x:Boolean" x:Key="InIsAccountStatus">True</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InFileDescription" />
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="InBankParamsDT">[InBankParamsDT]</InArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="InRegions">[new String() { InRegion }]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="Verify Error on GenerateInputFilePaths" sap:VirtualizedContainerService.HintSize="1159,3050" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="1014,2902" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Default="No existen archivos de estados de cuenta en el directorio de trabajo, pendientes para procesar por el robot." Name="MSG_NO_ACC_STATUS_FILE_TO_PROC" />
+            <Variable x:TypeArguments="x:Boolean" Name="vInputFilePathHasElements" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Obtiene bandera para determinar si la lista de archivos de entrada por región, contiene elementos para procesar." sap:VirtualizedContainerService.HintSize="972,109" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_1" InObjectList="[vInputFilePathList]" OutIsListHasElements="[vInputFilePathHasElements]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </au:ValidateListHasElements>
+          <If sap2010:Annotation.AnnotationText="Se valida si la lista de archivos de estado de cuenta por región, contiene elementos para procesar." Condition="[vInputFilePathHasElements]" DisplayName="Verify if input file path list has elements" sap:VirtualizedContainerService.HintSize="972,2661" sap2010:WorkflowViewState.IdRef="If_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="665,2482" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap2010:Annotation.AnnotationText="Se inicializa el diccionario que contendrá las rutas con los archivos de estado de cuenta formateados listos para procesamiento por el convertidor" DisplayName="Inicializar OutFormattedAccountStatusFilePathList" sap:VirtualizedContainerService.HintSize="623,132" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[OutFormattedAccountStatusFilePathList]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String)]</InArgument>
+                  </Assign.Value>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Assign>
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Iterate through file paths" sap:VirtualizedContainerService.HintSize="623,2218" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[vInputFilePathList.Keys]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:String" Name="vRegion" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="587,2084" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Name="vCurrentInputFilePath" />
+                          <Variable x:TypeArguments="x:String" Name="vTextValueReplUDC" />
+                          <Variable x:TypeArguments="x:String" Name="vAccountStatusTextContent" />
+                          <Variable x:TypeArguments="x:String" Name="vErrorMessage" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap2010:Annotation.AnnotationText="Obtengo la ruta actual de acuerdo a la región" DisplayName="Assign vCurrentInputFilePath" sap:VirtualizedContainerService.HintSize="545,102" sap2010:WorkflowViewState.IdRef="Assign_2">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vCurrentInputFilePath]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[vInputFilePathList(vRegion)]</InArgument>
+                          </Assign.Value>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Assign>
+                        <Assign DisplayName="Initialize vErrorMessage" sap:VirtualizedContainerService.HintSize="545,60" sap2010:WorkflowViewState.IdRef="Assign_4">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC TEXT_REPL_PREV_CONVERSION_R# que permite obtener valor actual/valor a reemplazar en el archivo de estado de cuenta." DisplayName="GetValue TEXT_REPL_PREV_CONVERSION_R#" sap:VirtualizedContainerService.HintSize="545,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_1" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="[String.Format(&quot;{0}_{1}&quot;, &quot;TEXT_REPL_PREV_CONVERSION&quot;, vRegion)]" OutValue="[vTextValueReplUDC]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </au:GetValueFromDictionary>
+                        <ui:ReadTextFile sap2010:Annotation.AnnotationText="Se obtiene el contenido del archivo de texto del estado de cuenta desde la ruta del directorio de trabajo" Content="[vAccountStatusTextContent]" DisplayName="Read Work Text File" FileName="[vCurrentInputFilePath]" sap:VirtualizedContainerService.HintSize="545,121" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:ReadTextFile>
+                        <If sap2010:Annotation.AnnotationText="Se verifica el valor de UDC. Si el valor está vacio no se realizan reemplazos sobre el archivo de estado de cuenta" Condition="[Not String.IsNullOrEmpty(vTextValueReplUDC)]" DisplayName="Verify UDC Value vTextValueReplUDC" sap:VirtualizedContainerService.HintSize="545,1016" sap2010:WorkflowViewState.IdRef="If_3">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Secuencia" sap:VirtualizedContainerService.HintSize="376,826" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <Sequence.Variables>
+                                <Variable x:TypeArguments="x:String" Name="vTextToFind" />
+                                <Variable x:TypeArguments="x:String" Name="vTextToReplace" />
+                                <Variable x:TypeArguments="x:String" Name="vRegexToFind" />
+                              </Sequence.Variables>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign sap2010:Annotation.AnnotationText="Se obtiene el texto a buscar en el estado de cuenta" DisplayName="Asignar vTextToFind" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vTextToFind]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[vTextValueReplUDC.Split(","c)(0)]</InArgument>
+                                </Assign.Value>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Assign>
+                              <Assign sap2010:Annotation.AnnotationText="Se obtiene el texto a reemplazar en el estado de cuenta" DisplayName="Asignar vTextToReplace" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_7">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vTextToReplace]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[vTextValueReplUDC.Split(","c)(1)]</InArgument>
+                                </Assign.Value>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Assign>
+                              <Assign sap2010:Annotation.AnnotationText="Se obtiene expresión regular para realizar búsqueda del texto en cada línea del estado de cuenta" DisplayName="Asignar vRegexToFind" sap:VirtualizedContainerService.HintSize="334,117" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vRegexToFind]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[vTextValueReplUDC.Split(","c)(2)]</InArgument>
+                                </Assign.Value>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Assign>
+                              <atec:ReplaceBackwardsByKeyText InIndexLimitToFind="{x:Null}" sap2010:Annotation.AnnotationText="Se reemplaza el texto FOL por el específicado por región" DisplayName="Replace backwards by key text" sap:VirtualizedContainerService.HintSize="334,64" sap2010:WorkflowViewState.IdRef="ReplaceBackwardsByKeyText_1" InOutTextContent="[vAccountStatusTextContent]" InRegexToFind="[vRegexToFind]" InTextToFind="[vTextToFind]" InTextToReplace="[vTextToReplace]" OutErrorMessage="[vErrorMessage]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </atec:ReplaceBackwardsByKeyText>
+                              <ui:WriteTextFile sap2010:Annotation.AnnotationText="Se reemplaza el archivo de estado de cuenta en el directorio de trabajo con el archivo listo para procesar en el convertidor" DisplayName="Write Text File Ready to Convert" FileName="[vCurrentInputFilePath]" sap:VirtualizedContainerService.HintSize="334,189" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[vAccountStatusTextContent]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:WriteTextFile>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                        <If Condition="[String.IsNullOrEmpty(vErrorMessage)]" DisplayName="Verify Internal Error Message" sap:VirtualizedContainerService.HintSize="545,369" sap2010:WorkflowViewState.IdRef="If_4">
+                          <If.Then>
+                            <InvokeMethod sap2010:Annotation.AnnotationText="Se agrega la ruta del archivo de estado de cuenta convertido del directorio de trabajo en el diccionario de salida Key=Región&#xA;Value=InputFilePath" DisplayName="Add On OutFormattedAccountStatusFilePathList" sap:VirtualizedContainerService.HintSize="238,221" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add">
+                              <InvokeMethod.TargetObject>
+                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[OutFormattedAccountStatusFilePathList]</InArgument>
+                              </InvokeMethod.TargetObject>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <InArgument x:TypeArguments="x:String">[vRegion]</InArgument>
+                              <InArgument x:TypeArguments="x:String">[vCurrentInputFilePath]</InArgument>
+                            </InvokeMethod>
+                          </If.Then>
+                          <If.Else>
+                            <Assign DisplayName="AcumulateError" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_5">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[String.Format("{0}{1}{2}", OutErrorMessage, System.Environment.NewLine, vErrorMessage).Trim]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Assign sap2010:Annotation.AnnotationText="Asignar mensaje de error indicando que no existen archivos pendientes por procesar" DisplayName="Assign OutErrorMessage" sap:VirtualizedContainerService.HintSize="262,117" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[MSG_NO_ACC_STATUS_FILE_TO_PROC]</InArgument>
+                </Assign.Value>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Assign>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

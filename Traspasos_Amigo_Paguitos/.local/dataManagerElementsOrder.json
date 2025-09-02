@@ -1,0 +1,562 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Dt_Esporadico&Sequence_1451",
+        "Cantidad_Compensaciones&Sequence_1451",
+        "Cuenta_Esporadico&Sequence_1449",
+        "Dt_Catalogo_Cuentas&Sequence_1",
+        "Cantidad_Compensaciones&Sequence_1449",
+        "Dt_Esporadico&Sequence_1449",
+        "Dt_Permisibilidad&State_5",
+        "SystemError&Sequence_1",
+        "RutaBase&Sequence_1",
+        "ExisteElemento&Sequence_1",
+        "BusinessRule&Sequence_1",
+        "Mensaje&Sequence_1",
+        "Asunto_Correo&Sequence_1",
+        "Reintentos&Sequence_1",
+        "Bandera_Correo&Sequence_1",
+        "RutaLogs&Sequence_1",
+        "RutaHistorial&Sequence_1",
+        "RutaTemp&Sequence_1",
+        "RutaPlantillas&Sequence_1",
+        "fecha_ejecucion&Sequence_1",
+        "NombreProyecto&Sequence_1",
+        "Cfg&Sequence_1",
+        "DiasEnElMes&Sequence_1",
+        "fecha_ejecucion_total&Sequence_1",
+        "Contador&Sequence_1",
+        "Str_CuerpoHTML&Sequence_1",
+        "Dt_Bancos&Sequence_1",
+        "Array_Concepto_Cuenta&StateMachine_2",
+        "Dt_Estados&StateMachine_2",
+        "Estado&StateMachine_2",
+        "Concepto_Cuenta&StateMachine_2",
+        "Dt_estados_concepto_cuenta&StateMachine_2",
+        "Dt_Config&Sequence_20",
+        "Carpeta_Existe&Sequence_1410",
+        "Carpeta_Existe&Sequence_1434",
+        "Dt_Clase_doc&State_5",
+        "Array_Regiones_Prohibidas_F51&Sequence_1347",
+        "Bandera_ejecucion_F51&Sequence_1347",
+        "Dt_Partidas&Sequence_4",
+        "Linea_CuerpoHTML&Sequence_1344",
+        "Centro&Sequence_1344"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Region"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Procesa_Compensaciones_F51.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Bol_Sin_Partidas_Esporadico&Sequence_50",
+        "Dt_Esporadicos&Sequence_50",
+        "Ruta_Archivo_Compensaciones&Sequence_50",
+        "Ruta_Archivo_FBL5N&Sequence_50"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Ruta_Config",
+        "In_Cuenta_Esporadico",
+        "In_Sociedad",
+        "In_Clase_Cuenta_Cabecera",
+        "In_Clase_Cuenta_Compensacion",
+        "In_Dt_Permisibilidad",
+        "In_Estado",
+        "In_Concepto_Cuenta",
+        "In_Dt_Estados",
+        "In_Fecha_ejecucion",
+        "In_Dt_Bancos",
+        "Out_Business_Rule_Exception",
+        "In_Dt_Clase_doc",
+        "In_Cfg",
+        "In_Ruta_Logs",
+        "In_Region",
+        "In_Ruta_Plantillas",
+        "In_Ruta_Temp"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Papel_Trabajo/Filtra_Partidas_Insumo.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Dt_Creditos_Con_Cargo_Duplicado&Sequence_23",
+        "Dt_Cargos_Credito&Sequence_36",
+        "Dt_Compensaciones_NC&Sequence_1",
+        "Dt_RC_Cancelaciones&Sequence_5",
+        "Posicion_RR_Dt_Esporadicos&Sequence_83",
+        "Asignacion_RR&Sequence_83",
+        "Posicion_RR_Dt_Esporadicos&Sequence_67",
+        "Dt_Factura_Incompletas&Sequence_71",
+        "Dt_Credito&Sequence_44",
+        "Bandera_positivo&Sequence_44",
+        "Bandera_negativo&Sequence_44",
+        "Dt_Esporadico_Duplicados&Sequence_25",
+        "Dt_OID&Sequence_1",
+        "Dt_Esporadico&Sequence_1",
+        "Dt_Esporadicos_No_Procesables&Sequence_1",
+        "Dt_Esporadico_Insumo&Sequence_5",
+        "Dt_Tabla_Filtrada&Sequence_6",
+        "Array_Nomenclaturas_Asignaciones&Sequence_15",
+        "Contador&Sequence_15",
+        "Dt_Esporadico_Incompletos&Sequence_15"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "Out_Bol_Sin_Partidas_Esporadico",
+        "In_Concepto_Cuenta",
+        "Out_Archivo_Compensaciones",
+        "In_Ruta_Logs",
+        "In_Archivo_OID",
+        "In_Archivo_Esporadicos",
+        "In_Dt_Clase_Doc",
+        "In_Cfg",
+        "In_Region",
+        "In_Ruta_Temp",
+        "In_Ruta_Plantillas"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Elimina_lineas_Dt_Registros_Sin_Error_Vs_Dt_Compensacion_Manual.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "In_Out_Dt_Credito",
+        "In_Out_Dt_Esporadicos_Duplicados"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Ingresa_F51.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Ventana_Existe&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Referencia",
+        "In_Region",
+        "In_Fecha_ejecucion",
+        "In_Ruta_Logs",
+        "Out_Business_Rule_Exception"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Descarga_Tablas_FBL5N/Descarga_Tablas_Creditos_Paguitos.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Mensaje_Status&Sequence_13",
+        "Elemento_Existe&Sequence_17"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Fecha_ejecucion",
+        "Out_Archivo_Partidas_FBL5N",
+        "In_Cfg",
+        "In_Ruta_Logs",
+        "In_Ruta_Temp",
+        "In_Transaccion_FBL5N",
+        "In_Region",
+        "In_Cuenta",
+        "Tiempo_Espera_Consulta_SAP",
+        "In_Concepto_Cuenta"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Compensaciones_SAP/Procesamiento_Compensaciones_SAP.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Contador_Total_Partidas&Sequence_1",
+        "Partidas_Abiertas&Sequence_4",
+        "Dt_Esporadicos&Sequence_1",
+        "Contador&Sequence_2",
+        "Documento_Compensacion&Sequence_4",
+        "System_Error&TryCatch_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Cuenta_Productos",
+        "In_Cuenta_Gastos",
+        "In_Permisibilidad_Productos",
+        "In_Permisibilidad_Gastos",
+        "In_Nombre_Archivo_Macros",
+        "In_Sociedad",
+        "In_Ruta_Plantillas",
+        "In_Clase_Cuenta_Cabecera",
+        "In_Clase_Cuenta_Compensacion",
+        "In_Concepto_Cuenta",
+        "In_Ruta_Archivo_Compensaciones",
+        "In_Cuenta_Esporadicos",
+        "Out_Business_Rule_Exception",
+        "In_Fecha_ejecucion",
+        "In_Region",
+        "In_Transaccion_F51",
+        "In_Ruta_Logs",
+        "In_Cfg"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Login_SAP.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Password_SAP&Sequence_1",
+        "Usuario_SAP&Sequence_1",
+        "Elemento_existe&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Cfg",
+        "In_Ruta_Logs",
+        "In_Transaccion_SAP",
+        "In_Asset_Ingreso_SAP",
+        "In_Ambiente_SAP",
+        "In_estado",
+        "In_Carpeta_Orchestrator"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Ingresa_Datos_F51_Tratar_PAs.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Ventana_Existe&Sequence_1",
+        "Respuesta_Cuenta&Sequence_1",
+        "ExtractDataTable&Sequence_1",
+        "Contador&Sequence_2",
+        "Dt_Abonos&Sequence_2",
+        "Dt_Cargos&Sequence_2",
+        "Lista_Textos&Sequence_2",
+        "Celdas_Ocupadas&Sequence_2",
+        "Tabla_Texto_Log&Sequence_2",
+        "Celdas_disponibles&Sequence_9",
+        "Bandera_Compensacion_Exitosa&Sequence_9",
+        "Dt_Centros_Por_Banco&Sequence_9",
+        "Ventana_Existe&Sequence_550",
+        "Imagen_Barra_Status&Sequence_330",
+        "Mensaje_Partidas&Sequence_210",
+        "ExtractDataTable&Sequence_212",
+        "Dt_Abonos&Sequence_27",
+        "Dt_Cargos&Sequence_27",
+        "Bandera_Compensacion_Exitosa&Sequence_27",
+        "Tabla_Extraida_SAP&Sequence_211",
+        "Bandera_Compensacion_Exitosa&TryCatch_3",
+        "System_Error&TryCatch_3",
+        "Suma_Total_Cargos&Sequence_490",
+        "Suma_Total_Abonos&Sequence_490",
+        "Dt_Cargos_Filtrados&Sequence_490",
+        "Dt_Abonos_Filtrados&Sequence_490",
+        "Posicion_Centro&Sequence_490",
+        "Equivalencia_A&Sequence_490",
+        "Equivalencia_B&Sequence_490",
+        "Equivalencia_C&Sequence_490",
+        "Int_Posicion_Centro&Sequence_360",
+        "Dt_Combinaciones&Sequence_389",
+        "Columna_Valor_Max&Sequence_389",
+        "Dt_Columnas&Sequence_389",
+        "Ultima_Columna&Sequence_389",
+        "Respuesta_Combinaciones&Sequence_388",
+        "Lista_Objetos&Sequence_520",
+        "Array_Objetos&Sequence_520",
+        "Suma_elementos&Sequence_520",
+        "Dt_Empates_1a1&Sequence_537",
+        "Dt_Particionada&Sequence_539",
+        "Posicion_Documento&Sequence_542",
+        "Dt_Particionada_Cargos_Filtrados&Sequence_586",
+        "Posicion_Documento&Sequence_588",
+        "Salida&Sequence_519",
+        "Salida_metodo&Sequence_519",
+        "Salida_Objeto_Python&Sequence_519",
+        "Array_Empates&Sequence_528",
+        "Posicion_Documento&Sequence_527",
+        "Posicion_Documento&Sequence_386",
+        "Lista_elementos&Sequence_489",
+        "Celdas_disponibles_documento&Sequence_489",
+        "Dt_Cargos_Filtrados_Columna_Documento&Sequence_489",
+        "Documento_Compensacion&Sequence_489",
+        "Ventana_Existe&Sequence_396",
+        "Ventana_2_Existe&Sequence_399",
+        "Imagen_Barra_Status&Sequence_573",
+        "Tabla_Compensacion_Manual&Sequence_609",
+        "Dt_Marcados&Sequence_609",
+        "Posicion_Empate&Sequence_605",
+        "Dt_Partidas_Compensacion_Manual&Sequence_605",
+        "Importe_Compensacion&Sequence_488",
+        "Documento_Compensacion&Sequence_486",
+        "Tabla_Compensacion_Manual&Sequence_474",
+        "Posicion_Empate&Sequence_411"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Dt_Bancos",
+        "In_Dt_Centros",
+        "In_Ruta_Plantillas",
+        "In_Hoja_Plantilla_Combinaciones",
+        "In_Fecha_ejecucion",
+        "In_Region",
+        "In_Hoja_Layout_Compensaciones",
+        "In_Ruta_Logs",
+        "Out_Business_Rule_Exception",
+        "In_estado",
+        "In_Archivo_Compensaciones",
+        "In_Transaccion_SAP",
+        "In_Cfg",
+        "In_Archivo_Combinaciones_Python",
+        "In_Ruta_Aplicativo_Python",
+        "in_Ruta_Temp",
+        "in_CarpetaDeLaRegion",
+        "In_Fecha_Limite_Inferior_Filtrado_F51"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Compensaciones_SAP/Ejecuta_Compensacion_Partida_Resto.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Tabla_Cargos_SAP&Sequence_1",
+        "ExtractDataTable&Sequence_1",
+        "Suma_Total&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Region",
+        "In_Permisibilidad_Productos",
+        "In_Permisibilidad_Gastos",
+        "In_Cuenta_Productos",
+        "In_Cuenta_Gastos",
+        "In_Ruta_Plantillas",
+        "In_Ruta_Logs",
+        "In_estado",
+        "In_Factura",
+        "In_Asignacion",
+        "Out_Documento_Compensacion"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Ingresa_Datos_Compensacion.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Texto_Compensacion&Sequence_34",
+        "Ventana_Existe&Sequence_1",
+        "Respuesta_Cuenta&Sequence_41",
+        "Imagen_Barra_Status&Sequence_38"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Clase_Cuenta_Cabecera_Partida",
+        "Out_Sin_Partidas_Abiertas",
+        "In_Region",
+        "In_Fecha_ejecucion",
+        "In_Ruta_Logs",
+        "Out_Business_Rule_Exception",
+        "In_Referencia",
+        "In_Cuenta_Esporadicos",
+        "In_Sociedad",
+        "In_Cfg",
+        "In_Ruta_Plantillas",
+        "In_estado",
+        "In_Clase_Cuenta_Cabecera",
+        "In_Clase_Cuenta_Compensacion",
+        "In_Asignacion",
+        "In_Factura"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Script/Script_Partida_Resto.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "Salida_script",
+        "In_Region",
+        "In_Permisibilidad_Productos",
+        "In_Permisibilidad_Gastos",
+        "In_Cuenta_Productos",
+        "In_Cuenta_Gastos",
+        "In_Asignacion",
+        "In_Factura",
+        "In_Ruta_Script"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Script/Script_Cabecera.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "Out_Salida_script",
+        "In_Factura",
+        "In_Asignacion",
+        "In_Clase_Compensacion",
+        "In_Cuenta_Esporadico",
+        "In_Ruta_Plantillas",
+        "In_Sociedad",
+        "In_Referencia",
+        "In_Fecha_documento",
+        "In_Clase_Documento",
+        "In_Moneda",
+        "In_Fecha_Contabilizacion",
+        "In_Texto_Compensacion",
+        "In_Periodo",
+        "In_Ruta_Script"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Script/Script_Inserta_Asignacion_Factura.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Salida_script&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "Out_Sin_Partidas_Abiertas",
+        "In_Ruta_Script",
+        "In_Asignacion",
+        "In_Factura"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Logs/LogInfo.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_mensajeLog",
+        "in_rutaLog",
+        "in_estado"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/MatarProcesos.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "procesos&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_RutaLogs"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Logs/LogWarn.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_rutaLog",
+        "in_mensajeLog"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Descarga_Insumos_OID/Descarga_OID_FTP.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Lista_Archivos_FTP&Sequence_2",
+        "Region&Sequence_7",
+        "Dia&Sequence_7",
+        "Mes&Sequence_7",
+        "Año&Sequence_7",
+        "Bandera_Dia_Reporte&Sequence_10"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Password_FTP",
+        "In_User_FTP",
+        "In_Puerto_FTP",
+        "In_IP_FTP",
+        "In_Ruta_Descarga_FTP",
+        "In_Region",
+        "In_Fecha_Ejecucion",
+        "In_Nombre_Insumo_OID",
+        "In_Ruta_Plantillas",
+        "In_Ruta_Log",
+        "In_Ruta_Temp",
+        "In_Nombre_Reporte_OID"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Script/Script_Salida_Cabecera.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "In_Ruta_Script"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Compensacion_SAP/Generapartidaresto.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Pantalla_Bancos&Sequence_14"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_Region",
+        "In_Permisibilidad_Productos",
+        "In_Permisibilidad_Gastos",
+        "In_Cuenta_Productos",
+        "In_Cuenta_Gastos",
+        "In_Asignacion",
+        "In_Factura",
+        "Out_Documento_Compensacion",
+        "In_Ruta_Plantillas"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Funciones/Envio_Correos/Enviar_Correo_Finalizacion.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Fecha_Ejecucion&Sequence_1",
+        "cuerpomail&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "In_AsuntoCorreo",
+        "In_Cfg",
+        "In_mensaje",
+        "In_Fecha_ejecucion",
+        "In_Tiempo_dif",
+        "In_Mes",
+        "In_Ruta_Plantilla_Correo",
+        "In_Nombre_Bot",
+        "In_Tabla_Partidas",
+        "In_Region",
+        "In_Ruta_Plantilla_Correo_Error",
+        "In_Ruta_Plantilla_Correo_Error_Negocio",
+        "In_Ruta_Archivo_Resultante"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    }
+  ]
+}

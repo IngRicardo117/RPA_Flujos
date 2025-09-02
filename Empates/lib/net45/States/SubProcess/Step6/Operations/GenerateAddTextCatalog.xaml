@@ -1,0 +1,791 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="DynamicParamsForR9" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:atec="clr-namespace:Apptividad.Telcel.Empates.CustomActivities;assembly=Apptividad.Telcel.Empates" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InEmpatesFilePath" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Tipo para generar los textos del catálogo. Por el momento son dos: 1. DYN: Dinámico. 2. INIT: Inicial que contempla mismo texto y mismo monto en cargos y abonos." Name="InGenerationType" Type="InArgument(x:String)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1280,5125</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>DynamicParamsForR9_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="25">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.Reflection</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="29">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Generación de textos adicionales de catálogo para las diferentes regiones." DisplayName="GenerateAddTextCatalog" sap:VirtualizedContainerService.HintSize="1219,5060" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="vInitCellEmpatesBloque1UDC" />
+      <Variable x:TypeArguments="x:String" Name="vInitCellEmpatesBloque2UDC" />
+      <Variable x:TypeArguments="x:String" Name="vInitCellEmpatesBloque3UDC" />
+      <Variable x:TypeArguments="x:String" Name="vNextGroupParamsEmpatesUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetConciliarUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetParametrosUDC" />
+      <Variable x:TypeArguments="x:Double" Name="vMaxLimitDiffEmpates" />
+      <Variable x:TypeArguments="x:Double" Name="vMinLimitDiffEmpates" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap2010:Annotation.AnnotationText="Obtener parámetros para el procesamiento de parámetros dinámicos de empates por región" DisplayName="Get Parameters For Dynamic Params" sap:VirtualizedContainerService.HintSize="1177,138" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="vMaxLimitDiffEmpatesUDC" />
+        <Variable x:TypeArguments="x:String" Name="vMinLimitDiffEmpatesUDC" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_1 que permite identificar la celda para inserción de datos dinámicos en el bloque 1 de parámetros." DisplayName="GetValue CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_1" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_1" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_1" OutValue="[vInitCellEmpatesBloque1UDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_1" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vInitCellEmpatesBloque1UDC]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCName">CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_1</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR CELDA PARA INSERCIÓN DE PARÁMETROS DINÁMICOS EN BLOQUE 1</InArgument>
+          <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_2 que permite identificar la celda para inserción de datos dinámicos en el bloque 2 de parámetros." DisplayName="GetValue CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_2" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_2" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_2" OutValue="[vInitCellEmpatesBloque2UDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_2" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vInitCellEmpatesBloque2UDC]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCName">CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_2</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR CELDA PARA INSERCIÓN DE PARÁMETROS DINÁMICOS EN BLOQUE 2</InArgument>
+          <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_3 que permite identificar la celda para inserción de datos dinámicos en el bloque 3 de parámetros." DisplayName="GetValue CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_3" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_3" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_3" OutValue="[vInitCellEmpatesBloque3UDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_3" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vInitCellEmpatesBloque3UDC]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCName">CELL_NAME_EMPATES_INIT_DYN_PARAMS_BLOCK_3</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR CELDA PARA INSERCIÓN DE PARÁMETROS DINÁMICOS EN BLOQUE 3</InArgument>
+          <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_EMPATES_DYN_PARAMS_NEXT_GROUP que permite identificar el siguiente grupo de parámetros para manejo de parámetros dinámicos." DisplayName="GetValue CELL_NAME_EMPATES_DYN_PARAMS_NEXT_GROUP" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_4" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_EMPATES_DYN_PARAMS_NEXT_GROUP" OutValue="[vNextGroupParamsEmpatesUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC CELL_NAME_EMPATES_DYN_PARAMS_NEXT_GROUP" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vNextGroupParamsEmpatesUDC]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCName">CELL_NAME_EMPATES_DYN_PARAMS_NEXT_GROUP</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR SIGUIENTE GRUPO DE PARÁMETROS DINÁMICOS</InArgument>
+          <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_EMPATES_CONCILIAR que permite identificar la hoja de trabajo donde se ingresará la información de registros que se van a conciliar." DisplayName="GetValue SHEET_NAME_EMPATES_CONCILIAR" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_5" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_EMPATES_CONCILIAR" OutValue="[vSheetConciliarUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SHEET_NAME_EMPATES_CONCILIAR" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSheetConciliarUDC]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SHEET_NAME_EMPATES_CONCILIAR</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR LA HOJA DE TRABAJO DONDE SE INGRESARÁN LOS REGISTROS QUE SE VAN A CONCILIAR</InArgument>
+          <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_EMPATES_PARAMETROS que permite identificar la hoja de trabajo donde se manejan los parámetros para el proceso de empates." DisplayName="GetValue SHEET_NAME_EMPATES_PARAMETROS" sap:VirtualizedContainerService.HintSize="334,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_6" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_EMPATES_PARAMETROS" OutValue="[vSheetParametrosUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SHEET_NAME_EMPATES_PARAMETROS" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSheetParametrosUDC]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SHEET_NAME_EMPATES_PARAMETROS</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">IDENTIFICAR LA HOJA DE TRABAJO DONDE SE HACE MANEJO DE LOS PARÁMETROS PARA EL PROCESO DE EMPATES</InArgument>
+          <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC MAX_LIMIT_DIFF_EMPATES que permite identificar el límite superior sobre la sumatoria de partidas de Empate" DisplayName="GetValue MAX_LIMIT_DIFF_EMPATES" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_7" InDefaultValueOPTIONAL="0.99" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="MAX_LIMIT_DIFF_EMPATES" OutValue="[vMaxLimitDiffEmpatesUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <Assign DisplayName="Assign vMaxLimitDiffEmpates" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_16">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[vMaxLimitDiffEmpates]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[Convert.ToDouble(vMaxLimitDiffEmpatesUDC)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC MIN_LIMIT_DIFF_EMPATES que permite identificar el límite inferior sobre la sumatoria de partidas de Empate" DisplayName="GetValue MIN_LIMIT_DIFF_EMPATES" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_8" InDefaultValueOPTIONAL="-0.99" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="MIN_LIMIT_DIFF_EMPATES" OutValue="[vMinLimitDiffEmpatesUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <Assign DisplayName="Assign vMinLimitDiffEmpates" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_17">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Double">[vMinLimitDiffEmpates]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Double">[Convert.ToDouble(vMinLimitDiffEmpatesUDC)]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <If sap2010:Annotation.AnnotationText="Se verifica si existen errores al momento de obtener parámetros" Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify Get Params Error" sap:VirtualizedContainerService.HintSize="1177,4759" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="1032,4580" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ExcelApplicationScope Password="{x:Null}" sap2010:Annotation.AnnotationText="Scope de Excel para procesamiento de plantilla de empates" DisplayName="Excel Scope for Empates File" sap:VirtualizedContainerService.HintSize="990,4488" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" Visible="False" WorkbookPath="[InEmpatesFilePath]">
+            <ui:ExcelApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                </ActivityAction.Argument>
+                <Sequence sap:VirtualizedContainerService.HintSize="956,4348" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence sap2010:Annotation.AnnotationText="Procesamiento de parámetros dinámicos en plantilla de Excel" DisplayName="Do Empates File" sap:VirtualizedContainerService.HintSize="914,4256" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="vInitCellEmpatesBloque1" />
+                      <Variable x:TypeArguments="x:String" Name="vInitCellEmpatesBloque2" />
+                      <Variable x:TypeArguments="x:String" Name="vInitCellEmpatesBloque3" />
+                      <Variable x:TypeArguments="x:String" Name="vNextGroupParamsEmpates" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAllTransactionsDT" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vTransactions14101461DT" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAccounts1490DT" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAccounts14101461DT" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAccountsDT" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAccountsDataDT" />
+                      <Variable x:TypeArguments="x:Double" Name="vLastGroupConsecutive" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAccountGroupsDT" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="vAccountGroupCodesDT" />
+                      <Variable x:TypeArguments="x:Boolean" Name="vAccountsDTHasElements" />
+                      <Variable x:TypeArguments="scg:IEnumerable(x:Object)" Name="vCurrentAccounts" />
+                      <Variable x:TypeArguments="x:String" Name="vAllTextsColumn" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence sap2010:Annotation.AnnotationText="Se limpia la plantilla y prepara planiltillas de parametros" DisplayName="Prepare Initial Values for Parameters" sap:VirtualizedContainerService.HintSize="872,778" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:ExcelReadCell sap2010:Annotation.AnnotationText="Se obtiene el la celda que contiene el ultimo parametro estatico del bloque 1." Cell="[vInitCellEmpatesBloque1UDC]" DisplayName="Get Fin Parametros Estaticos Bloque 1" sap:VirtualizedContainerService.HintSize="334,101" sap2010:WorkflowViewState.IdRef="ExcelReadCell_1" SheetName="[vSheetParametrosUDC]">
+                        <ui:ExcelReadCell.Result>
+                          <OutArgument x:TypeArguments="x:String">[vInitCellEmpatesBloque1]</OutArgument>
+                        </ui:ExcelReadCell.Result>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ExcelReadCell>
+                      <ui:ExcelReadCell sap2010:Annotation.AnnotationText="Se obtiene el la celda que contiene el ultimo parametro estatico del bloque 2." Cell="[vInitCellEmpatesBloque2UDC]" DisplayName="Get Fin Parametros Estaticos Bloque 2" sap:VirtualizedContainerService.HintSize="334,101" sap2010:WorkflowViewState.IdRef="ExcelReadCell_2" SheetName="[vSheetParametrosUDC]">
+                        <ui:ExcelReadCell.Result>
+                          <OutArgument x:TypeArguments="x:String">[vInitCellEmpatesBloque2]</OutArgument>
+                        </ui:ExcelReadCell.Result>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ExcelReadCell>
+                      <ui:ExcelReadCell sap2010:Annotation.AnnotationText="Se obtiene el la celda que contiene el ultimo parametro estatico del bloque 3." Cell="[vInitCellEmpatesBloque3UDC]" DisplayName="Get Fin Parametros Estaticos Bloque 3" sap:VirtualizedContainerService.HintSize="334,101" sap2010:WorkflowViewState.IdRef="ExcelReadCell_3" SheetName="[vSheetParametrosUDC]">
+                        <ui:ExcelReadCell.Result>
+                          <OutArgument x:TypeArguments="x:String">[vInitCellEmpatesBloque3]</OutArgument>
+                        </ui:ExcelReadCell.Result>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ExcelReadCell>
+                      <ui:ExcelReadCell sap2010:Annotation.AnnotationText="Se obtiene el siguiente numero de grupo disponible para usar." Cell="[vNextGroupParamsEmpatesUDC]" DisplayName="Siguiente Grupo" sap:VirtualizedContainerService.HintSize="334,101" sap2010:WorkflowViewState.IdRef="ExcelReadCell_4" PreserveFormat="True" SheetName="[vSheetParametrosUDC]">
+                        <ui:ExcelReadCell.Result>
+                          <OutArgument x:TypeArguments="x:String">[vNextGroupParamsEmpates]</OutArgument>
+                        </ui:ExcelReadCell.Result>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ExcelReadCell>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Trace" Message="[string.Format(&quot;Preparar Valores iniciales de parametros. Finalizado&quot;)]" />
+                    </Sequence>
+                    <Assign DisplayName="Assign vAllTextsColumn" sap:VirtualizedContainerService.HintSize="872,60" sap2010:WorkflowViewState.IdRef="Assign_15">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[vAllTextsColumn]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[String.Concat(vInitCellEmpatesBloque3.Where(AddressOf Char.IsLetter)) + "1"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:ExcelReadColumn sap2010:Annotation.AnnotationText="Obtener los textos del catálogo parametrizados de forma inicial" DisplayName="Read Column With Texts" sap:VirtualizedContainerService.HintSize="872,101" sap2010:WorkflowViewState.IdRef="ExcelReadColumn_1" Result="[vCurrentAccounts]" SheetName="[vSheetParametrosUDC]" StartingCell="[vAllTextsColumn]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:ExcelReadColumn>
+                    <ui:ExcelReadRange AddHeaders="True" sap2010:Annotation.AnnotationText="Extraer transacciones a conciliar de la plantilla de Excel en la variable vAllTransactionsDT" DataTable="[vAllTransactionsDT]" DisplayName="Extract Conciliation Transactions" sap:VirtualizedContainerService.HintSize="872,101" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" SheetName="[vSheetConciliarUDC]">
+                      <ui:ExcelReadRange.Range>
+                        <InArgument x:TypeArguments="x:String">
+                          <Literal x:TypeArguments="x:String" Value="" />
+                        </InArgument>
+                      </ui:ExcelReadRange.Range>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:ExcelReadRange>
+                    <If Condition="[vAllTransactionsDT IsNot Nothing AndAlso vAllTransactionsDT.Rows.Count.CompareTo(0) &gt; 0]" DisplayName="Generate Catalog If Any Transactions " sap:VirtualizedContainerService.HintSize="872,2933" sap2010:WorkflowViewState.IdRef="If_3">
+                      <If.Then>
+                        <Sequence DisplayName="Gen Dynamic Catalog" sap:VirtualizedContainerService.HintSize="727,2786" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Switch x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Contemplar diferentes procesos para generación de textos.&#xA;&#xA;DYN: Tipos dinámicos según reglas específicas por región.&#xA;&#xA;INIT: Reglas iniciales, que contemplan obtener los textos que coinciden en cargos y abonos con el mismo monto y fecha" DisplayName="Switch InGenerationType" Expression="[InGenerationType]" sap:VirtualizedContainerService.HintSize="685,2397" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Switch x:TypeArguments="x:String" x:Key="DYN" sap2010:Annotation.AnnotationText="" DisplayName="Switch InRegion" Expression="[InRegion]" sap:VirtualizedContainerService.HintSize="645,2105" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Sequence x:Key="R9" DisplayName="Dynamic Params R9" sap:VirtualizedContainerService.HintSize="875,4340" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Sequence sap2010:Annotation.AnnotationText="Se obtienen las cuentas del grupo 1490 que se deben parametrizar del tab Transacciones a conciliar de plantilla Telcel_Empates" DisplayName="Get Accounts 1490" sap:VirtualizedContainerService.HintSize="833,1198" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                  <Sequence.Variables>
+                                    <Variable x:TypeArguments="sd:DataTable" Name="vTransactions1490DT" />
+                                    <Variable x:TypeArguments="s:String[]" Name="v1490Columns" />
+                                    <Variable x:TypeArguments="scg:List(sd:DataRow)" Name="vTransactions1490Rows" />
+                                  </Sequence.Variables>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign sap2010:Annotation.AnnotationText="Filtrar transacciones con cuentas que empiezan en 1490 (Rows)" DisplayName="Assign vTransactions1490Rows" sap:VirtualizedContainerService.HintSize="521,102" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[vTransactions1490Rows]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="scg:List(sd:DataRow)">[vAllTransactionsDT.AsEnumerable.Where(Function(row) Not IsDBNull(row("Texto")) AndAlso row.Field(Of String)("Texto").Length.CompareTo(6) &gt;= 0 AndAlso row.Field(Of String)("Texto").StartsWith("1490") AndAlso cint(row.Field(Of String)("Texto").Substring(4,2)).CompareTo(83) &lt;= 0).ToList]</InArgument>
+                                    </Assign.Value>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Assign>
+                                  <If sap2010:Annotation.AnnotationText="Obtención de cuentas 1490" Condition="[vTransactions1490Rows IsNot Nothing AndAlso vTransactions1490Rows.Any]" DisplayName="Verify1490Records" sap:VirtualizedContainerService.HintSize="521,922" sap2010:WorkflowViewState.IdRef="If_4">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <If.Then>
+                                      <Sequence DisplayName="Get1490Records" sap:VirtualizedContainerService.HintSize="376,743" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Assign sap2010:Annotation.AnnotationText="Filtrar transacciones con cuentas que empiezan en 1490" DisplayName="Assign vTransactions1490DT" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="sd:DataTable">[vTransactions1490DT]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="sd:DataTable">[vAllTransactionsDT.AsEnumerable.Where(Function(row) Not IsDBNull(row("Texto")) AndAlso row.Field(Of String)("Texto").Length.CompareTo(6) &gt;= 0 AndAlso row.Field(Of String)("Texto").StartsWith("1490") AndAlso cint(row.Field(Of String)("Texto").Substring(4,2)).CompareTo(83) &lt;= 0).CopyToDataTable]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <Assign sap2010:Annotation.AnnotationText="Array para definir cuales son las columnas que se van a tener en cuenta para el DT de las transacciones de cuentas 1490" DisplayName="Assign v1490Columns" sap:VirtualizedContainerService.HintSize="334,132" sap2010:WorkflowViewState.IdRef="Assign_4">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="s:String[]">[v1490Columns]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="s:String[]">[new String() {"Texto" }]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <Assign sap2010:Annotation.AnnotationText="Generar DT que únicamente tenga la columna con las cuentas 1490" DisplayName="Assign vAccounts1490DT" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="sd:DataTable">[vAccounts1490DT]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="sd:DataTable">[New DataView(vTransactions1490DT).ToTable(True, v1490Columns)]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <ui:SortDataTable ColumnName="{x:Null}" DataColumn="{x:Null}" sap2010:Annotation.AnnotationText="Ordenar los números de cuenta de forma ascendente" ColumnIndex="[0]" DataTable="[vAccounts1490DT]" DisplayName="Sort Data Table vAccounts1490DT" sap:VirtualizedContainerService.HintSize="334,64" sap2010:WorkflowViewState.IdRef="SortDataTable_1" Order="Ascending" OutputDataTable="[vAccounts1490DT]" SortOrder="Ascending">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:SortDataTable>
+                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[String.Format(&quot;SE HAN OBTENIDO UN TOTAL DE {0} CUENTAS (1490) PARA PARAMETRIZACIÓN DINÁMICA&quot;, vTransactions1490DT.Rows.Count.ToString)]" />
+                                      </Sequence>
+                                    </If.Then>
+                                  </If>
+                                </Sequence>
+                                <Sequence sap2010:Annotation.AnnotationText="Se obtienen las cuentas 1410-1461 que se deben parametrizar del tab Transacciones a conciliar de plantilla Telcel_Empates. " DisplayName="Get Accounts 1410+5 1461+5" sap:VirtualizedContainerService.HintSize="833,2299" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                  <Sequence.Variables>
+                                    <Variable x:TypeArguments="s:String[]" Name="v14101461Columns" />
+                                    <Variable x:TypeArguments="scg:List(sd:DataRow)" Name="vTransactions14101461Rows" />
+                                  </Sequence.Variables>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign sap2010:Annotation.AnnotationText="Para obtener las cuentas válidas para este escenario, primero obtenemos solo las transacciones que tengan cuentas numéricas" DisplayName="Assign vTransactions14101461Rows" sap:VirtualizedContainerService.HintSize="521,132" sap2010:WorkflowViewState.IdRef="Assign_5">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[vTransactions14101461Rows]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="scg:List(sd:DataRow)">[vAllTransactionsDT.AsEnumerable.Where(Function(row) Information.IsNumeric(row("Texto").ToString.Trim)).ToList]</InArgument>
+                                    </Assign.Value>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Assign>
+                                  <If Condition="[vTransactions14101461Rows IsNot Nothing AndAlso vTransactions14101461Rows.Any]" DisplayName="Verify14101461Records" sap:VirtualizedContainerService.HintSize="521,280" sap2010:WorkflowViewState.IdRef="If_5">
+                                    <If.Then>
+                                      <Assign sap2010:Annotation.AnnotationText="Para obtener las cuentas válidas para este escenario, primero obtenemos solo las transacciones que tengan cuentas numéricas" DisplayName="Assign vTransactions14101461DT" sap:VirtualizedContainerService.HintSize="262,132" sap2010:WorkflowViewState.IdRef="Assign_19">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="sd:DataTable">[vTransactions14101461DT]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="sd:DataTable">[vTransactions14101461Rows.CopyToDataTable]</InArgument>
+                                        </Assign.Value>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </Assign>
+                                    </If.Then>
+                                  </If>
+                                  <Assign sap2010:Annotation.AnnotationText="Se realiza la búsqueda sobre aquellas cuentas que tengan un largo exacto de 9 números" DisplayName="Assign vTransactions14101461Rows" sap:VirtualizedContainerService.HintSize="521,117" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[vTransactions14101461Rows]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="scg:List(sd:DataRow)">[IF(vTransactions14101461DT Is Nothing, Nothing, vTransactions14101461DT.AsEnumerable.Where(Function (row) Not String.IsNullOrEmpty(row("Texto").ToString) And row("Texto").ToString.Length = 9).ToList)]</InArgument>
+                                    </Assign.Value>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Assign>
+                                  <If Condition="[vTransactions14101461Rows IsNot Nothing AndAlso vTransactions14101461Rows.Any]" DisplayName="Verify14101461Records" sap:VirtualizedContainerService.HintSize="521,265" sap2010:WorkflowViewState.IdRef="If_6">
+                                    <If.Then>
+                                      <Assign sap2010:Annotation.AnnotationText="Se realiza la búsqueda sobre aquellas cuentas que tengan un largo exacto de 9 números" DisplayName="Assign vTransactions14101461DT" sap:VirtualizedContainerService.HintSize="262,117" sap2010:WorkflowViewState.IdRef="Assign_20">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="sd:DataTable">[vTransactions14101461DT]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="sd:DataTable">[vTransactions14101461Rows.CopyToDataTable]</InArgument>
+                                        </Assign.Value>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </Assign>
+                                    </If.Then>
+                                  </If>
+                                  <Assign sap2010:Annotation.AnnotationText="Se realiza la búsqueda sobre aquellas cuentas cuyos primeros 4 digitos estén entre 1410 y 1461" DisplayName="Assign vTransactions14101461DT" sap:VirtualizedContainerService.HintSize="521,117" sap2010:WorkflowViewState.IdRef="Assign_14">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="scg:List(sd:DataRow)">[vTransactions14101461Rows]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="scg:List(sd:DataRow)">[IF(vTransactions14101461DT Is Nothing, Nothing, vTransactions14101461DT.AsEnumerable.Where(Function (row) Convert.ToDouble(row("Texto").ToString.Substring(0, 4)) &gt;= 1410 And Convert.ToDouble(row("Texto").ToString.Substring(0, 4)) &lt;= 1461).ToList)]</InArgument>
+                                    </Assign.Value>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Assign>
+                                  <If Condition="[vTransactions14101461Rows IsNot Nothing AndAlso vTransactions14101461Rows.Any]" DisplayName="Verify14101461Records" sap:VirtualizedContainerService.HintSize="521,265" sap2010:WorkflowViewState.IdRef="If_7">
+                                    <If.Then>
+                                      <Assign sap2010:Annotation.AnnotationText="Se realiza la búsqueda sobre aquellas cuentas cuyos primeros 4 digitos estén entre 1410 y 1461" DisplayName="Assign vTransactions14101461DT" sap:VirtualizedContainerService.HintSize="262,117" sap2010:WorkflowViewState.IdRef="Assign_21">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="sd:DataTable">[vTransactions14101461DT]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="sd:DataTable">[vTransactions14101461Rows.CopyToDataTable]</InArgument>
+                                        </Assign.Value>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </Assign>
+                                    </If.Then>
+                                  </If>
+                                  <If Condition="[vTransactions14101461DT IsNot Nothing AndAlso vTransactions14101461DT.Rows.Count.CompareTo(0) &gt; 0]" DisplayName="Verify14101461DTRows" sap:VirtualizedContainerService.HintSize="521,749" sap2010:WorkflowViewState.IdRef="If_8">
+                                    <If.Then>
+                                      <Sequence DisplayName="Get14101461DTRows" sap:VirtualizedContainerService.HintSize="376,601" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Assign sap2010:Annotation.AnnotationText="Array para definir cuales son las columnas que se van a tener en cuenta para el DT de las transacciones de cuentas 1410-1461" DisplayName="Assign v14101461Columns" sap:VirtualizedContainerService.HintSize="334,132" sap2010:WorkflowViewState.IdRef="Assign_7">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="s:String[]">[v14101461Columns]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="s:String[]">[new String() {"Texto" }]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <Assign sap2010:Annotation.AnnotationText="Generar DT que únicamente tenga la columna con las cuentas 1410-1461" DisplayName="Assign vTransactions14101461DT" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="sd:DataTable">[vAccounts14101461DT]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="sd:DataTable">[New DataView(vTransactions14101461DT).ToTable(True, v14101461Columns)]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                        <ui:SortDataTable ColumnName="{x:Null}" DataColumn="{x:Null}" sap2010:Annotation.AnnotationText="Ordenar los números de cuenta de forma ascendente" ColumnIndex="[0]" DataTable="[vAccounts14101461DT]" DisplayName="Sort Data Table vAccounts14101461DT" sap:VirtualizedContainerService.HintSize="334,64" sap2010:WorkflowViewState.IdRef="SortDataTable_2" Order="Ascending" OutputDataTable="[vAccounts14101461DT]" SortOrder="Ascending">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </ui:SortDataTable>
+                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Trace" Message="[String.Format(&quot;SE HAN OBTENIDO UN TOTAL DE {0} CUENTAS (1410-1461) PARA PARAMETRIZACIÓN DINÁMICA&quot;, vTransactions14101461DT.Rows.Count.ToString)]" />
+                                      </Sequence>
+                                    </If.Then>
+                                  </If>
+                                </Sequence>
+                                <If sap2010:Annotation.AnnotationText="Se unen los textos según cada criterio dinámico para posteriormente generar los resultados de la parametrización" Condition="[vAccounts1490DT IsNot Nothing AndAlso vAccounts1490DT.Rows.Count.CompareTo(0) &gt;0]" DisplayName="MergeTextsToBuildParams" sap:VirtualizedContainerService.HintSize="833,492" sap2010:WorkflowViewState.IdRef="If_10">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <If.Then>
+                                    <Sequence sap:VirtualizedContainerService.HintSize="304,313" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <Assign sap2010:Annotation.AnnotationText="Inicialización del DT de cuentas a procesar en primer lugar integrando las cuentas 1490" DisplayName="Assign vAccountsDT" sap:VirtualizedContainerService.HintSize="262,117" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="sd:DataTable">[vAccountsDT]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="sd:DataTable">[vAccounts1490DT.Copy]</InArgument>
+                                        </Assign.Value>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </Assign>
+                                      <ui:MergeDataTable sap2010:Annotation.AnnotationText="Unir todas las cuentas a procesar" Destination="[vAccountsDT]" DisplayName="Merge DT Accounts" sap:VirtualizedContainerService.HintSize="262,64" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[vAccounts14101461DT]">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </ui:MergeDataTable>
+                                    </Sequence>
+                                  </If.Then>
+                                  <If.Else>
+                                    <If Condition="[vAccounts14101461DT IsNot Nothing AndAlso vAccounts14101461DT.Rows.Count.CompareTo(0) &gt;0]" DisplayName="Copy14101461" sap:VirtualizedContainerService.HintSize="484,265" sap2010:WorkflowViewState.IdRef="If_9">
+                                      <If.Then>
+                                        <Assign sap2010:Annotation.AnnotationText="Inicialización del DT de cuentas integrando registros con cuentas 14101461" DisplayName="Assign vAccountsDT" sap:VirtualizedContainerService.HintSize="262,117" sap2010:WorkflowViewState.IdRef="Assign_22">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="sd:DataTable">[vAccountsDT]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="sd:DataTable">[vAccounts14101461DT.Copy]</InArgument>
+                                          </Assign.Value>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Assign>
+                                      </If.Then>
+                                    </If>
+                                  </If.Else>
+                                </If>
+                                <atec:GenerateDynamicAccountDataDT sap2010:Annotation.AnnotationText="Custom Activity que se encarga de la generación consistente de los parámetros dinámicos a partir de los numeros de cuenta recopilados desde los datos a conciliar" DisplayName="Generate dynamic account data DT" sap:VirtualizedContainerService.HintSize="833,139" sap2010:WorkflowViewState.IdRef="GenerateDynamicAccountDataDT_1" InAccountsColumnName="Texto" InAccountsDT="[vAccountsDT]" InCurrentTexts="[vCurrentAccounts]" InGroupConsecutive="[Convert.ToDouble(vNextGroupParamsEmpates)]" InRegion="[InRegion]" OutAccountsDT="[vAccountsDataDT]" OutErrorMessage="[OutErrorMessage]" OutGroupCodesDT="[vAccountGroupCodesDT]" OutGroupsDT="[vAccountGroupsDT]" OutLastGroupConsecutive="[vLastGroupConsecutive]" RemoveLeadingZeros="Y">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </atec:GenerateDynamicAccountDataDT>
+                              </Sequence>
+                            </Switch>
+                            <atec:GenerateOneToOneRulesDT x:Key="INIT" sap2010:Annotation.AnnotationText="Se generan reglas uno a uno de acuerdo a criterios de CGO/ABO, Texto, Importe y fecha." sap:VirtualizedContainerService.HintSize="200,94" sap2010:WorkflowViewState.IdRef="GenerateOneToOneRulesDT_1" InAmountColumnName="Importe en ML" InCurrentTexts="[vCurrentAccounts]" InDateColumnName="Fecha calculada" InGroupConsecutive="[Convert.ToDouble(vNextGroupParamsEmpates)]" InMaxDifference="[vMaxLimitDiffEmpates]" InMinDifference="[vMinLimitDiffEmpates]" InStrictOneByOne="False" InTextsColumnName="Texto" InTranTypeColumnName="CT" InTransactionsDT="[vAllTransactionsDT]" OutAccountsDT="[vAccountsDataDT]" OutErrorMessage="[OutErrorMessage]" OutGroupCodesDT="[vAccountGroupCodesDT]" OutGroupsDT="[vAccountGroupsDT]" OutLastGroupConsecutive="[vLastGroupConsecutive]" RemoveLeadingZeros="Y">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </atec:GenerateOneToOneRulesDT>
+                          </Switch>
+                          <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Se valida si al generar parámetros dinámicos se obtiene algún resultado para añadir a los bloques del archivo Excel" sap:VirtualizedContainerService.HintSize="685,109" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_1" InObjectList="[vAccountsDataDT]" OutIsListHasElements="[vAccountsDTHasElements]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </au:ValidateListHasElements>
+                          <If sap2010:Annotation.AnnotationText="Se verifica si la lista de cuentas contiene algún elemento" Condition="[vAccountsDTHasElements]" DisplayName="Verify vAccountsDTHasElements" sap:VirtualizedContainerService.HintSize="685,108" sap2010:WorkflowViewState.IdRef="If_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If.Then>
+                              <Sequence sap:VirtualizedContainerService.HintSize="376,559" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:ExcelWriteRange AddHeaders="False" sap2010:Annotation.AnnotationText="Escribir información de cuentas en Parámetros Bloque 1" DataTable="[vAccountsDataDT]" DisplayName="Write Range Bloque 1" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="[vSheetParametrosUDC]" StartingCell="[vInitCellEmpatesBloque1]">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:ExcelWriteRange>
+                                <ui:ExcelWriteRange AddHeaders="False" sap2010:Annotation.AnnotationText="Escribir información de cuentas en Parámetros Bloque 2" DataTable="[vAccountGroupsDT]" DisplayName="Write Range Bloque 2" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_3" SheetName="[vSheetParametrosUDC]" StartingCell="[vInitCellEmpatesBloque2]">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:ExcelWriteRange>
+                                <ui:ExcelWriteRange AddHeaders="False" sap2010:Annotation.AnnotationText="Escribir información de cuentas en Parámetros Bloque 2" DataTable="[vAccountGroupCodesDT]" DisplayName="Write Range Bloque 2" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_2" SheetName="[vSheetParametrosUDC]" StartingCell="[vInitCellEmpatesBloque3]">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:ExcelWriteRange>
+                              </Sequence>
+                            </If.Then>
+                          </If>
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </Sequence>
+              </ActivityAction>
+            </ui:ExcelApplicationScope.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ExcelApplicationScope>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

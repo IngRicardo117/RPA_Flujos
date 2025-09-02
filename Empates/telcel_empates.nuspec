@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Telcel_Empates</id>
+    <version>1.0.19</version>
+    <authors>VORG005</authors>
+    <owners>VORG005</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Empatar la información de los estados de cuenta de bancos con los datos que se encuentran capturados en el sistema SAP.</description>
+    <releaseNotes>Mejoras:
+* Se agrega activity KILL para cerrar las aplicaciones JAVA al empezar a ejecutar el Step 2, para evitar problemas al momento de ejecutar el convertidor</releaseNotes>
+    <dependencies>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="Apptividad.Core" version="[1.0.12]" />
+        <dependency id="Apptividad.Telcel.Core" version="[1.0.3]" />
+        <dependency id="Apptividad.Telcel.Empates" version="[1.0.4.23]" />
+        <dependency id="Microsoft.Activities.Extensions" version="[2.0.6.9]" />
+        <dependency id="UiPath.Excel.Activities" version="[2.8.6]" />
+        <dependency id="UiPath.Mail.Activities" version="[1.10.4]" />
+        <dependency id="UiPath.System.Activities" version="[20.4.0]" />
+        <dependency id="UiPath.UIAutomation.Activities" version="[20.10.6]" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,230 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="UpdateLayoutPostingFromLayoutPostingInformation" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InBitacoraRecoleccionCACInputFilePathList" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InLayoutInformacionPosteoOutputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InLayoutPosteoOutputFilePathList" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1227,1911</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>UpdateLayoutPostingFromLayoutPostingInformation_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="44">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="48">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Actualizar la pantila 2 (Layout Posteo) con el contenido filtrado de la plantilla 1 (Layout Información Posteo)&#xA;&#xA;1) Leer el contenido de la hoja de trabajo &quot;Homologacion_CAC_ETV&quot; de la plantilla de Excel con reglas de negocios de Layout Información Posteo&#xA;2) Leer por región el contenido de la hoja de trabajo &quot;RPA Desc Días&quot; del archivo fuente de entrada de Bitácora Recolección de las CAC's&#xA;3) Filtrar por región el contenido de Homologacion_CAC_ETV y filtrar por fecha del archivo fuente de entrada de Bitácora Recolección de las CAC's por región&#xA;4) Agregar el contenido filtrado a la hoja de trabajo &quot;INFOBASE&quot; de la plantilla de Excel con reglas de negocios de Layout Reporte Posteo [REGIÓN]" DisplayName="UpdateLayoutPostingFromLayoutPostingInformation" sap:VirtualizedContainerService.HintSize="1144,1846" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="vHomologacionDataTable" />
+      <Variable x:TypeArguments="x:Boolean" Name="vIsListHasElements" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Obtener el contenido de la hoja de trabajo Homologacion_CAC_ETV de la plantilla de Excel con reglas de negocios de Layout Información Posteo&#xA;&#xA;Filtro por Filas:&#xA;* FECHA (Columna B o Column2) Distinct Empty&#xA;&#xA;Filtro por Columnas:&#xA;* REGION (Columna A o Column0)&#xA;* FECHA (Columna B o Column1)&#xA;* IMPORTE (Columna C o Column2)&#xA;* PAPELETA (Columna D o Column3)&#xA;* CAC HOMOLOGADO (Columna H o Column7)&#xA;* DIRECCION (Columna I o Column8)&#xA;* DIAS DE RECOLECCIÓN (Columna J o Column9)&#xA;* HORARIO (Columna K o Column10)&#xA;* ETV (Columna L o Column11)" DisplayName="GetDataTableFromExcel" sap:VirtualizedContainerService.HintSize="1102,354" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">True</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+        <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InLayoutInformacionPosteoOutputFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">HOMOLOGACIÓN DE CAC's Y ETV's</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">Homologacion_CAC_ETV</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "FECHA|Distinct", String.Empty }
+}]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[vHomologacionDataTable]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL">[{ "REGION", "FECHA", "IMPORTE", "PAPELETA", "CAC HOMOLOGADO", "DIRECCION", "DIAS DE RECOLECCIÓN", "HORARIO", "ETV" }]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[String.IsNullOrWhiteSpace(OutErrorMessage)]" DisplayName="¿Error Homologacion_CAC_ETV?" sap:VirtualizedContainerService.HintSize="1102,1258" sap2010:WorkflowViewState.IdRef="If_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="957,1110" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Evaluar si se tiene el listado de archivos de salida de Layout Reporte Posteo por región" DisplayName="EvaluateHomologacionDataTable" sap:VirtualizedContainerService.HintSize="915,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[InLayoutPosteoOutputFilePathList]" OutIsListHasElements="[vIsListHasElements]" />
+          <If Condition="[vIsListHasElements]" DisplayName="ValidateHomologacionDataTable" sap:VirtualizedContainerService.HintSize="915,956" sap2010:WorkflowViewState.IdRef="If_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence sap2010:Annotation.AnnotationText="Procesar el contenido de Homologacion_CAC_ETV" DisplayName="Homologacion_CAC_ETV" sap:VirtualizedContainerService.HintSize="608,808" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" Name="vHomologacionDataTableFilteredList" />
+                  <Variable x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" Name="vBitacoraRecoleccionDataTableFilteredList" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="FilterApprovalByCACCollection" sap:VirtualizedContainerService.HintSize="566,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="States\SubProcess\Step5\Operations\FilterApprovalByCACCollection.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InBitacoraRecoleccionCACInputFilePathList">
+                      <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="InBitacoraRecoleccionCACInputFilePathList" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">
+                      <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="InRPAConstants" />
+                    </InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">
+                      <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="OutErrorMessage" />
+                    </OutArgument>
+                    <InArgument x:TypeArguments="sd:DataTable" x:Key="InHomologacionDataTable">
+                      <mva:VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="vHomologacionDataTable" />
+                    </InArgument>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" x:Key="OutHomologacionDataTableFilteredList">
+                      <mva:VisualBasicReference x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" ExpressionText="vHomologacionDataTableFilteredList" />
+                    </OutArgument>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" x:Key="OutBitacoreRecoleccionDataTableFilteredList">
+                      <mva:VisualBasicReference x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" ExpressionText="vBitacoraRecoleccionDataTableFilteredList" />
+                    </OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <au:ValidateListHasElements DisplayName="EvaluateDataTableFiltered" sap:VirtualizedContainerService.HintSize="566,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[vHomologacionDataTableFilteredList]" OutIsListHasElements="[vIsListHasElements]" />
+                <If sap2010:Annotation.AnnotationText="Después de filtrar por bitácora de recolección, evaluar si hay contenido que se pueda almacenar en la plantilla 2" Condition="[vIsListHasElements]" DisplayName="ValidateDataTableFiltered" sap:VirtualizedContainerService.HintSize="566,496" sap2010:WorkflowViewState.IdRef="If_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence sap:VirtualizedContainerService.HintSize="421,306" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="SetDataInfoBaseLayoutPosting" sap:VirtualizedContainerService.HintSize="379,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="States\SubProcess\Step5\Operations\SetDataInfoBaseLayoutPosting.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InLayoutPosteoOutputFilePathList">[InLayoutPosteoOutputFilePathList]</InArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" x:Key="InHomologacionDataTableList">[vHomologacionDataTableFilteredList]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="379,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="States\SubProcess\Step5\Operations\SetRecolectionBinnacleLayoutPosting.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InLayoutPosteoOutputFilePathList">
+                            <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="InLayoutPosteoOutputFilePathList" />
+                          </InArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">
+                            <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="InRPAConstants" />
+                          </InArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">
+                            <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="OutErrorMessage" />
+                          </OutArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" x:Key="InBinnacleRecollectionDataTableList">
+                            <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)" ExpressionText="vBitacoraRecoleccionDataTableFilteredList" />
+                          </InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[String.Format("NO SE OBTUVO CONTENIDO DE LA HOJA DE TRABAJO ""Homologacion_CAC_ETV"" DEL ARCHIVO DE EXCEL DE PROCESO {0}.", InLayoutInformacionPosteoOutputFilePath)]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

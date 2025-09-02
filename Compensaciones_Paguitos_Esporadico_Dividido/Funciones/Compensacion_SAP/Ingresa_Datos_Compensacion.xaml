@@ -1,0 +1,719 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Ingresa_F51" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Region" Type="InArgument(x:String)" />
+    <x:Property Name="In_Fecha_ejecucion" Type="InArgument(s:DateTime)" />
+    <x:Property Name="In_Ruta_Logs" Type="InArgument(x:String)" />
+    <x:Property Name="Out_Business_Rule_Exception" Type="InArgument(ui:BusinessRuleException)" />
+    <x:Property Name="In_Referencia" Type="InArgument(x:String)" />
+    <x:Property Name="In_Cuenta_Esporadicos" Type="InArgument(x:String)" />
+    <x:Property Name="In_Sociedad" Type="InArgument(x:String)" />
+    <x:Property Name="In_Cfg" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="In_Ruta_Plantillas" Type="InArgument(x:String)" />
+    <x:Property Name="In_estado" Type="InArgument(x:String)" />
+    <x:Property Name="In_Clase_Cuenta_Cabecera" Type="InArgument(x:String)" />
+    <x:Property Name="In_Asignacion" Type="InArgument(x:String)" />
+    <x:Property Name="In_Factura" Type="InArgument(x:String)" />
+    <x:Property Name="Out_Sin_Partidas_Abiertas" Type="OutArgument(x:String)" />
+    <x:Property Name="In_Clase_Cuenta_Cabecera_Partida" Type="InArgument(x:String)" />
+    <x:Property Name="In_Clase_Cuenta_Compensacion" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Ingresa_F51.In_Ruta_Logs>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Ingresa_F51.In_Ruta_Logs>
+  <this:Ingresa_F51.Out_Business_Rule_Exception>
+    <InArgument x:TypeArguments="ui:BusinessRuleException" />
+  </this:Ingresa_F51.Out_Business_Rule_Exception>
+  <this:Ingresa_F51.In_estado>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Ingresa_F51.In_estado>
+  <this:Ingresa_F51.In_Asignacion>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Ingresa_F51.In_Asignacion>
+  <this:Ingresa_F51.In_Factura>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Ingresa_F51.In_Factura>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>2529,1820</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Ingresa_F51_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="52">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.Core.Activities.SAP</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Python.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Ingresa Datos Compensación" sap:VirtualizedContainerService.HintSize="2539,1635" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="Ventana_Existe" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="Ingresa datos según el día de ejecución" sap:VirtualizedContainerService.HintSize="2477,934" sap2010:WorkflowViewState.IdRef="Sequence_34">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="Texto_Compensacion" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If Condition="[In_Fecha_ejecucion.Day=1 And In_Fecha_ejecucion.ToLongTimeString&gt;In_Cfg(&quot;HORARIO_CIERRE_CONTABLE&quot;)]" DisplayName="El horario de ejecución es mayor al cierre contable " sap:VirtualizedContainerService.HintSize="2415,823" sap2010:WorkflowViewState.IdRef="If_15">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <Sequence DisplayName="Compensa con la fecha del 1ro" sap:VirtualizedContainerService.HintSize="775,499" sap2010:WorkflowViewState.IdRef="Sequence_46">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="713,83" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[Texto_Compensacion]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[In_Cfg("Texto_Compensacion_"+In_Region)+"_"+In_Region+"_"+In_Fecha_ejecucion.Day.ToString("00")+StrConv(In_fecha_ejecucion.ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es")).ToString,VbStrConv.ProperCase).ToUpper.Substring(0,3)+In_Fecha_ejecucion.Year.ToString.Substring(2)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[In_Clase_Cuenta_Cabecera_Partida=&quot;RC&quot;]" DisplayName="En el caso de que sea un RC" sap:VirtualizedContainerService.HintSize="713,276" sap2010:WorkflowViewState.IdRef="If_17">
+              <If.Then>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Script Cabecera" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_33" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Cabecera.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Sociedad" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Referencia" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_documento">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Documento">
+                      <Literal x:TypeArguments="x:String">FN</Literal>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Moneda">
+                      <Literal x:TypeArguments="x:String">MXN</Literal>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_Contabilizacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Texto_Compensacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="Texto_Compensacion" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Periodo">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.Month.ToString" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas+&quot;Script_Compensacion.vbs&quot;" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadico">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cuenta_Esporadicos" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Compensacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Compensacion" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Asignacion" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Factura">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Factura" />
+                    </InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="Out_Salida_script">
+                      <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="Out_Sin_Partidas_Abiertas" />
+                    </OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </If.Then>
+              <If.Else>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Script Cabecera" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_28" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Cabecera.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Sociedad" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Referencia" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_documento">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Documento">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Cabecera" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Moneda">
+                      <Literal x:TypeArguments="x:String">MXN</Literal>
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_Contabilizacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Texto_Compensacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="Texto_Compensacion" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Periodo">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.Month.ToString" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas+&quot;Script_Compensacion.vbs&quot;" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadico">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cuenta_Esporadicos" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Compensacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Compensacion" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Asignacion" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="In_Factura">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Factura" />
+                    </InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="Out_Salida_script">
+                      <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="Out_Sin_Partidas_Abiertas" />
+                    </OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </If.Else>
+            </If>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <If Condition="[In_Fecha_ejecucion.Day=1]" DisplayName="Inserta los datos según el día de ejecución" sap:VirtualizedContainerService.HintSize="1595,661" sap2010:WorkflowViewState.IdRef="If_16">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Compensa con la fecha del último día del mes" sap:VirtualizedContainerService.HintSize="775,499" sap2010:WorkflowViewState.IdRef="Sequence_47">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="713,83" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[Texto_Compensacion]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[In_Cfg("Texto_Compensacion_"+In_Region)+"_"+In_Region+"_"+In_Fecha_ejecucion.AddDays(-1).Day.ToString("00")+StrConv(In_fecha_ejecucion.AddDays(-1).ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es")).ToString,VbStrConv.ProperCase).ToUpper.Substring(0,3)+In_Fecha_ejecucion.Year.ToString.Substring(2)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If Condition="[In_Clase_Cuenta_Cabecera_Partida=&quot;RC&quot;]" DisplayName="En el caso de que sea un RC" sap:VirtualizedContainerService.HintSize="713,276" sap2010:WorkflowViewState.IdRef="If_18">
+                  <If.Then>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Script Cabecera" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_34" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Cabecera.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Sociedad" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Referencia" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_documento">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.AddDays(-1).ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Documento">
+                          <Literal x:TypeArguments="x:String">FN</Literal>
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Moneda">
+                          <Literal x:TypeArguments="x:String">MXN</Literal>
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_Contabilizacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.AddDays(-1).ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Texto_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="Texto_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Periodo">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.AddDays(-1).Month.ToString" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas+&quot;Script_Compensacion.vbs&quot;" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadico">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cuenta_Esporadicos" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Asignacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Factura">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Factura" />
+                        </InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="Out_Salida_script">
+                          <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="Out_Sin_Partidas_Abiertas" />
+                        </OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </If.Then>
+                  <If.Else>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Script Cabecera" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_31" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Cabecera.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Sociedad" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Referencia" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_documento">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.AddDays(-1).ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Documento">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Cabecera" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Moneda">
+                          <Literal x:TypeArguments="x:String">MXN</Literal>
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_Contabilizacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.AddDays(-1).ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Texto_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="Texto_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Periodo">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.AddDays(-1).Month.ToString" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas+&quot;Script_Compensacion.vbs&quot;" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadico">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cuenta_Esporadicos" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Asignacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Factura">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Factura" />
+                        </InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="Out_Salida_script">
+                          <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="Out_Sin_Partidas_Abiertas" />
+                        </OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Compensa con el día de compensación" sap:VirtualizedContainerService.HintSize="775,499" sap2010:WorkflowViewState.IdRef="Sequence_48">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="713,83" sap2010:WorkflowViewState.IdRef="Assign_4">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[Texto_Compensacion]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[In_Cfg("Texto_Compensacion_"+In_Region)+"_"+In_Region+"_"+In_Fecha_ejecucion.Day.ToString("00")+StrConv(In_fecha_ejecucion.ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es")).ToString,VbStrConv.ProperCase).ToUpper.Substring(0,3)+In_Fecha_ejecucion.Year.ToString.Substring(2)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If Condition="[In_Clase_Cuenta_Cabecera_Partida=&quot;RC&quot;]" DisplayName="En el caso de que sea un RC" sap:VirtualizedContainerService.HintSize="713,276" sap2010:WorkflowViewState.IdRef="If_19">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Script Cabecera" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_35" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Cabecera.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Sociedad" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Referencia" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_documento">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Documento">
+                          <Literal x:TypeArguments="x:String">FN</Literal>
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Moneda">
+                          <Literal x:TypeArguments="x:String">MXN</Literal>
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_Contabilizacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Texto_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="Texto_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Periodo">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.Month.ToString" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas+&quot;Script_Compensacion.vbs&quot;" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadico">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cuenta_Esporadicos" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Asignacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Factura">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Factura" />
+                        </InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="Out_Salida_script">
+                          <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="Out_Sin_Partidas_Abiertas" />
+                        </OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </If.Then>
+                  <If.Else>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Script Cabecera" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_32" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Cabecera.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Sociedad" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Referencia" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_documento">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Documento">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Cabecera" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Moneda">
+                          <Literal x:TypeArguments="x:String">MXN</Literal>
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Fecha_Contabilizacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.ToString(&quot;dd.MM.yyyy&quot;)" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Texto_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="Texto_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Periodo">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Fecha_ejecucion.Month.ToString" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Plantillas+&quot;Script_Compensacion.vbs&quot;" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadico">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cuenta_Esporadicos" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Compensacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Clase_Cuenta_Compensacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Asignacion" />
+                        </InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Factura">
+                          <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Factura" />
+                        </InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="Out_Salida_script">
+                          <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="Out_Sin_Partidas_Abiertas" />
+                        </OutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </If.Else>
+          </If>
+        </If.Else>
+      </If>
+    </Sequence>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="2477,558" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="574,479" sap2010:WorkflowViewState.IdRef="Sequence_50">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Coloca las asignciones del credito y de la factura" sap:VirtualizedContainerService.HintSize="512,371" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence sap2010:Annotation.AnnotationText="Ingresa Cuenta, Sociedad y Clase. y selecciona el filtro Asignación" DisplayName="Maneja Datos Compensacion" sap:VirtualizedContainerService.HintSize="450,114" sap2010:WorkflowViewState.IdRef="Sequence_37">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence DisplayName="Ejecuta Script y envia correo cuenta ocupada" sap:VirtualizedContainerService.HintSize="514,741" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="Respuesta_Cuenta" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[Respuesta_Cuenta.ToLower.Contains(&quot;tratada&quot;)]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="452,630" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_3">
+                  <ui:InterruptibleDoWhile.Body>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,462" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ucas:ReadStatusbar ContinueOnError="{x:Null}" MessageData="{x:Null}" MessageId="{x:Null}" MessageNumber="{x:Null}" MessageType="{x:Null}" DisplayName="Read Status Bar 'Statusbar La'" sap:VirtualizedContainerService.HintSize="354,269" sap2010:WorkflowViewState.IdRef="ReadStatusbar_2" MessageText="[Respuesta_Cuenta]">
+                        <ucas:ReadStatusbar.Target>
+                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b14027d3-39b8-4077-b32c-5675c3b9337a" InformativeScreenshot="abeb4846057290bbba89669dbfe81294" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='*' /&gt;&lt;sap id='sbar' /&gt;">
+                            <ui:Target.TimeoutMS>
+                              <InArgument x:TypeArguments="x:Int32" />
+                            </ui:Target.TimeoutMS>
+                            <ui:Target.WaitForReady>
+                              <InArgument x:TypeArguments="ui:WaitForReady" />
+                            </ui:Target.WaitForReady>
+                          </ui:Target>
+                        </ucas:ReadStatusbar.Target>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ucas:ReadStatusbar>
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="354,53" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Tratar PAs" sap:VirtualizedContainerService.HintSize="354,53" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                              <ui:Click.CursorPosition>
+                                <ui:CursorPosition Position="Center">
+                                  <ui:CursorPosition.OffsetX>
+                                    <InArgument x:TypeArguments="x:Int32" />
+                                  </ui:CursorPosition.OffsetX>
+                                  <ui:CursorPosition.OffsetY>
+                                    <InArgument x:TypeArguments="x:Int32" />
+                                  </ui:CursorPosition.OffsetY>
+                                </ui:CursorPosition>
+                              </ui:Click.CursorPosition>
+                              <ui:Click.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="04e739c1-855d-4724-aedc-c735269e9509" InformativeScreenshot="045ddc5524ea5d2820848852c829b13c" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Trasladar y compensar Seleccionar part. abiertas' /&gt;&lt;sap id='tbar[1]/btn[16]' /&gt;">
+                                  <ui:Target.TimeoutMS>
+                                    <InArgument x:TypeArguments="x:Int32" />
+                                  </ui:Target.TimeoutMS>
+                                  <ui:Target.WaitForReady>
+                                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                                  </ui:Target.WaitForReady>
+                                </ui:Target>
+                              </ui:Click.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:Click>
+                            <If Condition="[Respuesta_Cuenta.ToLower.Contains(&quot;tratada&quot;)]" DisplayName="Espera a que desocupen la cuenta " sap:VirtualizedContainerService.HintSize="354,53" sap2010:WorkflowViewState.IdRef="If_13">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <If.Then>
+                                <Sequence sap:VirtualizedContainerService.HintSize="416,454" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                                  <Sequence.Variables>
+                                    <Variable x:TypeArguments="ui:Image" Name="Imagen_Barra_Status" />
+                                  </Sequence.Variables>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="354,25" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                                  <ui:TakeScreenshot WaitBefore="{x:Null}" DisplayName="Private: Take Screenshot" sap:VirtualizedContainerService.HintSize="354,87" sap2010:WorkflowViewState.IdRef="TakeScreenshot_2" Screenshot="[Imagen_Barra_Status]">
+                                    <ui:TakeScreenshot.Target>
+                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="71fcf850-6c33-4656-b252-247bb374ed78" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='*' /&gt;&lt;sap id='sbar' /&gt;" WaitForReady="COMPLETE">
+                                        <ui:Target.TimeoutMS>
+                                          <InArgument x:TypeArguments="x:Int32" />
+                                        </ui:Target.TimeoutMS>
+                                      </ui:Target>
+                                    </ui:TakeScreenshot.Target>
+                                  </ui:TakeScreenshot>
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Enviar_Correo.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="354,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_26" UnSafe="False" WorkflowFileName="Funciones\Envio_Correos\Enviar_Correo.xaml">
+                                    <ui:InvokeWorkflowFile.Arguments>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_RutaLogs">[In_Ruta_Logs]</InArgument>
+                                      <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Cfg">[In_Cfg]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_AsuntoCorreo">Cuenta ocupada por el usuario durante el procesamiento del RPA</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta">[In_Cuenta_Esporadicos]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="In_PlantillaCorreo_Error">[In_Ruta_Plantillas+"PlantillaDeNotificacionDeError_CuentaOcupada.html"]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="In_Img">[Imagen_Barra_Status.Base64]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="In_Usuario">[Respuesta_Cuenta]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="In_Region">[In_Region]</InArgument>
+                                    </ui:InvokeWorkflowFile.Arguments>
+                                  </ui:InvokeWorkflowFile>
+                                  <Delay Duration="[Convert.ToDateTime(In_Cfg(&quot;TIEMPO_HABILITAR_CUENTA&quot;)).TimeOfDay]" sap:VirtualizedContainerService.HintSize="354,25" sap2010:WorkflowViewState.IdRef="Delay_4" />
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_39">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:CommentOut>
+                    </Sequence>
+                  </ui:InterruptibleDoWhile.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InterruptibleDoWhile>
+              </Sequence>
+            </Sequence>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Coloca Asignación y Factura a compensar" sap:VirtualizedContainerService.HintSize="450,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_27" UnSafe="False" WorkflowFileName="Funciones\Script\Script_Inserta_Asignacion_Factura.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Script">[In_Ruta_Plantillas+"Script_Inserta_Asignacion_Factura.vbs"]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">[In_Asignacion]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Factura">[In_Factura]</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="Out_Sin_Partidas_Abiertas">[Out_Sin_Partidas_Abiertas]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+  </Sequence>
+</Activity>

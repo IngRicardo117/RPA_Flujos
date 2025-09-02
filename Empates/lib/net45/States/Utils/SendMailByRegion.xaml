@@ -1,0 +1,243 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SendMailByRegion" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ae="clr-namespace:Apptividad_Core.EmailLibrary;assembly=Apptividad.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InMessageAttachments" Type="InArgument(s:String[])" />
+    <x:Property Name="InMessageTitle" Type="InArgument(x:String)" />
+    <x:Property Name="InErrorMessage" Type="InArgument(x:String)" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1368,2277</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>SendMailByRegion_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="28">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>Apptividad_Core.EmailLibrary</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Microsoft.Win32</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="48">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>Apptividad.Core</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Secuencia que facilita el envio de notificaciones de correo según la region específicada" DisplayName="SendMailByRegion" sap:VirtualizedContainerService.HintSize="936,2112" sap2010:WorkflowViewState.IdRef="Sequence_13">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="vEmailTo" />
+      <Variable x:TypeArguments="x:String" Name="vMailUser" />
+      <Variable x:TypeArguments="x:String" Name="vMailPassword" />
+      <Variable x:TypeArguments="x:String" Name="vEmailIsSslUDC" />
+      <Variable x:TypeArguments="x:String" Name="vProjectLogFilePath" />
+      <Variable x:TypeArguments="s:String[]" Default="[New String() {}]" Name="vAttachmnets" />
+      <Variable x:TypeArguments="x:Boolean" Default="[Not String.IsNullOrWhiteSpace(InMessageTitle) AndAlso (InMessageTitle.ToUpper.Contains(&quot;ERROR&quot;) Or InMessageTitle.ToUpper.Contains(&quot;EXCEPTION&quot;))]" Name="vIsContainsError" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <If Condition="[Not String.IsNullOrWhiteSpace(InErrorMessage)]" sap:VirtualizedContainerService.HintSize="894,1989" sap2010:WorkflowViewState.IdRef="If_12">
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="749,1841" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:GetValueFromDictionary DisplayName="EMAIL_TO_BY_REGION" sap:VirtualizedContainerService.HintSize="707,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_5" InDefaultValueOPTIONAL="[String.Empty]" InDictionary="[InRPAConstants]" InIgnoreError="True" InParameterName="[String.Format(&quot;EMAIL_TO_{0}&quot;, InRegion)]" OutValue="[vEmailTo]" />
+          <Assign DisplayName="EmailTo" sap:VirtualizedContainerService.HintSize="707,60" sap2010:WorkflowViewState.IdRef="Assign_17">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vEmailTo]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[InRPAConstants("EMAIL_TO") + If(String.IsNullOrWhiteSpace(vEmailTo), String.Empty, "," + vEmailTo)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="MessageDetailHtmlFormat" sap:VirtualizedContainerService.HintSize="707,60" sap2010:WorkflowViewState.IdRef="Assign_18">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[InErrorMessage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(InErrorMessage.Contains("&lt;li&gt;"), String.Format("&lt;ul&gt;{0}&lt;/ul&gt;", InErrorMessage), InErrorMessage)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="MessageTitle" sap:VirtualizedContainerService.HintSize="707,60" sap2010:WorkflowViewState.IdRef="Assign_19">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[InMessageTitle]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format("{0}&lt;br/&gt;REGIÓN PROCESADA: {1}{2}", InMessageTitle, InRegion, If(InWorkDate.Equals(DateTime.MinValue), String.Empty, String.Format("&lt;br/&gt;FECHA PROCESADA: {0:dd/MM/yyyy}", InWorkDate)))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[vIsContainsError]" sap:VirtualizedContainerService.HintSize="707,51" sap2010:WorkflowViewState.IdRef="If_9">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Assign DisplayName="MessageTitle" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_20">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[InMessageTitle]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[String.Format(InMessageTitle + "&lt;br/&gt;" + InRPAConstants("EMAIL_MESSAGE_FORMAT_SUPPORT"), InRPAConstants("EMAIL_SUPPORT"))]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </If.Then>
+          </If>
+          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetUiPathLog" sap:VirtualizedContainerService.HintSize="707,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="States\Utils\Logger\GetUiPathLog.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="OutProjectLogFilePath">[vProjectLogFilePath]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <If Condition="[Not String.IsNullOrWhiteSpace(vProjectLogFilePath)]" sap:VirtualizedContainerService.HintSize="707,208" sap2010:WorkflowViewState.IdRef="If_13">
+            <If.Then>
+              <Assign DisplayName="InitAttachmnet" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_21">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:String[]">[vAttachmnets]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:String[]">[{ vProjectLogFilePath }]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </If.Then>
+            <If.Else>
+              <Assign DisplayName="InitAttachmnet" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_23">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:String[]">[vAttachmnets]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:String[]">[(New List(Of String)).ToArray]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </If.Else>
+          </If>
+          <If Condition="[InMessageAttachments IsNot Nothing AndAlso InMessageAttachments.Length &gt; 0]" DisplayName="ValidateAttachmnets" sap:VirtualizedContainerService.HintSize="707,711" sap2010:WorkflowViewState.IdRef="If_11">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="562,563" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[InMessageAttachments]">
+                <ui:ForEach.Body>
+                  <ActivityAction x:TypeArguments="x:String">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:String" Name="vFile" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="526,429" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="x:Boolean" Name="vIsFileExists" />
+                      </Sequence.Variables>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:PathExists DisplayName="FileExists" Exists="[vIsFileExists]" sap:VirtualizedContainerService.HintSize="484,89" sap2010:WorkflowViewState.IdRef="PathExists_3" Path="[vFile]" PathType="File" />
+                      <If Condition="[vIsFileExists]" sap:VirtualizedContainerService.HintSize="484,208" sap2010:WorkflowViewState.IdRef="If_10">
+                        <If.Then>
+                          <Assign DisplayName="ConcatAttachmnet" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_22">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="s:String[]">[vAttachmnets]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="s:String[]">[vAttachmnets.Concat({ vFile }).ToArray]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </If.Then>
+                      </If>
+                    </Sequence>
+                  </ActivityAction>
+                </ui:ForEach.Body>
+              </ui:ForEach>
+            </If.Then>
+          </If>
+          <Sequence sap2010:Annotation.AnnotationText="Obtención de parámetros para envío de correo" DisplayName="GetEmailParameters" sap:VirtualizedContainerService.HintSize="707,108" sap2010:WorkflowViewState.IdRef="Sequence_11">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Obtener valor de bandera que permite identificar si el envío de correos se realiza haciendo uso de SSL o si su ajuste es automático" DisplayName="Get EMAIL_IS_SSL" sap:VirtualizedContainerService.HintSize="200,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_6" InDefaultValueOPTIONAL="TRUE" InDictionary="[InRPAConstants]" InIgnoreError="True" InParameterName="EMAIL_IS_SSL" OutValue="[vEmailIsSslUDC]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </au:GetValueFromDictionary>
+            <au:GetCredentials OutErrorMessage="{x:Null}" OutSecurePassword="{x:Null}" DisplayName="GetCredentials" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetCredentials_3" InCredentialsAssetName="[InRPAConstants(&quot;EMAIL_CREDENTIALS_ASSET&quot;)]" InCredentialsPlainPassword="[InRPAConstants(&quot;EMAIL_PASSWORD&quot;)]" InCredentialsPlainUser="[InRPAConstants(&quot;EMAIL_FROM&quot;)]" InGetFromAsset="[Convert.ToBoolean(InRPAConstants(&quot;EMAIL_IS_SECURE&quot;))]" InReturnErrors="False" InReturnPlainPassword="True" OutPlainPassword="[vMailPassword]" OutUser="[vMailUser]" />
+          </Sequence>
+          <ae:SendNotificationEmail InHelpLink="{x:Null}" InNotificationEmailTemplateFilePath="{x:Null}" DisplayName="SendErrorNotificationEmail" sap:VirtualizedContainerService.HintSize="707,22" sap2010:WorkflowViewState.IdRef="SendNotificationEmail_3" InAttachments="[vAttachmnets]" InCompanyName="[InRPAConstants(&quot;COMPANY_NAME&quot;)]" InFrom="[vMailUser]" InIsHtmlBody="[Convert.ToBoolean(InRPAConstants(&quot;EMAIL_ISHTML&quot;))]" InIsSecureConnection="[Convert.ToBoolean(vEmailIsSslUDC)]" InJsonProjectFilePath="[String.Format(&quot;{0}\project.json&quot;, System.Environment.CurrentDirectory)]" InMessageDetail="[InErrorMessage]" InMessageFooter="[If(vIsContainsError, InRPAConstants(&quot;ERROR_MESSAGE_CANNOT_CONTINUE&quot;), String.Empty)]" InMessageTitle="[InMessageTitle]" InName="[InRPAConstants(&quot;EMAIL_NAME&quot;)]" InPassword="[vMailPassword]" InPort="[Convert.ToInt32(InRPAConstants(&quot;EMAIL_PORT&quot;))]" InServer="[InRPAConstants(&quot;EMAIL_SERVER&quot;)]" InSubject="[String.Format(&quot;[{0}]: RPA {1}&quot;, InRPAConstants(&quot;COMPANY_NAME&quot;), InRPAConstants(&quot;ID_SERVICE&quot;))]" InTo="[vEmailTo]" InTypeMail="[InRPAConstants(&quot;EMAIL_TYPE&quot;)]" />
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

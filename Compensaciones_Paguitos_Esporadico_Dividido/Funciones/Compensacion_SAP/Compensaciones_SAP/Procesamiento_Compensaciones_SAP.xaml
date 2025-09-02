@@ -1,0 +1,566 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Procesamiento_Compensaciones_SAP" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Cfg" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="In_Ruta_Logs" Type="InArgument(x:String)" />
+    <x:Property Name="In_Transaccion_F51" Type="InArgument(x:String)" />
+    <x:Property Name="In_Region" Type="InArgument(x:String)" />
+    <x:Property Name="In_Fecha_ejecucion" Type="InArgument(s:DateTime)" />
+    <x:Property Name="Out_Business_Rule_Exception" Type="InArgument(ui:BusinessRuleException)" />
+    <x:Property Name="In_Cuenta_Esporadicos" Type="InArgument(x:String)" />
+    <x:Property Name="In_Sociedad" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Plantillas" Type="InArgument(x:String)" />
+    <x:Property Name="In_Clase_Cuenta_Cabecera" Type="InArgument(x:String)" />
+    <x:Property Name="In_Clase_Cuenta_Compensacion" Type="InArgument(x:String)" />
+    <x:Property Name="In_Concepto_Cuenta" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Archivo_Compensaciones" Type="InArgument(x:String)" />
+    <x:Property Name="In_Nombre_Archivo_Macros" Type="InArgument(x:String)" />
+    <x:Property Name="In_Permisibilidad_Gastos" Type="InArgument(x:Double)" />
+    <x:Property Name="In_Permisibilidad_Productos" Type="InArgument(x:Double)" />
+    <x:Property Name="In_Cuenta_Gastos" Type="InArgument(x:String)" />
+    <x:Property Name="In_Cuenta_Productos" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Procesamiento_Compensaciones_SAP.In_Cfg>
+    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" />
+  </this:Procesamiento_Compensaciones_SAP.In_Cfg>
+  <this:Procesamiento_Compensaciones_SAP.In_Ruta_Logs>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Ruta_Logs>
+  <this:Procesamiento_Compensaciones_SAP.In_Transaccion_F51>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Transaccion_F51>
+  <this:Procesamiento_Compensaciones_SAP.In_Region>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Region>
+  <this:Procesamiento_Compensaciones_SAP.In_Fecha_ejecucion>
+    <InArgument x:TypeArguments="s:DateTime" />
+  </this:Procesamiento_Compensaciones_SAP.In_Fecha_ejecucion>
+  <this:Procesamiento_Compensaciones_SAP.Out_Business_Rule_Exception>
+    <InArgument x:TypeArguments="ui:BusinessRuleException" />
+  </this:Procesamiento_Compensaciones_SAP.Out_Business_Rule_Exception>
+  <this:Procesamiento_Compensaciones_SAP.In_Ruta_Plantillas>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Ruta_Plantillas>
+  <this:Procesamiento_Compensaciones_SAP.In_Clase_Cuenta_Cabecera>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Clase_Cuenta_Cabecera>
+  <this:Procesamiento_Compensaciones_SAP.In_Ruta_Archivo_Compensaciones>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Ruta_Archivo_Compensaciones>
+  <this:Procesamiento_Compensaciones_SAP.In_Nombre_Archivo_Macros>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesamiento_Compensaciones_SAP.In_Nombre_Archivo_Macros>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1794,3934</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Procesamiento_Compensaciones_SAP_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Procesamiento_Compensaciones_SAP" sap:VirtualizedContainerService.HintSize="1199,3869" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="Dt_Esporadicos" />
+      <Variable x:TypeArguments="x:String" Name="Contador_Total_Partidas" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ExcelApplicationScope Password="{x:Null}" CreateNewFile="False" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="1137,3758" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" InstanceCachePeriod="3000" WorkbookPath="[In_Ruta_Archivo_Compensaciones]">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1103,3648" sap2010:WorkflowViewState.IdRef="Sequence_13">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Añade columna para los doc compensacion" sap:VirtualizedContainerService.HintSize="1041,272" sap2010:WorkflowViewState.IdRef="Sequence_12">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:ExcelReadRange AddHeaders="True" DataTable="[Dt_Esporadicos]" DisplayName="Read Range" sap:VirtualizedContainerService.HintSize="338,60" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" SheetName="[&quot;Compensaciones_&quot;+In_Concepto_Cuenta]">
+                <ui:ExcelReadRange.Range>
+                  <InArgument x:TypeArguments="x:String">
+                    <Literal x:TypeArguments="x:String" Value="" />
+                  </InArgument>
+                </ui:ExcelReadRange.Range>
+              </ui:ExcelReadRange>
+              <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_7">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Contador_Total_Partidas]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Dt_Esporadicos.RowCount.ToString]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Actividad de ingreso a SAP, accede al ambiente del argumento y a la transacción indicada" DisplayName="Login_SAP F-51.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="1041,155" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Login_SAP.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">
+                  <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="In_Cfg" />
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Logs" />
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Transaccion_F51" />
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Asset_Ingreso_SAP">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Asset_Name_SAP_&quot;+In_Concepto_Cuenta)+In_Region" />
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Ambiente_SAP">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Ambiente_SAP&quot;)" />
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_estado">
+                  <Literal x:TypeArguments="x:String" xml:space="preserve">Procesamiento F51 - Ingreso a SAP: </Literal>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="In_Carpeta_Orchestrator">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Carpeta_Orchestrator_&quot;+In_Region)" />
+                </InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <Sequence DisplayName="Procesa compensaciones listas " sap:VirtualizedContainerService.HintSize="1041,2902" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:Int32" Name="Contador" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence DisplayName="Asigna la posicion del contador" sap:VirtualizedContainerService.HintSize="979,172" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Int32">[Contador]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Int32">2</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[Dt_Esporadicos]" DisplayName="Por cada carg del esporadico" sap:VirtualizedContainerService.HintSize="979,2426" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+                <ui:ForEachRow.Body>
+                  <ActivityAction x:TypeArguments="sd:DataRow">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="sd:DataRow" Name="compensacion" />
+                    </ActivityAction.Argument>
+                    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="945,2311" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                      <TryCatch.Variables>
+                        <Variable x:TypeArguments="x:String" Name="System_Error" />
+                      </TryCatch.Variables>
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="907,2083" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:String" Name="Documento_Compensacion" />
+                            <Variable x:TypeArguments="x:String" Name="Partidas_Abiertas" />
+                          </Sequence.Variables>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Sequence DisplayName="Solo procesa las compensaciones no procesadas" sap:VirtualizedContainerService.HintSize="845,812" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="545,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Funciones\Logs\LogWarn.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Logs]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog">["Procesando compensación número "+(Contador-1).ToString+ " de " +Contador_Total_Partidas+" partidas a compensar."]</InArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                            <If Condition="[compensacion(&quot;Documento_Compensacion&quot;).ToString=&quot;&quot;]" DisplayName="Compensacion procesada" sap:VirtualizedContainerService.HintSize="545,548" sap2010:WorkflowViewState.IdRef="If_1">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <If.Else>
+                                <Sequence DisplayName="Suma 1 al contador " sap:VirtualizedContainerService.HintSize="400,390" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Funciones\Logs\LogWarn.xaml">
+                                    <ui:InvokeWorkflowFile.Arguments>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Logs]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog" xml:space="preserve">["Termina procesamiento de compensación número "+Contador.ToString+ " de " +Contador_Total_Partidas+" partidas a compensar.  "+compensacion("Documento_Compensacion").ToString]</InArgument>
+                                    </ui:InvokeWorkflowFile.Arguments>
+                                  </ui:InvokeWorkflowFile>
+                                  <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Int32">[Contador]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Int32">[Contador+1]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <ui:Continue sap:VirtualizedContainerService.HintSize="338,25" sap2010:WorkflowViewState.IdRef="Continue_1" />
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Ingresa_Datos_Compensacion_F51.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="845,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Ingresa_Datos_Compensacion.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Region">[In_Region]</InArgument>
+                              <InArgument x:TypeArguments="s:DateTime" x:Key="In_Fecha_ejecucion">[In_Fecha_ejecucion]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+                              <InArgument x:TypeArguments="ui:BusinessRuleException" x:Key="Out_Business_Rule_Exception">[Out_Business_Rule_Exception]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Referencia">["TF-"+compensacion("Factura").ToString.Substring(2)]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Esporadicos">[In_Cuenta_Esporadicos]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Sociedad">[In_Sociedad]</InArgument>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">[In_Cfg]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">[In_Ruta_Plantillas]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_estado" xml:space="preserve">Ingreso de datos cabecera\compensación: </InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Cuenta_Cabecera">[In_Clase_Cuenta_Cabecera]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Cuenta_Compensacion">[In_Clase_Cuenta_Compensacion]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">[compensacion("Asignación").ToString]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Factura">[compensacion("Factura").ToString]</InArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="Out_Sin_Partidas_Abiertas">[Partidas_Abiertas]</OutArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Clase_Cuenta_Cabecera_Partida">[compensacion("Clase de documento").ToString]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <If Condition="[Partidas_Abiertas.Contains(&quot;ninguna partida abierta&quot;)]" DisplayName="Continuar al siguiente compensacion en caso de que no haya partidas abiertas" sap:VirtualizedContainerService.HintSize="845,474" sap2010:WorkflowViewState.IdRef="If_2">
+                            <If.Then>
+                              <Sequence DisplayName="No existen partidas abiertas para la asignación y factura" sap:VirtualizedContainerService.HintSize="400,172" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_5">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Object">[compensacion("Documento_Compensacion")]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Object">["No existen partidas abiertas para el credito "+compensacion("Asignación").ToString+" y la factura "+ compensacion("Factura").ToString+"."]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence DisplayName="Procsa compensación" sap:VirtualizedContainerService.HintSize="400,316" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Funciones\Compensacion_SAP\Compensaciones_SAP\Ejecuta_Compensacion_Partida_Resto.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Compensaciones_SAP\Ejecuta_Compensacion_Partida_Resto.xaml">
+                                  <ui:InvokeWorkflowFile.Arguments>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_estado">Elabora partida resto</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Factura">[compensacion("Factura").ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Asignacion">[compensacion("Asignación").ToString]</InArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="Out_Documento_Compensacion">[Documento_Compensacion]</OutArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">[In_Ruta_Plantillas]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Gastos">[In_Cuenta_Gastos]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Cuenta_Productos">[In_Cuenta_Productos]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Permisibilidad_Gastos">[In_Permisibilidad_Gastos.ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Permisibilidad_Productos">[In_Permisibilidad_Productos.ToString]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="In_Region">[compensacion("División").ToString]</InArgument>
+                                  </ui:InvokeWorkflowFile.Arguments>
+                                </ui:InvokeWorkflowFile>
+                                <If Condition="[Documento_Compensacion.ToUpper.Contains(&quot;PREVIAMENTE&quot;) Or &#xA;Documento_Compensacion.Contains(&quot;Compensación con saldo a favor mayor a permisibilidad.&quot;) Or&#xA;Documento_Compensacion.Contains(&quot;Compensación no realizada porque cuenta con mas de 1 cargo. Favor de revisar.&quot;) Or&#xA;Documento_Compensacion.Contains(&quot;La base de descuento supera el impte.&quot;)]" DisplayName="¿Compensación procesada previamente?" sap:VirtualizedContainerService.HintSize="338,52" sap2010:WorkflowViewState.IdRef="If_3">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <If.Then>
+                                    <Assign sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Object">[compensacion("Documento_Compensacion")]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Object">[Documento_Compensacion]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </If.Then>
+                                  <If.Else>
+                                    <Sequence DisplayName="Coloca el doc de compensación en caso de traspaso " sap:VirtualizedContainerService.HintSize="416,78" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <If Condition="[Documento_Compensacion.Contains(&quot;Traspaso&quot;)]" sap:VirtualizedContainerService.HintSize="354,52" sap2010:WorkflowViewState.IdRef="If_4">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <If.Then>
+                                          <Assign DisplayName="Compensación normal" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_10">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:Object">[compensacion("Documento_Compensacion")]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:Object">[Documento_Compensacion.Substring(4,10)+" "+ Documento_Compensacion.Substring(Documento_Compensacion.IndexOf("Traspaso"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                        </If.Then>
+                                        <If.Else>
+                                          <If Condition="[Documento_Compensacion.Substring(4,10).IsNumeric]" DisplayName="Compensación de traspaso" sap:VirtualizedContainerService.HintSize="975,348" sap2010:WorkflowViewState.IdRef="If_5">
+                                            <If.Then>
+                                              <Assign DisplayName="Compensación normal" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_11">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Object">[compensacion("Documento_Compensacion")]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Object">[Documento_Compensacion.Substring(4,10)]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence DisplayName="Error no mapeado con el bot" sap:VirtualizedContainerService.HintSize="496,190" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <Assign DisplayName="Compensación normal" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_12">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:Object">[compensacion("Documento_Compensacion")]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:Object">[Documento_Compensacion]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                              </Sequence>
+                                            </If.Else>
+                                          </If>
+                                        </If.Else>
+                                      </If>
+                                    </Sequence>
+                                  </If.Else>
+                                </If>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                          <Sequence DisplayName="Coloca las partidas procesadas en el formato final según su posición en la tabla" sap:VirtualizedContainerService.HintSize="845,352" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:ExcelWriteCell Cell="[&quot;N&quot;+Contador.ToString]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="437,88" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="[&quot;Compensaciones_&quot;+In_Concepto_Cuenta]" Text="[compensacion(&quot;Documento_Compensacion&quot;).ToString]" />
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="437,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Funciones\Logs\LogWarn.xaml">
+                              <ui:InvokeWorkflowFile.Arguments>
+                                <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Logs]</InArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog" xml:space="preserve">["Termina procesamiento de compensación número "+Contador.ToString+ " de " +Contador_Total_Partidas+" partidas a compensar.  "+Documento_Compensacion]</InArgument>
+                              </ui:InvokeWorkflowFile.Arguments>
+                            </ui:InvokeWorkflowFile>
+                          </Sequence>
+                          <Assign sap:VirtualizedContainerService.HintSize="845,61" sap2010:WorkflowViewState.IdRef="Assign_4">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">[Contador]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">[Contador+1]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="911,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence sap:VirtualizedContainerService.HintSize="400,641" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[Contador]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[Contador+1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="338,133" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="saplogon" />
+                              <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[System_Error]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Actividad de ingreso a SAP, accede al ambiente del argumento y a la transacción indicada" DisplayName="Login_SAP F-51.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,155" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Login_SAP.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">
+                                    <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="In_Cfg" />
+                                  </InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">
+                                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Logs" />
+                                  </InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP">
+                                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Transaccion_F51" />
+                                  </InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="In_Asset_Ingreso_SAP">
+                                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Asset_Name_SAP_&quot;+In_Concepto_Cuenta)+In_Region" />
+                                  </InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="In_Ambiente_SAP">
+                                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Ambiente_SAP&quot;)" />
+                                  </InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="In_estado">
+                                    <Literal x:TypeArguments="x:String" xml:space="preserve">Procesamiento F51 - Ingreso a SAP: </Literal>
+                                  </InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="In_Carpeta_Orchestrator">
+                                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Cfg(&quot;Carpeta_Orchestrator_&quot;+In_Region)" />
+                                  </InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ui:InvokeWorkflowFile>
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                  </ActivityAction>
+                </ui:ForEachRow.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:ForEachRow>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Workflow File" sap:VirtualizedContainerService.HintSize="979,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="Funciones\Logs\LogWarn.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_rutaLog">[In_Ruta_Logs]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_mensajeLog">["Termina procesamiento de "+Contador_Total_Partidas+ " partidas del esporadico " +In_Concepto_Cuenta]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+            <ui:InvokeVBA OutputValue="{x:Null}" CodeFilePath="[In_Ruta_Plantillas+In_Nombre_Archivo_Macros]" DisplayName="Invoke VBA" EntryMethodName="AjustarColumnas" EntryMethodParameters="[{&quot;Compensaciones_&quot;+In_Concepto_Cuenta}]" sap:VirtualizedContainerService.HintSize="1041,88" sap2010:WorkflowViewState.IdRef="InvokeVBA_1" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ExcelApplicationScope>
+  </Sequence>
+</Activity>

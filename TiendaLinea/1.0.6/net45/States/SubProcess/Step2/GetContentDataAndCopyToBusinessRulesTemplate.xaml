@@ -1,0 +1,354 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GetContentDataAndCopyToBusinessRulesTemplate" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:atcc="clr-namespace:Apptividad.Telcel.Core.CustomActivities;assembly=Apptividad.Telcel.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InOutSubDirectoriesByRegion" Type="InArgument(scg:Dictionary(x:String, scg:Dictionary(x:String, x:String)))" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1302,841</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>GetContentDataAndCopyToBusinessRulesTemplate_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="26">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Microsoft.Win32</x:String>
+      <x:String>System.Net</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="28">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="GetContentDataAndCopyToBusinessRulesTemplate" sap:VirtualizedContainerService.HintSize="200,66" sap2010:WorkflowViewState.IdRef="Sequence_42">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:DateTime" Default="[System.DateTime.Now]" Name="vStartProcessStep" />
+      <Variable x:TypeArguments="x:String" Name="vErrorMessage" />
+      <Variable x:TypeArguments="sd:DataTable" Name="vAccountsDataTable" />
+      <Variable x:TypeArguments="x:String" Default="[InRPAConstants(&quot;PATH_FILE_ACCOUNTS_BY_REGION&quot;)]" Name="vAccountsFilePath" />
+      <Variable x:TypeArguments="x:Boolean" Name="vIsExists" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:PathExists DisplayName="ValidateAccountsByRegionFilePath" Exists="[vIsExists]" sap:VirtualizedContainerService.HintSize="340,51" sap2010:WorkflowViewState.IdRef="PathExists_11" Path="[vAccountsFilePath]" PathType="File">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:PathExists>
+    <If Condition="[vIsExists]" DisplayName="IsExistsAccountsByRegionFilePath?" sap:VirtualizedContainerService.HintSize="340,51" sap2010:WorkflowViewState.IdRef="If_43">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetAccountsByRegion" sap:VirtualizedContainerService.HintSize="356,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_34" UnSafe="False" WorkflowFileName="States\Utils\DataTable\GetDataTableFromExcel.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">True</InArgument>
+            <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+            <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[vAccountsFilePath]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">CATÁLOGO DE CUENTAS POR REGIÓN</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">ACCOUNTS</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="InExcelRangeOPTIONAL" />
+            <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" />
+            <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+            <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[vAccountsDataTable]</OutArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="304,214" sap2010:WorkflowViewState.IdRef="Sequence_37">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="vErrorMessageFormatUDC" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" DisplayName="ERROR_201" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_10" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="ERROR_201" OutValue="[vErrorMessageFormatUDC]" />
+          <Assign DisplayName="ErrorMessage" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_45">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format(vErrorMessageFormatUDC, vAccountsFilePath)]</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, scg:Dictionary(x:String, x:String))" CurrentIndex="{x:Null}" DisplayName="For Each Region" sap:VirtualizedContainerService.HintSize="340,621" sap2010:WorkflowViewState.IdRef="ForEach`1_13" Values="[InOutSubDirectoriesByRegion]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, scg:Dictionary(x:String, x:String))">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:Dictionary(x:String, x:String))" Name="vRegion" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Region" sap:VirtualizedContainerService.HintSize="304,487" sap2010:WorkflowViewState.IdRef="Sequence_41">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="vErrorMessageByRegion" />
+              <Variable x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))" sap2010:Annotation.AnnotationText="KEY: String: ReportName&#xA;VALUE: Dictionary:&#xA;      KEY: String: Regex&#xA;      VALUE: String: FilePath" Name="vRegexAndFilePathByReport" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="AccumulateError_24" InBaseMessage="[vErrorMessageByRegion]" InNewMessage="[vErrorMessage]" OutResultMessage="[vErrorMessageByRegion]" />
+            <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="ValidateReportsByTypePay" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_35" UnSafe="False" WorkflowFileName="States/SubProcess/Step1/Helpers/ValidateReportsByTypePay.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+                <InOutArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:Dictionary(x:String, x:String))" x:Key="InOutRegion">[vRegion]</InOutArgument>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))" x:Key="OutRegexAndFilePathByReport">[vRegexAndFilePathByReport]</OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage" />
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <If Condition="[Convert.ToBoolean(vRegion.Value(&quot;IsValidatedToRunOpenPay&quot;)) Or Convert.ToBoolean(vRegion.Value(&quot;IsValidatedToRunVesta&quot;))]" DisplayName="IsValidatedToRun?" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="If_47">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="RunProcess" sap:VirtualizedContainerService.HintSize="608,728" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="sd:DataTable" Name="vOpenPayAccountStatementsDataTable" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vOpenPayActivationsReportDataTable" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vOpenPayCancelationsReportDataTable" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vOpenPayTransactionReportComplementDataTable" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vVestaAccountStatementsDataTable" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vVestaUniversalReportDataTable" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="GetContentDataFromInputSourceFiles" sap:VirtualizedContainerService.HintSize="566,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_36" UnSafe="False" WorkflowFileName="States/SubProcess/Step2/GetContentDataFromInputSourceFiles.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                      <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+                      <InArgument x:TypeArguments="sd:DataTable" x:Key="InAccountsDataTable">[vAccountsDataTable]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InRegion">[vRegion.Key]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InAccountStatementsInputFilePath">[If(vRegexAndFilePathByReport.ContainsKey("Estados de Cuentas"), vRegexAndFilePathByReport("Estados de Cuentas").Values.FirstOrDefault, String.Empty)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InOpenPayActivationsReportInputFilePath">[If(vRegexAndFilePathByReport.ContainsKey("Open Pay Reporte de Activaciones"), vRegexAndFilePathByReport("Open Pay Reporte de Activaciones").Values.FirstOrDefault, String.Empty)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InOpenPayCancelationsReportInputFilePath">[If(vRegexAndFilePathByReport.ContainsKey("OpenPay Reporte de Cancelaciones"), vRegexAndFilePathByReport("OpenPay Reporte de Cancelaciones").Values.FirstOrDefault, String.Empty)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InOpenPayTransactionReportComplementInputFilePath">[If(vRegexAndFilePathByReport.ContainsKey("Open Pay Reporte Complemento de Transacciones"), vRegexAndFilePathByReport("Open Pay Reporte Complemento de Transacciones").Values.FirstOrDefault, String.Empty)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InVestaUniversalReportInputFilePath">[If(vRegexAndFilePathByReport.ContainsKey("Vesta Reporte Universal"), vRegexAndFilePathByReport("Vesta Reporte Universal").Values.FirstOrDefault, String.Empty)]</InArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutOpenPayAccountStatementsDataTable">[vOpenPayAccountStatementsDataTable]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutOpenPayActivationsReportDataTable">[vOpenPayActivationsReportDataTable]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutOpenPayCancelationsReportDataTable">[vOpenPayCancelationsReportDataTable]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutOpenPayTransactionReportComplementDataTable">[vOpenPayTransactionReportComplementDataTable]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutVestaAccountStatementsDataTable">[vVestaAccountStatementsDataTable]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutVestaUniversalReportDataTable">[vVestaUniversalReportDataTable]</OutArgument>
+                      <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:InvokeWorkflowFile>
+                  <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="566,51" sap2010:WorkflowViewState.IdRef="If_44">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_25" InBaseMessage="[vErrorMessageByRegion]" InNewMessage="[vErrorMessage]" OutResultMessage="[vErrorMessageByRegion]" />
+                    </If.Then>
+                  </If>
+                  <If Condition="[String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="IsDataTablesObtained?" sap:VirtualizedContainerService.HintSize="566,418" sap2010:WorkflowViewState.IdRef="If_46">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence sap:VirtualizedContainerService.HintSize="421,270" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="SetContentDataToBusinessRulesTemplate" sap:VirtualizedContainerService.HintSize="379,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_37" UnSafe="False" WorkflowFileName="States/SubProcess/Step2/SetContentDataToBusinessRulesTemplate.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                            <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+                            <InArgument x:TypeArguments="scg:KeyValuePair(x:String, scg:Dictionary(x:String, x:String))" x:Key="InRegion">[vRegion]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InAccountsDataTable">[vAccountsDataTable]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InOpenPayAccountStatementsDataTable">[vOpenPayAccountStatementsDataTable]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InOpenPayActivationsReportDataTable">[vOpenPayActivationsReportDataTable]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InOpenPayCancelationsReportDataTable">[vOpenPayCancelationsReportDataTable]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InOpenPayTransactionReportComplementDataTable">[vOpenPayTransactionReportComplementDataTable]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InVestaAccountStatementsDataTable">[vVestaAccountStatementsDataTable]</InArgument>
+                            <InArgument x:TypeArguments="sd:DataTable" x:Key="InVestaUniversalReportDataTable">[vVestaUniversalReportDataTable]</InArgument>
+                            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                        <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="379,51" sap2010:WorkflowViewState.IdRef="If_45">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_26" InBaseMessage="[vErrorMessageByRegion]" InNewMessage="[vErrorMessage]" OutResultMessage="[vErrorMessageByRegion]" />
+                          </If.Then>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap:VirtualizedContainerService.HintSize="242,176" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="vErrorMessageUDC" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" DisplayName="ERROR_202" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_11" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="ERROR_202" OutValue="[vErrorMessageUDC]" />
+                  <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_27" InBaseMessage="[vErrorMessageByRegion]" InNewMessage="[vErrorMessageUDC]" OutResultMessage="[vErrorMessageByRegion]" />
+                </Sequence>
+              </If.Else>
+            </If>
+            <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="SendEmailByRegion" sap:VirtualizedContainerService.HintSize="262,51" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_38" UnSafe="False" WorkflowFileName="States\Utils\SendEmailByRegion.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="InRegion">[vRegion.Key]</InArgument>
+                <InArgument x:TypeArguments="s:String[]" x:Key="InAttachmnets" />
+                <InOutArgument x:TypeArguments="x:String" x:Key="InOutMessageDetail">[vErrorMessageByRegion]</InOutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="InErrorCodeToMessageTitle">ERROR_203</InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+                <InArgument x:TypeArguments="x:Boolean" x:Key="InIsAddMessageTitleLegend">True</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_46">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ForEach>
+    <ui:LogMessage sap2010:Annotation.AnnotationText="Imprime cuánto se tardó en finalizar el sub-proceso" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="340,93" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[String.Format(&quot;The process of Step 2 lasted {0} to complete&quot;, System.DateTime.Now - vStartProcessStep)]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

@@ -1,0 +1,390 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="_2_ExcelGenerateConciliation" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:atcc="clr-namespace:Apptividad.Telcel.Core.CustomActivities;assembly=Apptividad.Telcel.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:aue="clr-namespace:Apptividad_Core.Utils.Exceptions;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InCgoFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InSapUser" Type="InArgument(x:String)" />
+    <x:Property Name="InPreviousWorkDay" Type="InArgument(s:DateTime)" />
+    <x:Property Name="OutJobCreationTime" Type="OutArgument(s:DateTime)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1368,3992</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>_2_ExcelGenerateConciliation_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="23">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="25">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Obtener el archivo generado por SAP y verificar los montos de cargos y abonos según el estado de cuenta procesado inicialmente" DisplayName="ExcelGenerateConciliation" sap:VirtualizedContainerService.HintSize="1283,3787" sap2010:WorkflowViewState.IdRef="Sequence_12">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="vOutputExtractoIngresosFormatUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetNameConciIniCgoAboUDC" />
+      <Variable x:TypeArguments="x:String" Name="vCellNameConcilInicialDiffCruzadaUDC" />
+      <Variable x:TypeArguments="x:String" Name="vSheetNameResultsUDC" />
+      <Variable x:TypeArguments="sd:DataTable" Name="vToExcelResultDT" />
+      <Variable x:TypeArguments="x:Boolean" Name="vIsFileExists" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap2010:Annotation.AnnotationText="Se obtienen los parámetros requeridos para el proceso" DisplayName="Get Parameters from UDC" sap:VirtualizedContainerService.HintSize="1241,108" sap2010:WorkflowViewState.IdRef="Sequence_8">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC OUTPUT_EXTRACTO_INGRESOS_FORMAT para obtener el formato del nombre del archivo de extracto bancario" DisplayName="GetValue OUTPUT_EXTRACTO_INGRESOS_FORMAT" sap:VirtualizedContainerService.HintSize="200,109" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_6" InDefaultValueOPTIONAL="EXTRACTO_BANCARIO_INGRESOS_{REGION}_{FECHA}.xlsx" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="OUTPUT_EXTRACTO_INGRESOS_FORMAT" OutValue="[vOutputExtractoIngresosFormatUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_CONCILIACION_INICIAL_CGO_ABO para identificar la hoja donde se almacena la información de cargos y abonos producto del procesamiento de SAP" DisplayName="GetValue SHEET_NAME_CONCILIACION_INICIAL_CGO_ABO" sap:VirtualizedContainerService.HintSize="200,139" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_7" InDefaultValueOPTIONAL="EXTRACTO_BANCARIO_INGRESOS_{REGION}_{FECHA}.xlsx" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_CONCILIACION_INICIAL_CGO_ABO" OutValue="[vSheetNameConciIniCgoAboUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC CELL_NAME_CONCIL_INICIAL_DIFF_CRUZADA para identificar la celda en la cual se encuentre la diferencia cruzada entre el estado de cuenta y la información extraída desde SAP" DisplayName="GetValue CELL_NAME_CONCIL_INICIAL_DIFF_CRUZADA" sap:VirtualizedContainerService.HintSize="200,154" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_8" InDefaultValueOPTIONAL="DIFF_CRUZADA" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="CELL_NAME_CONCIL_INICIAL_DIFF_CRUZADA" OutValue="[vCellNameConcilInicialDiffCruzadaUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+      <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC SHEET_NAME_CONCILIACION_INICIAL_RESULTS que indica la hoja en la cual se almacena los resultados de la conciliación inicial." DisplayName="GetValueSHEET_NAME_CONCILIACION_INICIAL_RESULTS" sap:VirtualizedContainerService.HintSize="200,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_9" InDefaultValueOPTIONAL="Conciliación" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SHEET_NAME_CONCILIACION_INICIAL_RESULTS" OutValue="[vSheetNameResultsUDC]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </au:GetValueFromDictionary>
+    </Sequence>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1241,91" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Trace" Message="[String.Format(&quot;TXT to XLSX conversion started for file {0}&quot;, InCgoFilePath)]" />
+    <ui:PathExists DisplayName="Path Exists" Exists="[vIsFileExists]" sap:VirtualizedContainerService.HintSize="1241,89" sap2010:WorkflowViewState.IdRef="PathExists_1" Path="[InCgoFilePath]" PathType="File" />
+    <If Condition="[vIsFileExists]" sap:VirtualizedContainerService.HintSize="1241,866" sap2010:WorkflowViewState.IdRef="If_6">
+      <If.Then>
+        <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="438,718" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <TryCatch.Try>
+            <atcc:TextToDTMaxColumns InTextContent="{x:Null}" sap2010:Annotation.AnnotationText="Se formatean las líneas del archivo de texto para obtener un datatable que pueda convertirse a un archivo Excel" DisplayName="Text to DT max columns" sap:VirtualizedContainerService.HintSize="200,94" sap2010:WorkflowViewState.IdRef="TextToDTMaxColumns_2" InQtySkipLines="[7]" InSeparator="[vbTab]" InTextPath="[InCgoFilePath]" OutDTResult="[vToExcelResultDT]" OutErrorMessage="[OutErrorMessage]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </atcc:TextToDTMaxColumns>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,314" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="vException" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Exception" sap:VirtualizedContainerService.HintSize="376,245" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <aue:GetExceptionMessage InSeparatorOPTIONAL="{x:Null}" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="GetExceptionMessage_1" InException="[vException]" OutMessage="[OutErrorMessage]" />
+                  <ui:LogMessage DisplayName="Log Exception" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Error" Message="[String.Format(&quot;{0}{1}{2}&quot;, OutErrorMessage, Environment.NewLine, If(vException IsNot Nothing, vException.ToString, String.Empty))]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:LogMessage>
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+      </If.Then>
+      <If.Else>
+        <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_14">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[String.Format("EL ARCHIVO DESCARGADO DE SAP NO SE ENCONTRÓ DISPONIBLE AL MOMENTO DE INTENTAR ABRIRLO {0}", InCgoFilePath)]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Else>
+    </If>
+    <If Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Verify OutErrorMessage" sap:VirtualizedContainerService.HintSize="1241,2350" sap2010:WorkflowViewState.IdRef="If_5">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="820,2202" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="s:String[]" Name="vCgoColumns" />
+            <Variable x:TypeArguments="x:String" Name="vCgoDirectory" />
+            <Variable x:TypeArguments="x:String" Name="vExtractoFilePath" />
+            <Variable x:TypeArguments="x:Double" Name="vDiffCruzada" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Replace Cgo File on Dictionary" sap:VirtualizedContainerService.HintSize="778,60" sap2010:WorkflowViewState.IdRef="Assign_8">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[InCgoFilePath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[InCgoFilePath.Replace(Path.GetExtension(InCgoFilePath), ".xlsx")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:WriteRange AddHeaders="False" DataTable="[vToExcelResultDT]" DisplayName="Write Range Result Data" sap:VirtualizedContainerService.HintSize="778,115" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Sheet1" StartingCell="A1" WorkbookPath="[InCgoFilePath]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="778,91" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Trace" Message="[String.Format(&quot;TXT to XLSX conversion finished. Output file Path: {0}&quot;, InCgoFilePath)]" />
+          <Assign sap2010:Annotation.AnnotationText="Array para definir cuales son las columnas que se van a tener en cuenta para realizar el pase a la plantilla de Extracto Bancario" DisplayName="Assign vCgoColumns" sap:VirtualizedContainerService.HintSize="778,132" sap2010:WorkflowViewState.IdRef="Assign_9">
+            <Assign.To>
+              <OutArgument x:TypeArguments="s:String[]">[vCgoColumns]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="s:String[]">[new String() {"Column1","Column2","Column4","Column6","Column8","Column9","Column11","Column13","Column14","Column15", "Column16", "Column17" }]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="Se seleccionan únicamente las columnas que se van a insertar en la plantilla de Extracto Bancario" DisplayName="Assign vToExcelResultDT" sap:VirtualizedContainerService.HintSize="778,117" sap2010:WorkflowViewState.IdRef="Assign_10">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[vToExcelResultDT]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[New DataView(vToExcelResultDT).ToTable(False, vCgoColumns)]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign DisplayName="Assign vCgoDirectory" sap:VirtualizedContainerService.HintSize="778,60" sap2010:WorkflowViewState.IdRef="Assign_11">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vCgoDirectory]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[Path.GetDirectoryName(InCgoFilePath)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign vExtractoFilePath" sap:VirtualizedContainerService.HintSize="778,60" sap2010:WorkflowViewState.IdRef="Assign_12">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vExtractoFilePath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[Path.Combine(vCgoDirectory, vOutputExtractoIngresosFormatUDC.Replace("{REGION}", InRegion).Replace("{FECHA}", InPreviousWorkDay.ToString("MMddyyyy")))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ExcelApplicationScope Password="{x:Null}" sap2010:Annotation.AnnotationText="Se escriben datos de conciliación SAP en el archivo de Extracto bancario" DisplayName="Excel Application Scope vExtractoFilePath" sap:VirtualizedContainerService.HintSize="778,460" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" Visible="False" WorkbookPath="[vExtractoFilePath]">
+            <ui:ExcelApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="376,320" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ExcelWriteRange AddHeaders="False" DataTable="[vToExcelResultDT]" DisplayName="Write Range" sap:VirtualizedContainerService.HintSize="334,87" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_2" SheetName="[vSheetNameConciIniCgoAboUDC]" StartingCell="A2" />
+                  <ui:ExcelReadCell sap2010:Annotation.AnnotationText="Se extra el valor de la celda que contiene la sumatoria cruzada Netcash - SAP" Cell="[vCellNameConcilInicialDiffCruzadaUDC]" DisplayName="Read Cell Sum Diff CGO ABO Netcash" sap:VirtualizedContainerService.HintSize="334,101" sap2010:WorkflowViewState.IdRef="ExcelReadCell_2" SheetName="[vSheetNameResultsUDC]">
+                    <ui:ExcelReadCell.Result>
+                      <OutArgument x:TypeArguments="x:Double">[vDiffCruzada]</OutArgument>
+                    </ui:ExcelReadCell.Result>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:ExcelReadCell>
+                </Sequence>
+              </ActivityAction>
+            </ui:ExcelApplicationScope.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ExcelApplicationScope>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="778,91" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Trace" Message="[String.Format(&quot;Amount of difference between bank and SAP for region {0} is {1}&quot;, InRegion, vDiffCruzada)]" />
+          <If sap2010:Annotation.AnnotationText="Se verifica si la diferencia cruzada es diferente de 0 para notificar al usuario. Si no es cero, se continúa con el proceso en la transacción SAP SM35" Condition="[vDiffCruzada.CompareTo(0) &lt;&gt; 0]" DisplayName="Verify If Diff is &lt;&gt; 0" sap:VirtualizedContainerService.HintSize="778,564" sap2010:WorkflowViewState.IdRef="If_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Diff Error Notification" sap:VirtualizedContainerService.HintSize="376,374" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:String" Name="vEmailMsgFormatDiffCruzadaInvalidUDC" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC EMAIL_MESSAGE_FORMAT_DIFF_CRUZADA_INVALID con formato de mensaje de correo para diferencia cruzada inválida" DisplayName="UDC EMAIL_MESSAGE_FORMAT_DIFF_CRUZADA_INVALID" sap:VirtualizedContainerService.HintSize="334,124" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_10" InDefaultValueOPTIONAL="LA DIFERENCIA CRUZADA DEL TOTAL DE CARGOS Y ABONOS ENTRE EL ESTADO DE CUENTA BANCARIO Y LO REPORTADO POR SAP ES DIFERENTE DE CERO. PARA MAYOR INFORMACIÓN, REVISAR EL LAYOUT DE RESULTADOS DEl EXTRACTO BANCARIO DE LA REGIÓN {0}, EN EL SIGUIENTE ARCHIVO {1}." InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="EMAIL_MESSAGE_FORMAT_DIFF_CRUZADA_INVALID" OutValue="[vEmailMsgFormatDiffCruzadaInvalidUDC]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </au:GetValueFromDictionary>
+                <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Enviar correo con mensaje de error por región" DisplayName="SendMailByRegion" sap:VirtualizedContainerService.HintSize="334,118" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="States\Utils\SendMailByRegion.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InPreviousWorkDay]</InArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+                    <InArgument x:TypeArguments="s:String[]" x:Key="InMessageAttachments" />
+                    <InArgument x:TypeArguments="x:String" x:Key="InMessageTitle">SE ACTUALIZÓ EXITOSAMENTE EL LAYOUT DE RESULTADOS CON LA INFORMACIÓN DEL EXTRACTO BANCARIO</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="InErrorMessage">[String.Format(vEmailMsgFormatDiffCruzadaInvalidUDC, InRegion, vExtractoFilePath)]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="SapSM35" sap:VirtualizedContainerService.HintSize="357,87" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="States\SubProcess\Step3\Operations\SapSM35.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">
+                    <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="InRPAConstants" />
+                  </InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">
+                    <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="OutErrorMessage" />
+                  </OutArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="InSapUser">
+                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="InSapUser" />
+                  </InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="InRegion">
+                    <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="InRegion" />
+                  </InArgument>
+                  <OutArgument x:TypeArguments="s:DateTime" x:Key="OutJobCreationTime">
+                    <mva:VisualBasicReference x:TypeArguments="s:DateTime" ExpressionText="OutJobCreationTime" />
+                  </OutArgument>
+                  <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">
+                    <mva:VisualBasicValue x:TypeArguments="s:DateTime" ExpressionText="InPreviousWorkDay" />
+                  </InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="376,283" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_15">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Format("PROBLEMAS AL INTENTAR CONVERTIR TEXTO A DATA TABLE: {0}", OutErrorMessage)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Trace" Message="[OutErrorMessage]" />
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

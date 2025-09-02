@@ -1,0 +1,561 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GetContentDataFromInputSourceFiles" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ad="clr-namespace:Apptividad_Core.DataTableFilter;assembly=Apptividad.Core" xmlns:atcc="clr-namespace:Apptividad.Telcel.Core.CustomActivities;assembly=Apptividad.Telcel.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InAccountsDataTable" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InAccountStatementsInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InOpenPayActivationsReportInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InOpenPayCancelationsReportInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InOpenPayTransactionReportComplementInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InVestaUniversalReportInputFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="OutOpenPayAccountStatementsDataTable" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="OutOpenPayActivationsReportDataTable" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="OutOpenPayCancelationsReportDataTable" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="OutOpenPayTransactionReportComplementDataTable" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="OutVestaAccountStatementsDataTable" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="OutVestaUniversalReportDataTable" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1364,3696</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>GetContentDataFromInputSourceFiles_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="28">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Microsoft.Win32</x:String>
+      <x:String>System.Net</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="58">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="1- Obtener el contenido de los archivos fuentes de entrada, en dos DataTable:&#xA;   * DataTable: Con los registros que cumplieron con los filtros&#xA;2- Se crean nuevos archivos de Excel con los registros en DataTable" DisplayName="GetContentDataFromInputSourceFiles" sap:VirtualizedContainerService.HintSize="696,3491.33333333333" sap2010:WorkflowViewState.IdRef="Sequence_24">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="vFilterByDate" />
+      <Variable x:TypeArguments="x:String" Name="vFilterByReference" />
+      <Variable x:TypeArguments="x:String" Name="vErrorMessage" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="OpenPay" sap:VirtualizedContainerService.HintSize="654,2347.33333333333" sap2010:WorkflowViewState.IdRef="Sequence_22">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* TRANSACTION_TYPE (Columna E o Column5) distinct &quot;REFUND&quot;" DisplayName="GetDataTableOpenPayTransactionReportComplement" sap:VirtualizedContainerService.HintSize="612,131.333333333333" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_20" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromCSV.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">False</InArgument>
+          <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InOpenPayTransactionReportComplementInputFilePath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">COMPLEMENTO DE REPORTE DE TRANSACCIÓN DE OPEN PAY</InArgument>
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "Column5|Distinct", "refund" }
+}]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[OutOpenPayTransactionReportComplementDataTable]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+          <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="612,52.6666666666667" sap2010:WorkflowViewState.IdRef="If_19">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_23" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <Sequence DisplayName="GetDateListToFilterByTransactionReportComplement" sap:VirtualizedContainerService.HintSize="612,69.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_20">
+        <Sequence.Variables>
+          <Variable x:TypeArguments="scg:List(x:String)" Name="vDateListToFilter" />
+          <Variable x:TypeArguments="x:Boolean" Name="vIsListHasElements" />
+        </Sequence.Variables>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <TryCatch DisplayName="Query" sap:VirtualizedContainerService.HintSize="569,499" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <TryCatch.Try>
+            <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_34">
+              <Assign.To>
+                <OutArgument x:TypeArguments="scg:List(x:String)">[vDateListToFilter]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="scg:List(x:String)">[(From row In OutOpenPayTransactionReportComplementDataTable.AsEnumerable() Select DateTime.ParseExact(row("Column9").ToString, "00yy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture).ToString("dd/MM/yyyy")).Distinct.ToList]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,129" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="vException" />
+                </ActivityAction.Argument>
+                <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_35">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:List(x:String)">[vDateListToFilter]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:List(x:String)">[Nothing]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+        </TryCatch>
+        <au:ValidateListHasElements DisplayName="ValidateListHasElements" sap:VirtualizedContainerService.HintSize="569,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_4" InObjectList="[vDateListToFilter]" OutIsListHasElements="[vIsListHasElements]" />
+        <If Condition="[vIsListHasElements]" sap:VirtualizedContainerService.HintSize="569,208" sap2010:WorkflowViewState.IdRef="If_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If.Then>
+            <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_36">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vFilterByDate]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[String.Join("|", vDateListToFilter)]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Then>
+          <If.Else>
+            <Assign sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_37">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vFilterByDate]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Else>
+        </If>
+      </Sequence>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* FECHA (Columna B o Column1)&#xA;* MOTOR DE PAGO (Columna R o Column17)" DisplayName="GetDataTableOpenPayActivationsReport" sap:VirtualizedContainerService.HintSize="612,148" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">False</InArgument>
+          <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InOpenPayActivationsReportInputFilePath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">REPORTE DE ACTIVACIONES TOTALES DE OPEN PAY</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">[InRPAConstants("SHEET_NAME_OPENPAY_ACTIVATIONS_REPORT")]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelRangeOPTIONAL" />
+          <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "Column17", "OpenPay" },
+	{ "Column1|Date", vFilterByDate }
+}]</InArgument>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[OutOpenPayActivationsReportDataTable]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="612,52.6666666666667" sap2010:WorkflowViewState.IdRef="If_21">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_24" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* FECHA PRECANCELACIÓN (Columna B o Column1)&#xA;* MOTOR DE PAGO (Columna Z o Column25)" DisplayName="GetDataTableOpenPayCancelationsReport" sap:VirtualizedContainerService.HintSize="612,148" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">False</InArgument>
+          <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InOpenPayCancelationsReportInputFilePath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">REPORTE DE PRE-CANCELACIONES DIARIAS DE OPEN PAY</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">[InRPAConstants("SHEET_NAME_OPENPAY_CANCELATIONS_REPORT")]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelRangeOPTIONAL" />
+          <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "Column25", "OpenPay" },
+	{ "Column1|Distinct", String.Empty },
+	{ "Column1|Date", vFilterByDate }
+}]</InArgument>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[OutOpenPayCancelationsReportDataTable]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="612,52.6666666666667" sap2010:WorkflowViewState.IdRef="If_22">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_25" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <If Condition="[OutOpenPayCancelationsReportDataTable IsNot Nothing And OutOpenPayCancelationsReportDataTable.Rows.Count &gt; 0]" DisplayName="FilterCancelations" sap:VirtualizedContainerService.HintSize="612,52.6666666666667" sap2010:WorkflowViewState.IdRef="If_29">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <ad:FilterDataTableByLinQExpresion sap2010:Annotation.AnnotationText="Filtrar cancelaciones done &quot;Column19&quot; no tenga &quot;Cantidad por ítem&quot;" sap:VirtualizedContainerService.HintSize="200,79" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_3" InDataTable="[OutOpenPayCancelationsReportDataTable]" InLinQExpresion="[(From row In OutOpenPayCancelationsReportDataTable.AsEnumerable Where Not row(&quot;Column19&quot;).ToString.Equals(&quot;Cantidad por ítem&quot;)).ToArray]" OutDataTableFiltered="[OutOpenPayCancelationsReportDataTable]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ad:FilterDataTableByLinQExpresion>
+        </If.Then>
+      </If>
+      <Sequence DisplayName="GetDateToFilterByWorkDate" sap:VirtualizedContainerService.HintSize="612,353.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_21">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If sap2010:Annotation.AnnotationText="Si es Lunes el día de la semana de la fecha de trabajo, entonces se restan 3 días para utilizar la fecha del Viernes anterior" Condition="[InWorkDate.DayOfWeek = DayOfWeek.Monday]" sap:VirtualizedContainerService.HintSize="570,261.333333333333" sap2010:WorkflowViewState.IdRef="If_23">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If.Then>
+            <Assign DisplayName="WorkDate-3Days" sap:VirtualizedContainerService.HintSize="262,62" sap2010:WorkflowViewState.IdRef="Assign_38">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vFilterByDate]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[InWorkDate.AddDays(-3).ToString("dd/MM/yyyy")]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Then>
+          <If.Else>
+            <Assign DisplayName="WorkDate" sap:VirtualizedContainerService.HintSize="262,62" sap2010:WorkflowViewState.IdRef="Assign_39">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vFilterByDate]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[InWorkDate.ToString("dd/MM/yyyy")]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Else>
+        </If>
+      </Sequence>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtros por:&#xA;* AFILIACIÓN ESTADOS DE CUENTA OPENPAY: no sea nulo ni vacio&#xA;* REGIÓN: InRegion" DisplayName="GetReferenceToFilterByMembershipOPENPAY" sap:VirtualizedContainerService.HintSize="612,148" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_23" UnSafe="False" WorkflowFileName="States\SubProcess\Step2\Helpers\GetReferenceToFilterByMembershipTypePay.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="InAccountsDataTable">[InAccountsDataTable]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InTypePay">OPENPAY</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutFilterByReference">[vFilterByReference]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="612,52.6666666666667" sap2010:WorkflowViewState.IdRef="If_24">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_26" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* REFERENCIA (Columna I o Column8) equals Cuenta Afiliación OpenPay&#xA;* FECHA OPERACIÓN (Columna K o Column10) equals InWorkDate" DisplayName="GetDataTableOpenPayAccountStatements" sap:VirtualizedContainerService.HintSize="612,181.333333333333" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">False</InArgument>
+          <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InAccountStatementsInputFilePath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">ESTADOS DE CUENTAS BANCARIAS PARA CONCILIACIONES DE OPEN PAY</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">[InRPAConstants("SHEET_NAME_ACCOUNT_STATEMENTS")]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelRangeOPTIONAL" />
+          <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "Column8", vFilterByReference },
+	{ "Column10|Date", vFilterByDate }
+}]</InArgument>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[OutOpenPayAccountStatementsDataTable]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="484,51" sap2010:WorkflowViewState.IdRef="If_25">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_27" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <If Condition="[OutOpenPayAccountStatementsDataTable IsNot Nothing AndAlso OutOpenPayAccountStatementsDataTable.Rows.Count &gt; 0]" DisplayName="FilterAccountStatements" sap:VirtualizedContainerService.HintSize="484,242" sap2010:WorkflowViewState.IdRef="If_30">
+        <If.Then>
+          <ad:FilterDataTableByLinQExpresion sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* TRANSACCIÓN (Columna D o Column3) distinct &quot;COMISION&quot;" sap:VirtualizedContainerService.HintSize="200,94" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_1" InDataTable="[OutOpenPayAccountStatementsDataTable]" InLinQExpresion="[(From row In OutOpenPayAccountStatementsDataTable.AsEnumerable Where Not row(&quot;Column3&quot;).ToString.Contains(&quot;COMISION&quot;)).ToArray]" OutDataTableFiltered="[OutOpenPayAccountStatementsDataTable]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ad:FilterDataTableByLinQExpresion>
+        </If.Then>
+      </If>
+    </Sequence>
+    <Sequence DisplayName="Vesta" sap:VirtualizedContainerService.HintSize="526,950" sap2010:WorkflowViewState.IdRef="Sequence_23">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* MONTO (Columna K o Column10)" DisplayName="GetDataTableVestaUniversalReport" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_25" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">False</InArgument>
+          <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL">4</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InVestaUniversalReportInputFilePath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">REPORTE UNIVERSAL DE VESTA</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">[InRPAConstants("SHEET_NAME_VESTA_UNIVERSAL_REPORT")]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelRangeOPTIONAL" />
+          <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "Column10|Distinct", "-" }
+}]</InArgument>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[OutVestaUniversalReportDataTable]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="If_26">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_28" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtros por:&#xA;* AFILIACIÓN ESTADOS DE CUENTA VESTA: no sea nulo ni vacio&#xA;* REGIÓN: InRegion" DisplayName="GetReferenceToFilterByMembershipVESTA" sap:VirtualizedContainerService.HintSize="200,138" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_26" UnSafe="False" WorkflowFileName="States\SubProcess\Step2\Helpers\GetReferenceToFilterByMembershipTypePay.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="InAccountsDataTable">[InAccountsDataTable]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InTypePay">VESTA</InArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutFilterByReference">[vFilterByReference]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="If_27">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_29" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* REFERENCIA (Columna I o Column8) equals Cuenta Afiliación Vesta&#xA;* FECHA OPERACIÓN (Columna K o Column10) equals InWorkDate" DisplayName="GetDataTableVestaAccountStatements" sap:VirtualizedContainerService.HintSize="200,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_27" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">False</InArgument>
+          <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">[InAccountStatementsInputFilePath]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">ESTADOS DE CUENTAS BANCARIAS PARA CONCILIACIONES DE VESTA</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">[InRPAConstants("SHEET_NAME_ACCOUNT_STATEMENTS")]</InArgument>
+          <InArgument x:TypeArguments="x:String" x:Key="InExcelRangeOPTIONAL" />
+          <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL" />
+          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL" xml:space="preserve">[New Dictionary(Of String, String) From
+{
+	{ "Column8", vFilterByReference },
+	{ "Column10|Date", vFilterByDate }
+}]</InArgument>
+          <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">[Convert.ToBoolean(InRPAConstants("KILL_PROCESS").ToString)]</InArgument>
+          <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">[OutVestaAccountStatementsDataTable]</OutArgument>
+          <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[vErrorMessage]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeWorkflowFile>
+      <If Condition="[Not String.IsNullOrWhiteSpace(vErrorMessage)]" DisplayName="ErrorAfterInvoke?" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="If_28">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <atcc:AccumulateError DisplayName="Accumulate Error" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="AccumulateError_30" InBaseMessage="[OutErrorMessage]" InNewMessage="[String.Format(&quot;&lt;li&gt;{0}&lt;/li&gt;&quot;, vErrorMessage)]" OutResultMessage="[OutErrorMessage]" />
+        </If.Then>
+      </If>
+      <If Condition="[OutVestaAccountStatementsDataTable IsNot Nothing AndAlso OutVestaAccountStatementsDataTable.Rows.Count &gt; 0]" DisplayName="FilterAccountStatements" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="If_31">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <ad:FilterDataTableByLinQExpresion sap2010:Annotation.AnnotationText="Filtrar por:&#xA;* TRANSACCIÓN (Columna D o Column3) distinct &quot;COMISION&quot;" sap:VirtualizedContainerService.HintSize="200,94" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_2" InDataTable="[OutVestaAccountStatementsDataTable]" InLinQExpresion="[(From row In OutVestaAccountStatementsDataTable.AsEnumerable Where Not row(&quot;Column3&quot;).ToString.Contains(&quot;COMISION&quot;)).ToArray]" OutDataTableFiltered="[OutVestaAccountStatementsDataTable]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ad:FilterDataTableByLinQExpresion>
+        </If.Then>
+      </If>
+    </Sequence>
+  </Sequence>
+</Activity>

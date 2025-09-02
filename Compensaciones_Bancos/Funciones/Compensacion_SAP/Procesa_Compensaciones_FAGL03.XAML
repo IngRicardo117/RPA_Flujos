@@ -1,0 +1,181 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Procesa_Compensaciones_FAGL03" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Cfg" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="In_Ruta_Logs" Type="InArgument(x:String)" />
+    <x:Property Name="In_Dt_Cuentas_FAGLL03" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_Dt_Filtros_Abonos" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_Dt_Filtros_Cargos" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_fecha_ejecucion" Type="InArgument(s:DateTime)" />
+    <x:Property Name="In_Ruta_Temp" Type="InArgument(x:String)" />
+    <x:Property Name="In_Dt_Centros" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="In_Region" Type="InArgument(x:String)" />
+    <x:Property Name="Out_Business_Rule_Exception" Type="InArgument(ui:BusinessRuleException)" />
+    <x:Property Name="In_Ruta_Plantillas" Type="InArgument(x:String)" />
+    <x:Property Name="Out_Bandera_Compensaciones" Type="InArgument(x:Boolean)" />
+  </x:Members>
+  <this:Procesa_Compensaciones_FAGL03.In_Cfg>
+    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" />
+  </this:Procesa_Compensaciones_FAGL03.In_Cfg>
+  <this:Procesa_Compensaciones_FAGL03.In_Ruta_Logs>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones_FAGL03.In_Ruta_Logs>
+  <this:Procesa_Compensaciones_FAGL03.In_Region>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones_FAGL03.In_Region>
+  <this:Procesa_Compensaciones_FAGL03.Out_Business_Rule_Exception>
+    <InArgument x:TypeArguments="ui:BusinessRuleException" />
+  </this:Procesa_Compensaciones_FAGL03.Out_Business_Rule_Exception>
+  <this:Procesa_Compensaciones_FAGL03.In_Ruta_Plantillas>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Procesa_Compensaciones_FAGL03.In_Ruta_Plantillas>
+  <this:Procesa_Compensaciones_FAGL03.Out_Bandera_Compensaciones>
+    <InArgument x:TypeArguments="x:Boolean" />
+  </this:Procesa_Compensaciones_FAGL03.Out_Bandera_Compensaciones>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1154,807</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Procesa_Compensaciones_FAGL03_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Procesa_Compensaciones_FAGL03" sap:VirtualizedContainerService.HintSize="400,622" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="Archivo_Partidas_FAGLL03" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Funciones\Compensacion_SAP\Login_SAP.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Login_SAP.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">[In_Cfg]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP">[In_Cfg("Transaccion_SAP_FAGLL03")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Asset_Ingreso_SAP">[In_Cfg("Asset_Name_SAP")+In_Region]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ambiente_SAP">[In_Cfg("Ambiente_SAP")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_estado">Procesamiento FAGLL03</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Carpeta_Orchestrator">[In_Cfg("Carpeta_Orchestrator_"+In_Region)]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Funciones\Compensacion_SAP\Descarga_Tablas_FAGLL03.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Descarga_Tablas_FAGLL03.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">[In_Cfg]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Cuentas_FAGLL03">[In_Dt_Cuentas_FAGLL03]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Filtros_Abonos">[In_Dt_Filtros_Abonos]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Filtros_Cargos">[In_Dt_Filtros_Cargos]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="In_fecha_ejecucion">[In_fecha_ejecucion]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Temp">[In_Ruta_Temp]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="Out_Archivo_Partidas_FAGLL03">[Archivo_Partidas_FAGLL03]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="338,52" sap2010:WorkflowViewState.IdRef="CommentOut_39">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="400,172" sap2010:WorkflowViewState.IdRef="Sequence_40">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_18">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Archivo_Partidas_FAGLL03]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">D:\TELCEL\Compensaciones_Empates_R4\Temp\Partidas_FAGLL03.xlsx</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Funciones\Compensacion_SAP\Trabaja_Conciliaciones_FAGLL03_Excel.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="338,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Funciones\Compensacion_SAP\Trabaja_Conciliaciones_FAGLL03_Excel.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Archivo_Partidas_FAGLL03">[Archivo_Partidas_FAGLL03]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Cuentas_FAGLL03">[In_Dt_Cuentas_FAGLL03]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Filtros_Abonos">[In_Dt_Filtros_Abonos]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Filtros_Cargos">[In_Dt_Filtros_Cargos]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="In_fecha_ejecucion">[In_fecha_ejecucion]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="In_Dt_Centros_Catalogo">[In_Dt_Centros]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Logs">[In_Ruta_Logs]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="In_Cfg">[In_Cfg]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Region">[In_Region]</InArgument>
+        <InArgument x:TypeArguments="ui:BusinessRuleException" x:Key="Out_Business_Rule_Exception">[Out_Business_Rule_Exception]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Ruta_Plantillas">[In_Ruta_Plantillas]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_estado" xml:space="preserve">Procesamiento Compensaciones FAGLL03: </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP">[In_Cfg("Transaccion_SAP_FAGLL03")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Transaccion_SAP_F_51">[In_Cfg("Transaccion_SAP_F51")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Archivo_Resultante_FAGLL03">[In_Ruta_Temp+In_Cfg("NOMBRE_ARCHIVO")]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="In_Hoja_Compensaciones_FAGLL03">[In_Cfg("Hoja_Layout_FAGLL03")]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="Out_Bandera_Tabla_Compensaciones">[Out_Bandera_Compensaciones]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

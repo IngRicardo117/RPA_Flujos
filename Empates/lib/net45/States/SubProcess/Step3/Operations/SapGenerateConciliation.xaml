@@ -1,0 +1,1345 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SapGenerateConciliation" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:aue="clr-namespace:Apptividad_Core.Utils.Exceptions;assembly=Apptividad.Core" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ucas="clr-namespace:UiPath.Core.Activities.SAP;assembly=UiPath.UiAutomation.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InWorkDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InBankParamsDT" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="InPreviousWorkDay" Type="InArgument(s:DateTime)" />
+    <x:Property Name="InRegion" Type="InArgument(x:String)" />
+    <x:Property Name="InConvertedFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="InWorkDirectory" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>866,1904</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>SapGenerateConciliation_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="42">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="48">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap:VirtualizedContainerService.HintSize="751,1839" sap2010:WorkflowViewState.IdRef="Sequence_86">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="1" Name="vCantIntentos" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="vCount" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Flowchart DisplayName="SapGenerateConciliation" sap:VirtualizedContainerService.HintSize="689,1728" sap2010:WorkflowViewState.IdRef="Flowchart_5">
+      <Flowchart.Variables>
+        <Variable x:TypeArguments="x:Boolean" Name="vIsSapLoginSuccess" />
+        <Variable x:TypeArguments="x:String" Name="vSapTransactionGenerateStatementUDC" />
+        <Variable x:TypeArguments="x:String" Name="vSapUser" />
+        <Variable x:TypeArguments="x:String" Name="vOutputConcilSapFileFormatUDC" />
+        <Variable x:TypeArguments="x:String" Name="vSapExtIntervalMinBetweenRetriesUDC" />
+        <Variable x:TypeArguments="x:String" Name="vSapExtractoRetryCountUDC" />
+        <Variable x:TypeArguments="x:Int32" Name="vSapExtractoRetryCount" />
+        <Variable x:TypeArguments="x:Int32" Name="vSapExtIntervalMinBetweenRetries" />
+        <Variable x:TypeArguments="x:String" Name="vConvertedFilePath" />
+        <Variable x:TypeArguments="x:String" Name="vBankName" />
+        <Variable x:TypeArguments="x:String" Name="vSociedad" />
+        <Variable x:TypeArguments="x:String" Name="vDivision" />
+        <Variable x:TypeArguments="x:String" Name="vEmailMessageFormatSapTranError" />
+        <Variable x:TypeArguments="x:String" Name="vEmailMsgFormatMaxLenPathConvExcUDC" />
+        <Variable x:TypeArguments="x:Int32" Default="0" Name="vRetryCount" />
+        <Variable x:TypeArguments="x:Boolean" Name="vContabExtractoFound" />
+        <Variable x:TypeArguments="x:String" Name="vCgoDirectory" />
+        <Variable x:TypeArguments="x:String" Name="vCgoFilename" />
+        <Variable x:TypeArguments="x:Boolean" Name="vCgoFilePathExists" />
+        <Variable x:TypeArguments="x:String" Name="vEmailMsgFormatGenExtractoExceptionUDC" />
+        <Variable x:TypeArguments="s:DateTime" Name="vJobCreationTime" />
+        <Variable x:TypeArguments="x:Int32" Default="1" Name="vCount" />
+      </Flowchart.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <av:Point x:Key="ShapeLocation">270,2.5</av:Point>
+          <av:Size x:Key="ShapeSize">60,75</av:Size>
+          <av:PointCollection x:Key="ConnectorLocation">300,77.5 300,107.5 280,107.5 280,136</av:PointCollection>
+          <x:Double x:Key="Height">1691</x:Double>
+          <x:Double x:Key="Width">655</x:Double>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Flowchart.StartNode>
+        <x:Reference>__ReferenceID14</x:Reference>
+      </Flowchart.StartNode>
+      <FlowStep x:Name="__ReferenceID14">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <av:Point x:Key="ShapeLocation">180,136</av:Point>
+            <av:Size x:Key="ShapeSize">200,123</av:Size>
+            <av:PointCollection x:Key="ConnectorLocation">280,259 280,289 270,289 270,316.5</av:PointCollection>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Sequence sap2010:Annotation.AnnotationText="Se obtienen los parámetros requeridos para el proceso" DisplayName="Get Parameters from UDC" sap:VirtualizedContainerService.HintSize="200,123" sap2010:WorkflowViewState.IdRef="Sequence_64">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_TRANSACTION_GENERATE_STATEMENT para identificar transacción SAP para generar extracto bancario" DisplayName="GetValue SAP_TRANSACTION_GENERATE_STATEMENT" sap:VirtualizedContainerService.HintSize="334,130" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_26" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_TRANSACTION_GENERATE_STATEMENT" OutValue="[vSapTransactionGenerateStatementUDC]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </au:GetValueFromDictionary>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SAP_TRANSACTION_GENERATE_STATEMENT" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,131" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_30" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSapTransactionGenerateStatementUDC]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SAP_GENERATE_STATEMENT_TRANSACTION</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">ESPECIFICAR LA TRANSACCIÓN SAP UTILIZADA PARA GENERAR EL EXTRACTO BANCARIO</InArgument>
+              <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <au:GetValueFromDictionary sap2010:Annotation.AnnotationText="Se obtiene UDC OUTPUT_CONCIL_SAP_FILE_FORMAT para identificar formato de nombre en archivo de salida CGO_ABO desde SAP" DisplayName="GetValue OUTPUT_CONCIL_SAP_FILE_FORMAT" sap:VirtualizedContainerService.HintSize="334,130" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_27" InDefaultValueOPTIONAL="CGO_{REGION}_{FECHA}.txt" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="OUTPUT_CONCIL_SAP_FILE_FORMAT" OutValue="[vOutputConcilSapFileFormatUDC]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </au:GetValueFromDictionary>
+          <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_EXTRACTO_INTERVAL_MINUTES_BETWEEN_RETRIES para identificar el intervalo de minutos entre intentos para esperar contabilización de extracto en SAP" DisplayName="GetValue SAP_EXTRACTO_INTERVAL_MINUTES_BETWEEN_RETRIES" sap:VirtualizedContainerService.HintSize="334,146" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_28" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_EXTRACTO_INTERVAL_MINUTES_BETWEEN_RETRIES" OutValue="[vSapExtIntervalMinBetweenRetriesUDC]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </au:GetValueFromDictionary>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SAP_EXTRACTO_INTERVAL_MINUTES_BETWEEN_RETRIES " DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,147" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_31" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSapExtIntervalMinBetweenRetriesUDC]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SAP_EXTRACTO_INTERVAL_MINUTES_BETWEEN_RETRIES</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">ESPECIFICAR EL INTERVALO EN MINUTOS PARA LOS INTENTOS EN LA OBTENCIÓN DE LA CONTABILIZACIÓN DE EXTRACTO BANCARIO EN SAP</InArgument>
+              <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <au:GetValueFromDictionary InDefaultValueOPTIONAL="{x:Null}" sap2010:Annotation.AnnotationText="Se obtiene UDC SAP_EXTRACTO_RETRY_COUNT para identificar la cantidad de intentos para realizar la contabilización de extracto en SAP" DisplayName="GetValue SAP_EXTRACTO_RETRY_COUNT" sap:VirtualizedContainerService.HintSize="334,130" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_29" InDictionary="[InRPAConstants]" InIgnoreError="False" InParameterName="SAP_EXTRACTO_RETRY_COUNT" OutValue="[vSapExtractoRetryCountUDC]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </au:GetValueFromDictionary>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Verificación y acumulación de error para UDC SAP_EXTRACTO_RETRY_COUNT" DisplayName="Invoke Workflow VerifyUDCValue" sap:VirtualizedContainerService.HintSize="334,131" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_32" UnSafe="False" WorkflowFileName="States\Utils\VerifyUDCValue.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCValue">[vSapExtractoRetryCountUDC]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCName">SAP_EXTRACTO_RETRY_COUNT</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="InUDCProcessDescription">ESPECIFICAR LA CANTIDAD DE INTENTOS PARA OBTENER LA CONTABILIZACIÓN DE EXTRACTO BANCARIO EN SAP</InArgument>
+              <InOutArgument x:TypeArguments="x:String" x:Key="InOutErrorMessage">[OutErrorMessage]</InOutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <Assign sap2010:Annotation.AnnotationText="Asignar intervalo de minutos en intentos para obtener resultado de extracto bancario" DisplayName="Assign vSapExtIntervalMinBetweenRetries" sap:VirtualizedContainerService.HintSize="334,120" sap2010:WorkflowViewState.IdRef="Assign_44">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[vSapExtIntervalMinBetweenRetries]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[cint(vSapExtIntervalMinBetweenRetriesUDC)]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="Asignar cantidad de intentos en la generación de extracto bancario" DisplayName="Assign vSapExtractoRetryCount" sap:VirtualizedContainerService.HintSize="334,104" sap2010:WorkflowViewState.IdRef="Assign_45">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[vSapExtractoRetryCount]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[cint(vSapExtractoRetryCountUDC)]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+        </Sequence>
+        <FlowStep.Next>
+          <FlowDecision x:Name="__ReferenceID1" Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="No UDC Errors?" sap:VirtualizedContainerService.HintSize="87,87" sap2010:WorkflowViewState.IdRef="FlowDecision_18">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <av:Point x:Key="ShapeLocation">226.5,316.5</av:Point>
+                <av:Size x:Key="ShapeSize">87,87</av:Size>
+                <av:PointCollection x:Key="TrueConnector">226.5,360 100,360 100,386</av:PointCollection>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <FlowDecision.True>
+              <FlowStep x:Name="__ReferenceID11">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <av:Point x:Key="ShapeLocation">0,386</av:Point>
+                    <av:Size x:Key="ShapeSize">200,109</av:Size>
+                    <av:PointCollection x:Key="ConnectorLocation">200,440 280,440 280,566.5</av:PointCollection>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Se invoca workflow para facilitar el Login de SAP para el proceso de empates." DisplayName="Sap Login" sap:VirtualizedContainerService.HintSize="200,109" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_33" UnSafe="False" WorkflowFileName="States/Utils/SapUtils/LoginSapEmpates.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                    <OutArgument x:TypeArguments="x:Boolean" x:Key="OutSapLoginSuccess">[vIsSapLoginSuccess]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="OutSapUser">[vSapUser]</OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InvokeWorkflowFile>
+                <FlowStep.Next>
+                  <FlowDecision x:Name="__ReferenceID2" Condition="[vIsSapLoginSuccess]" DisplayName="Sap Login Success" sap:VirtualizedContainerService.HintSize="102,87" sap2010:WorkflowViewState.IdRef="FlowDecision_17">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <av:Point x:Key="ShapeLocation">229,566.5</av:Point>
+                        <av:Size x:Key="ShapeSize">102,87</av:Size>
+                        <av:PointCollection x:Key="TrueConnector">229,610 110,610 110,728.5</av:PointCollection>
+                        <av:PointCollection x:Key="FalseConnector">331,610 490,610 490,659</av:PointCollection>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <FlowDecision.True>
+                      <FlowStep x:Name="__ReferenceID8">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">10,728.5</av:Point>
+                            <av:Size x:Key="ShapeSize">200,138</av:Size>
+                            <av:PointCollection x:Key="ConnectorLocation">210,797.5 300,797.5 300,866.5</av:PointCollection>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence sap2010:Annotation.AnnotationText="Se ingresa a la transacción SAP para subir el extracto bancario" DisplayName="Call Transaction" sap:VirtualizedContainerService.HintSize="200,138" sap2010:WorkflowViewState.IdRef="Sequence_66">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <TryCatch sap2010:Annotation.AnnotationText="Se realiza llamado a transacción para generar extracto bancario. Si el llamado falla entonces, el proceso no continúa para la región actual" DisplayName="Try Catch Call Transaction" sap:VirtualizedContainerService.HintSize="434,487" sap2010:WorkflowViewState.IdRef="TryCatch_8">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <TryCatch.Try>
+                              <ucas:CallTransaction sap2010:Annotation.AnnotationText="Se realiza llamado para ingresar a la transacción para generar extracto bancario" DisplayName="Call transaction ZMXFTRTR_0025" sap:VirtualizedContainerService.HintSize="334,201" sap2010:WorkflowViewState.IdRef="CallTransaction_7" Transaction="[vSapTransactionGenerateStatementUDC]">
+                                <ucas:CallTransaction.Target>
+                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="edd1d50c-846f-4bb2-aa60-7b859e2cb1cd" InformativeScreenshot="7cf6f325850325ebbdfb14fce219a61b" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' /&gt;">
+                                    <ui:Target.TimeoutMS>
+                                      <InArgument x:TypeArguments="x:Int32" />
+                                    </ui:Target.TimeoutMS>
+                                    <ui:Target.WaitForReady>
+                                      <InArgument x:TypeArguments="ui:WaitForReady" />
+                                    </ui:Target.WaitForReady>
+                                  </ui:Target>
+                                </ucas:CallTransaction.Target>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ucas:CallTransaction>
+                            </TryCatch.Try>
+                            <TryCatch.Catches>
+                              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,283" sap2010:WorkflowViewState.IdRef="Catch`1_8">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ActivityAction x:TypeArguments="s:Exception">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="vEx" />
+                                  </ActivityAction.Argument>
+                                  <Sequence DisplayName="SAP Transaction Error" sap:VirtualizedContainerService.HintSize="304,214" sap2010:WorkflowViewState.IdRef="Sequence_65">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <au:GetValueFromDictionary sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_30" InDefaultValueOPTIONAL="ERROR EN EL RPA AL INTENTAR ACCEDER A LA TRANSACCIÓN {0} DE SAP CON EL USUARIO {1}. POR FAVOR, VALIDE QUE EL USUARIO EXISTA EN EL SISTEMA Y QUE LA TRANSACCIÓN ESTÉ AUTORIZADA PARA EL USUARIO. DETALLES DEL ERROR: {2}." InDictionary="[InRPAConstants]" InIgnoreError="True" InParameterName="EMAIL_MESSAGE_FORMAT_SAP_TRANSACTION_ERROR" OutValue="[vEmailMessageFormatSapTranError]" />
+                                    <Assign DisplayName="Assign OutErrorMessage" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_46">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[String.Format(vEmailMessageFormatSapTranError, vSapTransactionGenerateStatementUDC, vSapUser, vEx.Message)]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </ActivityAction>
+                              </Catch>
+                            </TryCatch.Catches>
+                          </TryCatch>
+                        </Sequence>
+                        <FlowStep.Next>
+                          <FlowDecision x:Name="__ReferenceID3" Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="No Transaction Errors?" sap:VirtualizedContainerService.HintSize="124,87" sap2010:WorkflowViewState.IdRef="FlowDecision_16">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <av:Point x:Key="ShapeLocation">238,866.5</av:Point>
+                                <av:Size x:Key="ShapeSize">124,87</av:Size>
+                                <av:PointCollection x:Key="TrueConnector">238,910 120,910 120,978.5</av:PointCollection>
+                                <av:PointCollection x:Key="FalseConnector">362,910 500,910 500,1029</av:PointCollection>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <FlowDecision.True>
+                              <FlowStep x:Name="__ReferenceID9">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <av:Point x:Key="ShapeLocation">20,978.5</av:Point>
+                                    <av:Size x:Key="ShapeSize">200,138</av:Size>
+                                    <av:PointCollection x:Key="ConnectorLocation">120,1116.5 120,1146.5 322.141666666667,1146.5 322.141666666667,1151</av:PointCollection>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Sequence sap2010:Annotation.AnnotationText="Asignar ruta de archivo convertido para posterior procesamiento" DisplayName="Assign File To Process" sap:VirtualizedContainerService.HintSize="200,138" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign sap2010:Annotation.AnnotationText="Se obtiene Path de estado de cuenta procesado por el convertidor" DisplayName="Assign vConvertedFilePath" sap:VirtualizedContainerService.HintSize="334,102" sap2010:WorkflowViewState.IdRef="Assign_47">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vConvertedFilePath]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[Path.GetFullPath(InConvertedFilePath)]</InArgument>
+                                    </Assign.Value>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Assign>
+                                  <ui:LogMessage DisplayName="Log Message Transaction" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_35" Level="Trace" Message="[String.Format(&quot;SAP access to transaction {0} was successful&quot;, vSapTransactionGenerateStatementUDC)]" />
+                                </Sequence>
+                                <FlowStep.Next>
+                                  <FlowDecision x:Name="__ReferenceID4" Condition="[Not String.IsNullOrEmpty(vConvertedFilePath) And vConvertedFilePath.Length.CompareTo(128) &lt;= 0]" DisplayName="Path Length Valid?" sap:VirtualizedContainerService.HintSize="103,87" sap2010:WorkflowViewState.IdRef="FlowDecision_15">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <av:Point x:Key="ShapeLocation">270.641666666667,1151</av:Point>
+                                        <av:Size x:Key="ShapeSize">103,87</av:Size>
+                                        <av:PointCollection x:Key="FalseConnector">373.641666666667,1194.5 470,1194.5 470,1267</av:PointCollection>
+                                        <av:PointCollection x:Key="TrueConnector">270.641666666667,1194.5 140,1194.5 140,1267</av:PointCollection>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <FlowDecision.True>
+                                      <FlowStep x:Name="__ReferenceID5">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <av:Point x:Key="ShapeLocation">40,1267</av:Point>
+                                            <av:Size x:Key="ShapeSize">200,138</av:Size>
+                                            <av:PointCollection x:Key="ConnectorLocation">140,1405 140,1440</av:PointCollection>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Sequence sap2010:Annotation.AnnotationText="Subida de extracto y de juego de datos relacionado con el extracto bancario" DisplayName="Extracto Upload" sap:VirtualizedContainerService.HintSize="1708,10235" sap2010:WorkflowViewState.IdRef="Sequence_82">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <Assign DisplayName="Assign vBankName" sap:VirtualizedContainerService.HintSize="1646,61" sap2010:WorkflowViewState.IdRef="Assign_48">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vBankName]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[new DirectoryInfo(vConvertedFilePath).Parent.Name]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Se obtienen datos bancarios necesarios para ingresar la transacción" DisplayName="GetBankData" sap:VirtualizedContainerService.HintSize="1646,155" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_34" UnSafe="False" WorkflowFileName="States\Utils\GetBankData.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="InBankName">[vBankName]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutCuentaBanco" />
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutSociedad">[vSociedad]</OutArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutCuentaMayor" />
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutDivision">[vDivision]</OutArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutMoneda" />
+                                              <OutArgument x:TypeArguments="s:String[]" x:Key="OutCuentasConciliar" />
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutClaseCuenta" />
+                                              <InArgument x:TypeArguments="sd:DataTable" x:Key="InBankParamsDT">[InBankParamsDT]</InArgument>
+                                              <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage" />
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                          </ui:InvokeWorkflowFile>
+                                          <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" sap2010:Annotation.AnnotationText="Interacciones con SAP, transacción ZMXFTRTR_0025" DisplayName="Attach Window SAP ZMXFTRTR_0025" sap:VirtualizedContainerService.HintSize="1646,9797" sap2010:WorkflowViewState.IdRef="WindowScope_12" InformativeScreenshot="79207ff511f36e918541022fdde2f24b" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Extracto de Cuenta Electrónico de Bancos' /&gt;">
+                                            <ui:WindowScope.Body>
+                                              <ActivityAction x:TypeArguments="x:Object">
+                                                <ActivityAction.Argument>
+                                                  <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                                                </ActivityAction.Argument>
+                                                <Sequence DisplayName="ZMXFTRTR_0025 Actions" sap:VirtualizedContainerService.HintSize="1612,9619" sap2010:WorkflowViewState.IdRef="Sequence_81">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window" sap:VirtualizedContainerService.HintSize="1550,25" sap2010:WorkflowViewState.IdRef="MaximizeWindow_3" />
+                                                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1550,107" sap2010:WorkflowViewState.IdRef="LogMessage_36" Level="Trace" Message="[String.Format(&quot;Transaction process {0} is running for this data. Sociedad: {1}, Division: {2}, Banco {3}, Fecha: {4}&quot;, vSapTransactionGenerateStatementUDC, vSociedad, vDivision, vBankName, InPreviousWorkDay.ToString(&quot;dd.MM.yyyy&quot;))]" />
+                                                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into Sociedad" sap:VirtualizedContainerService.HintSize="1550,156" sap2010:WorkflowViewState.IdRef="TypeInto_15" SimulateType="True" Text="[vSociedad]">
+                                                    <ui:TypeInto.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c6dc9ae8-30e9-433f-b538-4cf6423a382f" InformativeScreenshot="bc52dae83a9e002499912042fa44d1d6" Selector="&lt;sap id='usr/ctxtP_BUKRS' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:TypeInto.Target>
+                                                  </ui:TypeInto>
+                                                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into División" sap:VirtualizedContainerService.HintSize="1550,156" sap2010:WorkflowViewState.IdRef="TypeInto_16" SimulateType="True" Text="[vDivision]">
+                                                    <ui:TypeInto.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="64f8dfd9-a2ef-41ec-8d05-b0295e8a45f1" InformativeScreenshot="0e2dd213ccf07d6113ad24cd537a3902" Selector="&lt;sap id='usr/ctxtP_GSBER' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:TypeInto.Target>
+                                                  </ui:TypeInto>
+                                                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into Subrutina para Bancos" sap:VirtualizedContainerService.HintSize="1550,156" sap2010:WorkflowViewState.IdRef="TypeInto_17" SimulateType="True" Text="[vBankName]">
+                                                    <ui:TypeInto.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a92c5e05-49e9-4b06-800d-56ed87514132" InformativeScreenshot="11112dcfb85da3484db46980a799e6e2" Selector="&lt;sap id='usr/ctxtP_SUBRUT' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:TypeInto.Target>
+                                                  </ui:TypeInto>
+                                                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into Fecha Extracto" sap:VirtualizedContainerService.HintSize="1550,156" sap2010:WorkflowViewState.IdRef="TypeInto_18" SimulateType="True" Text="[InPreviousWorkDay.ToString(&quot;dd.MM.yyyy&quot;)]">
+                                                    <ui:TypeInto.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4842e347-d77f-46fd-96ce-e54111bb5ca8" InformativeScreenshot="d102c474b7965979ac2650b0af7b5586" Selector="&lt;sap id='usr/ctxtP_BUDAT' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:TypeInto.Target>
+                                                  </ui:TypeInto>
+                                                  <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into Ruta Fuente" sap:VirtualizedContainerService.HintSize="1550,156" sap2010:WorkflowViewState.IdRef="TypeInto_19" SimulateType="True" Text="[vConvertedFilePath]">
+                                                    <ui:TypeInto.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2da53ca2-25a5-4273-9363-0ab84dd8fd45" InformativeScreenshot="a70aa41fe7cf5bc6bf48f91ccdf256b4" Selector="&lt;sap id='usr/ctxtP_ARCSOU' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:TypeInto.Target>
+                                                  </ui:TypeInto>
+                                                  <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" sap2010:Annotation.AnnotationText="Se envía la tecla F8 para confirmar la generación del extracto" DisplayName="Send Hotkey F8" sap:VirtualizedContainerService.HintSize="1550,179" sap2010:WorkflowViewState.IdRef="SendHotkey_15" Key="f8" KeyModifiers="None" SendWindowMessages="True" SpecialKey="True">
+                                                    <ui:SendHotkey.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="946b8cfc-af7d-4f0c-a124-49bd67e6ab3b">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:SendHotkey.Target>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:SendHotkey>
+                                                  <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" WaitVisible="{x:Null}" sap2010:Annotation.AnnotationText="Se espera la etiqueta de creación de ficheros como un medio para determinar la carga de la pantalla" DisplayName="Find Element Label Creación de ficheros" sap:VirtualizedContainerService.HintSize="1550,149" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_9">
+                                                    <ui:WaitUiElementAppear.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e5f00205-9e28-47f3-8275-d10dc63b60c5" InformativeScreenshot="dadb1b0d53ca7538e1c5ed4d2029e07a" Selector="&lt;sap id='usr/lbl[2,1]' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:WaitUiElementAppear.Target>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:WaitUiElementAppear>
+                                                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Button Extracto'" sap:VirtualizedContainerService.HintSize="1550,107" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                                                    <ui:Click.CursorPosition>
+                                                      <ui:CursorPosition Position="Center">
+                                                        <ui:CursorPosition.OffsetX>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:CursorPosition.OffsetX>
+                                                        <ui:CursorPosition.OffsetY>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:CursorPosition.OffsetY>
+                                                      </ui:CursorPosition>
+                                                    </ui:Click.CursorPosition>
+                                                    <ui:Click.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="435e93c6-ccc3-4af7-b717-c6d726ddbb5e" InformativeScreenshot="7e07503e4186a39a9adac524c642b11a" Selector="&lt;sap id='tbar[1]/btn[14]' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:Click.Target>
+                                                  </ui:Click>
+                                                  <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" WaitVisible="{x:Null}" sap2010:Annotation.AnnotationText="Confirmar la carga de la pantalla a través de la etiqueta &quot;Leer extracto de cta&quot;" DisplayName="Find Element Leer extracto de cta" sap:VirtualizedContainerService.HintSize="1550,149" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_10">
+                                                    <ui:WaitUiElementAppear.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="57c6144d-53ab-4777-a5f1-3ddc48953a2d" InformativeScreenshot="f7c8c2ffd2c6626946d5ec281dde2777" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Leer extracto de cta.:MultiCash, SWIFT_MT940, ETEBAC' /&gt;&lt;sap id='titl' /&gt;">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:WaitUiElementAppear.Target>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:WaitUiElementAppear>
+                                                  <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" DisplayName="Send Hotkey F8" sap:VirtualizedContainerService.HintSize="1550,135" sap2010:WorkflowViewState.IdRef="SendHotkey_16" Key="f8" KeyModifiers="None" SendWindowMessages="True" SpecialKey="True">
+                                                    <ui:SendHotkey.Target>
+                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="d7b23732-d706-4d65-8134-a37d281490d1">
+                                                        <ui:Target.TimeoutMS>
+                                                          <InArgument x:TypeArguments="x:Int32" />
+                                                        </ui:Target.TimeoutMS>
+                                                        <ui:Target.WaitForReady>
+                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                        </ui:Target.WaitForReady>
+                                                      </ui:Target>
+                                                    </ui:SendHotkey.Target>
+                                                  </ui:SendHotkey>
+                                                  <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" sap2010:Annotation.AnnotationText="Interacción con ventana de Información." ContinueOnError="True" DisplayName="Attach Window Información Generación Extracto" sap:VirtualizedContainerService.HintSize="1550,571" sap2010:WorkflowViewState.IdRef="WindowScope_9" InformativeScreenshot="8ce431dbd578c7b2866e384e6e009bee" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Información' idx='*' /&gt;">
+                                                    <ui:WindowScope.Body>
+                                                      <ActivityAction x:TypeArguments="x:Object">
+                                                        <ActivityAction.Argument>
+                                                          <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                                                        </ActivityAction.Argument>
+                                                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="400,393" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                          <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" WaitVisible="{x:Null}" DisplayName="Find Element 'TextField  MESSTXT1'" sap:VirtualizedContainerService.HintSize="338,107" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_11">
+                                                            <ui:WaitUiElementAppear.Target>
+                                                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d2184474-01f6-4e44-a23b-48f1c7d37053" InformativeScreenshot="01c2bf768ec6da6b1f59a3f49d816b51" Selector="&lt;sap id='usr/txtMESSTXT1' /&gt;">
+                                                                <ui:Target.TimeoutMS>
+                                                                  <InArgument x:TypeArguments="x:Int32" />
+                                                                </ui:Target.TimeoutMS>
+                                                                <ui:Target.WaitForReady>
+                                                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                </ui:Target.WaitForReady>
+                                                              </ui:Target>
+                                                            </ui:WaitUiElementAppear.Target>
+                                                          </ui:WaitUiElementAppear>
+                                                          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" DisplayName="Send Hotkey Enter" sap:VirtualizedContainerService.HintSize="338,135" sap2010:WorkflowViewState.IdRef="SendHotkey_17" Key="enter" KeyModifiers="None" SendWindowMessages="True" SpecialKey="True">
+                                                            <ui:SendHotkey.Target>
+                                                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="d2b7570d-029b-4833-8379-df921feca6d7">
+                                                                <ui:Target.TimeoutMS>
+                                                                  <InArgument x:TypeArguments="x:Int32" />
+                                                                </ui:Target.TimeoutMS>
+                                                                <ui:Target.WaitForReady>
+                                                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                </ui:Target.WaitForReady>
+                                                              </ui:Target>
+                                                            </ui:SendHotkey.Target>
+                                                          </ui:SendHotkey>
+                                                        </Sequence>
+                                                      </ActivityAction>
+                                                    </ui:WindowScope.Body>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:WindowScope>
+                                                  <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Intentar verificar si se subió el extracto bancario o no a partir de intervalos de tiempo e intentos predefinidos por el usuario para su verificación" Condition="[vRetryCount.CompareTo(vSapExtractoRetryCount) &lt;= 0 And Not vContabExtractoFound]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="1550,3617" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_6">
+                                                    <ui:InterruptibleDoWhile.Body>
+                                                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1514,3418" sap2010:WorkflowViewState.IdRef="Sequence_76">
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1452,94" sap2010:WorkflowViewState.IdRef="LogMessage_37" Level="Trace" Message="[String.Format(&quot;Attempt #{0} to get Extracto Bancario&quot;, (vRetryCount + 1).ToString)]" />
+                                                        <Assign DisplayName="Clean OutErrorMessage" sap:VirtualizedContainerService.HintSize="1452,61" sap2010:WorkflowViewState.IdRef="Assign_49">
+                                                          <Assign.To>
+                                                            <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                                                          </Assign.To>
+                                                          <Assign.Value>
+                                                            <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                                                          </Assign.Value>
+                                                        </Assign>
+                                                        <If sap2010:Annotation.AnnotationText="Se verifica la cantidad de intentos. Solamente si es el primer intento no se contempla un Delay para realizar la siguiente consulta." Condition="[vRetryCount.CompareTo(0) &lt;&gt; 0]" DisplayName="Verify RetryCount" sap:VirtualizedContainerService.HintSize="1452,504" sap2010:WorkflowViewState.IdRef="If_13">
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                          <If.Then>
+                                                            <Sequence DisplayName="RetryCount Delay" sap:VirtualizedContainerService.HintSize="400,270" sap2010:WorkflowViewState.IdRef="Sequence_69">
+                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                </scg:Dictionary>
+                                                              </sap:WorkflowViewStateService.ViewState>
+                                                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,94" sap2010:WorkflowViewState.IdRef="LogMessage_38" Level="Trace" Message="[String.Format(&quot;{0} minute delay to get Extracto Bancario&quot;, vSapExtIntervalMinBetweenRetries)]" />
+                                                              <Delay Duration="[TimeSpan.FromMinutes(vSapExtIntervalMinBetweenRetries)]" sap:VirtualizedContainerService.HintSize="338,25" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                                                            </Sequence>
+                                                          </If.Then>
+                                                        </If>
+                                                        <TryCatch sap2010:Annotation.AnnotationText="Es posible que en algunos casos esta ventana no se muestre, casos en los cuales podrían existir problemas al generar el extracto. Este escenario debe manejarse en la ejecución del proceso" DisplayName="Try Catch Window Information" sap:VirtualizedContainerService.HintSize="1452,2528" sap2010:WorkflowViewState.IdRef="TryCatch_9">
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                          <TryCatch.Try>
+                                                            <ui:WaitUiElementAppear FoundElement="{x:Null}" WaitActive="{x:Null}" WaitVisible="{x:Null}" DisplayName="Find Element Contab.extracto" sap:VirtualizedContainerService.HintSize="334,107" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_12">
+                                                              <ui:WaitUiElementAppear.Target>
+                                                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="920ee0fd-3467-404d-af3f-a65bb4fec7e4" InformativeScreenshot="7f69cb873cf41b1b28cf64410c52caf3" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Contab.extracto cuenta/Proceso pres.CC' /&gt;&lt;sap id='titl' /&gt;">
+                                                                  <ui:Target.TimeoutMS>
+                                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                                  </ui:Target.TimeoutMS>
+                                                                  <ui:Target.WaitForReady>
+                                                                    <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                  </ui:Target.WaitForReady>
+                                                                </ui:Target>
+                                                              </ui:WaitUiElementAppear.Target>
+                                                            </ui:WaitUiElementAppear>
+                                                          </TryCatch.Try>
+                                                          <TryCatch.Catches>
+                                                            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="1418,506" sap2010:WorkflowViewState.IdRef="Catch`1_9">
+                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                                </scg:Dictionary>
+                                                              </sap:WorkflowViewStateService.ViewState>
+                                                              <ActivityAction x:TypeArguments="s:Exception">
+                                                                <ActivityAction.Argument>
+                                                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="vEx" />
+                                                                </ActivityAction.Argument>
+                                                                <Sequence sap:VirtualizedContainerService.HintSize="400,436" sap2010:WorkflowViewState.IdRef="Sequence_70">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                  <aue:GetExceptionMessage InSeparatorOPTIONAL="{x:Null}" sap:VirtualizedContainerService.HintSize="338,25" sap2010:WorkflowViewState.IdRef="GetExceptionMessage_3" InException="[vEx]" OutMessage="[OutErrorMessage]" />
+                                                                  <au:GetValueFromDictionary InIgnoreError="{x:Null}" DisplayName="UDC EMAIL_MESSAGE_FORMAT_GEN_EXTRACTO_EXCEPTION" sap:VirtualizedContainerService.HintSize="338,25" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_31" InDefaultValueOPTIONAL="ERROR EN EL RPA AL MOMENTO DE INGRESAR EL ESTADO DE CUENTA DE LA REGIÓN {0} PARA GENERAR EL EXTRACTO BANCARIO A TRAVÉS DE LA TRANSACCIÓN {1} EN SAP. " InDictionary="[InRPAConstants]" InParameterName="EMAIL_MESSAGE_FORMAT_GEN_EXTRACTO_EXCEPTION" OutValue="[vEmailMsgFormatGenExtractoExceptionUDC]" />
+                                                                  <Assign DisplayName="Assign vErrorMessage" sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_50">
+                                                                    <Assign.To>
+                                                                      <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                                                                    </Assign.To>
+                                                                    <Assign.Value>
+                                                                      <InArgument x:TypeArguments="x:String">[String.Format(vEmailMsgFormatGenExtractoExceptionUDC, InRegion, vSapTransactionGenerateStatementUDC)]</InArgument>
+                                                                    </Assign.Value>
+                                                                  </Assign>
+                                                                  <ui:LogMessage DisplayName="Log Exception" sap:VirtualizedContainerService.HintSize="338,94" sap2010:WorkflowViewState.IdRef="LogMessage_39" Level="Error" Message="[String.Format(&quot;{0}{1}{2}&quot;, OutErrorMessage, Environment.NewLine, If(vEx IsNot Nothing, vEx.ToString, String.Empty))]">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                  </ui:LogMessage>
+                                                                </Sequence>
+                                                              </ActivityAction>
+                                                            </Catch>
+                                                          </TryCatch.Catches>
+                                                          <TryCatch.Finally>
+                                                            <Sequence sap:VirtualizedContainerService.HintSize="1414,1629" sap2010:WorkflowViewState.IdRef="Sequence_75">
+                                                              <sap:WorkflowViewStateService.ViewState>
+                                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                </scg:Dictionary>
+                                                              </sap:WorkflowViewStateService.ViewState>
+                                                              <If Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Error Not Found?" sap:VirtualizedContainerService.HintSize="1352,1283" sap2010:WorkflowViewState.IdRef="If_15">
+                                                                <If.Then>
+                                                                  <Sequence sap:VirtualizedContainerService.HintSize="400,350" sap2010:WorkflowViewState.IdRef="Sequence_71">
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,94" sap2010:WorkflowViewState.IdRef="LogMessage_40" Level="Trace" Message="[&quot;Extracto Read Successfuly&quot;]" />
+                                                                    <Assign sap2010:Annotation.AnnotationText="Asignar bandera para identificar que el proceso se hizo correctamente" DisplayName="Assign vContabExtractoFound" sap:VirtualizedContainerService.HintSize="338,105" sap2010:WorkflowViewState.IdRef="Assign_51">
+                                                                      <Assign.To>
+                                                                        <OutArgument x:TypeArguments="x:Boolean">[vContabExtractoFound]</OutArgument>
+                                                                      </Assign.To>
+                                                                      <Assign.Value>
+                                                                        <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                                                      </Assign.Value>
+                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                        </scg:Dictionary>
+                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                    </Assign>
+                                                                  </Sequence>
+                                                                </If.Then>
+                                                                <If.Else>
+                                                                  <Sequence sap:VirtualizedContainerService.HintSize="907,1123" sap2010:WorkflowViewState.IdRef="Sequence_74">
+                                                                    <Sequence.Variables>
+                                                                      <Variable x:TypeArguments="x:String" Name="vStatusText" />
+                                                                      <Variable x:TypeArguments="x:Boolean" Name="vExtractoUploadFailed" />
+                                                                    </Sequence.Variables>
+                                                                    <sap:WorkflowViewStateService.ViewState>
+                                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      </scg:Dictionary>
+                                                                    </sap:WorkflowViewStateService.ViewState>
+                                                                    <ui:GetValue ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Se verifica si existe algún texto en la barra de estado que indique que el estado de cuenta no se subió exitosamente" DisplayName="Get Text Status bar" sap:VirtualizedContainerService.HintSize="845,167" sap2010:WorkflowViewState.IdRef="GetValue_3">
+                                                                      <ui:GetValue.Target>
+                                                                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f182b9ae-7dd6-47d6-8739-e7171a8c7a67" InformativeScreenshot="ce2737ffe36d68e0b3a95b42af68d2eb" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' omit:title='Leer extracto de cta.:MultiCash, SWIFT_MT940, ETEBAC' /&gt;&lt;sap id='sbar' /&gt;">
+                                                                          <ui:Target.TimeoutMS>
+                                                                            <InArgument x:TypeArguments="x:Int32" />
+                                                                          </ui:Target.TimeoutMS>
+                                                                          <ui:Target.WaitForReady>
+                                                                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                          </ui:Target.WaitForReady>
+                                                                        </ui:Target>
+                                                                      </ui:GetValue.Target>
+                                                                      <ui:GetValue.Value>
+                                                                        <OutArgument x:TypeArguments="x:String">[vStatusText]</OutArgument>
+                                                                      </ui:GetValue.Value>
+                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                        </scg:Dictionary>
+                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                    </ui:GetValue>
+                                                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="845,94" sap2010:WorkflowViewState.IdRef="LogMessage_41" Level="Trace" Message="[String.Format(&quot;SAP status bar: {0}&quot;, vStatusText)]" />
+                                                                    <Assign sap2010:Annotation.AnnotationText="Verificar si el texto en la barra de estado indica que el extracto no pudo subirse" DisplayName="Assign vExtractoUploadFailed" sap:VirtualizedContainerService.HintSize="845,105" sap2010:WorkflowViewState.IdRef="Assign_52">
+                                                                      <Assign.To>
+                                                                        <OutArgument x:TypeArguments="x:Boolean">[vExtractoUploadFailed]</OutArgument>
+                                                                      </Assign.To>
+                                                                      <Assign.Value>
+                                                                        <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrEmpty(vStatusText) And vStatusText.Contains("El extracto de cuenta no se actualizó")]</InArgument>
+                                                                      </Assign.Value>
+                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                        </scg:Dictionary>
+                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                    </Assign>
+                                                                    <If Condition="[vExtractoUploadFailed]" DisplayName="Verify if extracto upload failed" sap:VirtualizedContainerService.HintSize="845,526" sap2010:WorkflowViewState.IdRef="If_14">
+                                                                      <If.Then>
+                                                                        <Sequence sap:VirtualizedContainerService.HintSize="400,306" sap2010:WorkflowViewState.IdRef="Sequence_72">
+                                                                          <sap:WorkflowViewStateService.ViewState>
+                                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                            </scg:Dictionary>
+                                                                          </sap:WorkflowViewStateService.ViewState>
+                                                                          <Assign DisplayName="Assign vRetryCount" sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_53">
+                                                                            <Assign.To>
+                                                                              <OutArgument x:TypeArguments="x:Int32">[vRetryCount]</OutArgument>
+                                                                            </Assign.To>
+                                                                            <Assign.Value>
+                                                                              <InArgument x:TypeArguments="x:Int32">[vSapExtractoRetryCount]</InArgument>
+                                                                            </Assign.Value>
+                                                                          </Assign>
+                                                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,94" sap2010:WorkflowViewState.IdRef="LogMessage_42" Level="Trace" Message="[&quot;Extracto was rejected by SAP&quot;]" />
+                                                                        </Sequence>
+                                                                      </If.Then>
+                                                                      <If.Else>
+                                                                        <Sequence sap:VirtualizedContainerService.HintSize="400,366" sap2010:WorkflowViewState.IdRef="Sequence_73">
+                                                                          <sap:WorkflowViewStateService.ViewState>
+                                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                            </scg:Dictionary>
+                                                                          </sap:WorkflowViewStateService.ViewState>
+                                                                          <Assign sap2010:Annotation.AnnotationText="Limpiar mensaje de error para continuar con otros intentos, solo si no se ha alcanzado el límite de intentos" DisplayName="Assign OutErrorMessage" sap:VirtualizedContainerService.HintSize="338,121" sap2010:WorkflowViewState.IdRef="Assign_54">
+                                                                            <Assign.To>
+                                                                              <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                                                                            </Assign.To>
+                                                                            <Assign.Value>
+                                                                              <InArgument x:TypeArguments="x:String">[IF(vRetryCount.CompareTo(vSapExtractoRetryCount) &lt; 0, OutErrorMessage, Nothing)]</InArgument>
+                                                                            </Assign.Value>
+                                                                            <sap:WorkflowViewStateService.ViewState>
+                                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                              </scg:Dictionary>
+                                                                            </sap:WorkflowViewStateService.ViewState>
+                                                                          </Assign>
+                                                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,94" sap2010:WorkflowViewState.IdRef="LogMessage_43" Level="Trace" Message="[&quot;Extracto not found: &quot; + OutErrorMessage]" />
+                                                                        </Sequence>
+                                                                      </If.Else>
+                                                                    </If>
+                                                                  </Sequence>
+                                                                </If.Else>
+                                                              </If>
+                                                              <Assign DisplayName="Assign vRetryCount" sap:VirtualizedContainerService.HintSize="1352,61" sap2010:WorkflowViewState.IdRef="Assign_55">
+                                                                <Assign.To>
+                                                                  <OutArgument x:TypeArguments="x:Int32">[vRetryCount]</OutArgument>
+                                                                </Assign.To>
+                                                                <Assign.Value>
+                                                                  <InArgument x:TypeArguments="x:Int32">[vRetryCount+1]</InArgument>
+                                                                </Assign.Value>
+                                                              </Assign>
+                                                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1352,94" sap2010:WorkflowViewState.IdRef="LogMessage_44" Level="Trace" Message="[String.Format(&quot;Retry Count {0}&quot;, vRetryCount)]" />
+                                                            </Sequence>
+                                                          </TryCatch.Finally>
+                                                        </TryCatch>
+                                                      </Sequence>
+                                                    </ui:InterruptibleDoWhile.Body>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:InterruptibleDoWhile>
+                                                  <If Condition="[String.IsNullOrEmpty(OutErrorMessage)]" DisplayName="Error Window Information?" sap:VirtualizedContainerService.HintSize="1550,3129" sap2010:WorkflowViewState.IdRef="If_17">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <If.Then>
+                                                      <Sequence sap2010:Annotation.AnnotationText="Acciones subsiguientes para contabilizar el extracto bancario" DisplayName="Contab Extracto Found" sap:VirtualizedContainerService.HintSize="871,2969" sap2010:WorkflowViewState.IdRef="Sequence_79">
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="809,94" sap2010:WorkflowViewState.IdRef="LogMessage_45" Level="Trace" Message="[&quot;Acciones subsiguientes para contabilizar el extracto bancario...&quot;]" />
+                                                        <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" DisplayName="Send Hotkey Ctrl+Shift+F9" sap:VirtualizedContainerService.HintSize="809,135" sap2010:WorkflowViewState.IdRef="SendHotkey_18" Key="f9" KeyModifiers="Ctrl, Shift" SendWindowMessages="True" SpecialKey="True">
+                                                          <ui:SendHotkey.Target>
+                                                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="0540115a-e97d-4a80-aea5-b35511d84bb0">
+                                                              <ui:Target.TimeoutMS>
+                                                                <InArgument x:TypeArguments="x:Int32" />
+                                                              </ui:Target.TimeoutMS>
+                                                              <ui:Target.WaitForReady>
+                                                                <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                              </ui:Target.WaitForReady>
+                                                            </ui:Target>
+                                                          </ui:SendHotkey.Target>
+                                                        </ui:SendHotkey>
+                                                        <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" sap2010:Annotation.AnnotationText="Interacciones con al ventana de Grabar Fichero" DisplayName="Attach Window Grabar fichero" sap:VirtualizedContainerService.HintSize="809,571" sap2010:WorkflowViewState.IdRef="WindowScope_10" InformativeScreenshot="8b4cbc571501920e5535627de58a9100" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Grabar lista fichero...' idx='*' /&gt;">
+                                                          <ui:WindowScope.Body>
+                                                            <ActivityAction x:TypeArguments="x:Object">
+                                                              <ActivityAction.Argument>
+                                                                <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                                                              </ActivityAction.Argument>
+                                                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="400,393" sap2010:WorkflowViewState.IdRef="Sequence_77">
+                                                                <sap:WorkflowViewStateService.ViewState>
+                                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                                  </scg:Dictionary>
+                                                                </sap:WorkflowViewStateService.ViewState>
+                                                                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Hoja calculo coste" sap:VirtualizedContainerService.HintSize="338,107" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                                                                  <ui:Click.CursorPosition>
+                                                                    <ui:CursorPosition Position="Center">
+                                                                      <ui:CursorPosition.OffsetX>
+                                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                                      </ui:CursorPosition.OffsetX>
+                                                                      <ui:CursorPosition.OffsetY>
+                                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                                      </ui:CursorPosition.OffsetY>
+                                                                    </ui:CursorPosition>
+                                                                  </ui:Click.CursorPosition>
+                                                                  <ui:Click.Target>
+                                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4b917e9f-df0a-4f1a-924c-69543aa814b1" InformativeScreenshot="a1bb267e2536e699e1520923d42f1406" Selector="&lt;sap id='usr/subSUBSCREEN_STEPLOOP:SAPLSPO5:0150/sub:SAPLSPO5:0150/radSPOPLI-SELFLAG[1,0]' /&gt;">
+                                                                      <ui:Target.TimeoutMS>
+                                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                                      </ui:Target.TimeoutMS>
+                                                                      <ui:Target.WaitForReady>
+                                                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                      </ui:Target.WaitForReady>
+                                                                    </ui:Target>
+                                                                  </ui:Click.Target>
+                                                                </ui:Click>
+                                                                <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" DisplayName="Send Hotkey Enter" sap:VirtualizedContainerService.HintSize="338,135" sap2010:WorkflowViewState.IdRef="SendHotkey_19" Key="enter" KeyModifiers="None" SendWindowMessages="True" SpecialKey="True">
+                                                                  <ui:SendHotkey.Target>
+                                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="e1f9e969-38f1-44d5-a324-d1c1a0e0be9f">
+                                                                      <ui:Target.TimeoutMS>
+                                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                                      </ui:Target.TimeoutMS>
+                                                                      <ui:Target.WaitForReady>
+                                                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                      </ui:Target.WaitForReady>
+                                                                    </ui:Target>
+                                                                  </ui:SendHotkey.Target>
+                                                                </ui:SendHotkey>
+                                                              </Sequence>
+                                                            </ActivityAction>
+                                                          </ui:WindowScope.Body>
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                        </ui:WindowScope>
+                                                        <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" sap2010:Annotation.AnnotationText="Interacciones con la ventana &quot;Contab.extracto/Proceso pres.CC&quot;" DisplayName="Attach Window Contab.extracto" sap:VirtualizedContainerService.HintSize="809,1907" sap2010:WorkflowViewState.IdRef="WindowScope_11" InformativeScreenshot="9d963742f06f749a445be290f6e1c9d7" Selector="&lt;wnd app='saplogon.exe' cls='#32770' title='Contab.extracto cuenta/Proceso pres.CC' idx='*' /&gt;">
+                                                          <ui:WindowScope.Body>
+                                                            <ActivityAction x:TypeArguments="x:Object">
+                                                              <ActivityAction.Argument>
+                                                                <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                                                              </ActivityAction.Argument>
+                                                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="775,1729" sap2010:WorkflowViewState.IdRef="Sequence_78">
+                                                                <sap:WorkflowViewStateService.ViewState>
+                                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                  </scg:Dictionary>
+                                                                </sap:WorkflowViewStateService.ViewState>
+                                                                <Assign sap2010:Annotation.AnnotationText="Se obtiene directorio de salida para el archivo de CGO_ABO de SAP" DisplayName="Assign vCgoDirectory" sap:VirtualizedContainerService.HintSize="713,105" sap2010:WorkflowViewState.IdRef="Assign_56">
+                                                                  <Assign.To>
+                                                                    <OutArgument x:TypeArguments="x:String">[vCgoDirectory]</OutArgument>
+                                                                  </Assign.To>
+                                                                  <Assign.Value>
+                                                                    <InArgument x:TypeArguments="x:String">[Path.GetDirectoryName(vConvertedFilePath)]</InArgument>
+                                                                  </Assign.Value>
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                </Assign>
+                                                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="713,94" sap2010:WorkflowViewState.IdRef="LogMessage_46" Level="Trace" Message="[String.Format(&quot;Se obtiene directorio de salida para el archivo de CGO_ABO de SAP {0}&quot;, vCgoDirectory)]" />
+                                                                <Assign sap2010:Annotation.AnnotationText="Se obtiene el nombre del archivo de CGO_ABO de SAP" DisplayName="Assign vCgoFilename" sap:VirtualizedContainerService.HintSize="713,105" sap2010:WorkflowViewState.IdRef="Assign_57">
+                                                                  <Assign.To>
+                                                                    <OutArgument x:TypeArguments="x:String">[vCgoFilename]</OutArgument>
+                                                                  </Assign.To>
+                                                                  <Assign.Value>
+                                                                    <InArgument x:TypeArguments="x:String">[vOutputConcilSapFileFormatUDC.Replace("{REGION}", InRegion).Replace("{FECHA}", InPreviousWorkDay.ToString("MMddyyyy"))]</InArgument>
+                                                                  </Assign.Value>
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                </Assign>
+                                                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="713,94" sap2010:WorkflowViewState.IdRef="LogMessage_47" Level="Trace" Message="[String.Format(&quot;Se obtiene el nombre del archivo de CGO_ABO de SAP {0}&quot;, vCgoFilename)]" />
+                                                                <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into Output Directory" sap:VirtualizedContainerService.HintSize="713,156" sap2010:WorkflowViewState.IdRef="TypeInto_20" SimulateType="True" Text="[vCgoDirectory]">
+                                                                  <ui:TypeInto.Target>
+                                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4f64e76f-fcbe-4fa5-8c88-5c4e6b308ebf" InformativeScreenshot="370bc74f262fc863e7949810296479bd" Selector="&lt;sap id='usr/ctxtDY_PATH' /&gt;">
+                                                                      <ui:Target.TimeoutMS>
+                                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                                      </ui:Target.TimeoutMS>
+                                                                      <ui:Target.WaitForReady>
+                                                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                      </ui:Target.WaitForReady>
+                                                                    </ui:Target>
+                                                                  </ui:TypeInto.Target>
+                                                                </ui:TypeInto>
+                                                                <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into Output Filename" sap:VirtualizedContainerService.HintSize="713,156" sap2010:WorkflowViewState.IdRef="TypeInto_21" SimulateType="True" Text="[vCgoFilename]">
+                                                                  <ui:TypeInto.Target>
+                                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="095cc82e-942e-4693-ac09-c293bdcdd64c" InformativeScreenshot="e66dbb3085b707e5f564a079f3659199" Selector="&lt;sap id='usr/ctxtDY_FILENAME' /&gt;">
+                                                                      <ui:Target.TimeoutMS>
+                                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                                      </ui:Target.TimeoutMS>
+                                                                      <ui:Target.WaitForReady>
+                                                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                      </ui:Target.WaitForReady>
+                                                                    </ui:Target>
+                                                                  </ui:TypeInto.Target>
+                                                                </ui:TypeInto>
+                                                                <ui:PathExists Resource="{x:Null}" sap2010:Annotation.AnnotationText="Se comprueba si el archivo de CGO_ABO existe o no" DisplayName="Path Exists vCgo" Exists="[vCgoFilePathExists]" sap:VirtualizedContainerService.HintSize="713,148" sap2010:WorkflowViewState.IdRef="PathExists_3" Path="[Path.Combine(vCgoDirectory, vCgoFilename)]" PathType="File">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                </ui:PathExists>
+                                                                <If sap2010:Annotation.AnnotationText="Si el archivo existe o no define la combinación de teclas a enviar para establecer la acción de guardado" Condition="[vCgoFilePathExists]" DisplayName="Cgo File exists?" sap:VirtualizedContainerService.HintSize="713,326" sap2010:WorkflowViewState.IdRef="If_16">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                  <If.Then>
+                                                                    <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SpecialKey="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="334,135" sap2010:WorkflowViewState.IdRef="SendHotkey_20" Key="s" KeyModifiers="Ctrl" SendWindowMessages="True">
+                                                                      <ui:SendHotkey.Target>
+                                                                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="5227c613-9b17-4c17-9a03-13c6631259f6">
+                                                                          <ui:Target.TimeoutMS>
+                                                                            <InArgument x:TypeArguments="x:Int32" />
+                                                                          </ui:Target.TimeoutMS>
+                                                                          <ui:Target.WaitForReady>
+                                                                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                          </ui:Target.WaitForReady>
+                                                                        </ui:Target>
+                                                                      </ui:SendHotkey.Target>
+                                                                    </ui:SendHotkey>
+                                                                  </If.Then>
+                                                                  <If.Else>
+                                                                    <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="334,135" sap2010:WorkflowViewState.IdRef="SendHotkey_21" Key="enter" KeyModifiers="None" SendWindowMessages="True" SpecialKey="True">
+                                                                      <ui:SendHotkey.Target>
+                                                                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="450b0818-349f-4abe-bdef-3a2c67586475">
+                                                                          <ui:Target.TimeoutMS>
+                                                                            <InArgument x:TypeArguments="x:Int32" />
+                                                                          </ui:Target.TimeoutMS>
+                                                                          <ui:Target.WaitForReady>
+                                                                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                          </ui:Target.WaitForReady>
+                                                                        </ui:Target>
+                                                                      </ui:SendHotkey.Target>
+                                                                    </ui:SendHotkey>
+                                                                  </If.Else>
+                                                                </If>
+                                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ExcelGenerateConciliation" sap:VirtualizedContainerService.HintSize="713,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_35" UnSafe="False" WorkflowFileName="States\SubProcess\Step3\Operations\ExcelGenerateConciliation.xaml">
+                                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                                                                    <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+                                                                    <InArgument x:TypeArguments="s:DateTime" x:Key="InWorkDate">[InWorkDate]</InArgument>
+                                                                    <InArgument x:TypeArguments="x:String" x:Key="InCgoFilePath">[Path.Combine(vCgoDirectory, vCgoFilename)]</InArgument>
+                                                                    <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+                                                                    <InArgument x:TypeArguments="x:String" x:Key="InSapUser">[vSapUser]</InArgument>
+                                                                    <InArgument x:TypeArguments="s:DateTime" x:Key="InPreviousWorkDay">[InPreviousWorkDay]</InArgument>
+                                                                    <OutArgument x:TypeArguments="s:DateTime" x:Key="OutJobCreationTime">[vJobCreationTime]</OutArgument>
+                                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                                </ui:InvokeWorkflowFile>
+                                                              </Sequence>
+                                                            </ActivityAction>
+                                                          </ui:WindowScope.Body>
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                        </ui:WindowScope>
+                                                      </Sequence>
+                                                    </If.Then>
+                                                    <If.Else>
+                                                      <Sequence DisplayName="Contab Extracto Error" sap:VirtualizedContainerService.HintSize="400,390" sap2010:WorkflowViewState.IdRef="Sequence_80">
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Ingresar traza de estado de cuenta (fallo)" DisplayName="UpdateExtractoStatus Failure" sap:VirtualizedContainerService.HintSize="338,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_36" UnSafe="False" WorkflowFileName="States\Utils\GetOrUpdateExtractoStatus.xaml">
+                                                          <ui:InvokeWorkflowFile.Arguments>
+                                                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                                                            <InArgument x:TypeArguments="s:DateTime" x:Key="InExtractoDate">[InPreviousWorkDay]</InArgument>
+                                                            <InArgument x:TypeArguments="x:Boolean" x:Key="InUploadSuccess">False</InArgument>
+                                                            <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage" />
+                                                            <OutArgument x:TypeArguments="x:Boolean" x:Key="OutRecordsFound" />
+                                                            <OutArgument x:TypeArguments="x:Boolean" x:Key="OutExistingRecordSuccess" />
+                                                            <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+                                                            <InArgument x:TypeArguments="x:Boolean" x:Key="InMustAdd">True</InArgument>
+                                                            <InArgument x:TypeArguments="x:String" x:Key="InBanco">[vBankName]</InArgument>
+                                                          </ui:InvokeWorkflowFile.Arguments>
+                                                          <sap:WorkflowViewStateService.ViewState>
+                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                            </scg:Dictionary>
+                                                          </sap:WorkflowViewStateService.ViewState>
+                                                        </ui:InvokeWorkflowFile>
+                                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="338,94" sap2010:WorkflowViewState.IdRef="LogMessage_48" Level="Error" Message="[OutErrorMessage]" />
+                                                      </Sequence>
+                                                    </If.Else>
+                                                  </If>
+                                                </Sequence>
+                                              </ActivityAction>
+                                            </ui:WindowScope.Body>
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                          </ui:WindowScope>
+                                        </Sequence>
+                                        <FlowStep.Next>
+                                          <FlowStep x:Name="__ReferenceID7">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <av:Point x:Key="ShapeLocation">40,1440</av:Point>
+                                                <av:Size x:Key="ShapeSize">200,153</av:Size>
+                                                <av:PointCollection x:Key="ConnectorLocation">140,1593 140,1623 320,1623 320,1639</av:PointCollection>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <Sequence sap2010:Annotation.AnnotationText="Se verifica si no existieron errores al enviar job para subir extracto, y esperar a que este finalice." DisplayName="Check Upload Job" sap:VirtualizedContainerService.HintSize="200,153" sap2010:WorkflowViewState.IdRef="Sequence_84">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <If Condition="[String.IsNullOrEmpty(OutErrorMessage)]" sap:VirtualizedContainerService.HintSize="521,527" sap2010:WorkflowViewState.IdRef="If_18">
+                                                <If.Then>
+                                                  <Sequence sap:VirtualizedContainerService.HintSize="376,379" sap2010:WorkflowViewState.IdRef="Sequence_83">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Ingresar traza de estado de cuenta (éxito)" DisplayName="UpdateExtractoStatus Success" sap:VirtualizedContainerService.HintSize="334,118" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_37" UnSafe="False" WorkflowFileName="States\Utils\GetOrUpdateExtractoStatus.xaml">
+                                                      <ui:InvokeWorkflowFile.Arguments>
+                                                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                                                        <InArgument x:TypeArguments="s:DateTime" x:Key="InExtractoDate">[InPreviousWorkDay]</InArgument>
+                                                        <InArgument x:TypeArguments="x:Boolean" x:Key="InUploadSuccess">True</InArgument>
+                                                        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage" />
+                                                        <OutArgument x:TypeArguments="x:Boolean" x:Key="OutRecordsFound" />
+                                                        <OutArgument x:TypeArguments="x:Boolean" x:Key="OutExistingRecordSuccess" />
+                                                        <InArgument x:TypeArguments="x:String" x:Key="InRegion">[InRegion]</InArgument>
+                                                        <InArgument x:TypeArguments="x:Boolean" x:Key="InMustAdd">True</InArgument>
+                                                        <InArgument x:TypeArguments="x:String" x:Key="InBanco">[vBankName]</InArgument>
+                                                      </ui:InvokeWorkflowFile.Arguments>
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                    </ui:InvokeWorkflowFile>
+                                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Se invoca workflow para obtener los resultados de job producto de la ejecución de la transacción FAGLL03" DisplayName="SapSM37" sap:VirtualizedContainerService.HintSize="334,129" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_38" UnSafe="False" WorkflowFileName="States/Utils/SapUtils/SapSM37.xaml">
+                                                      <ui:InvokeWorkflowFile.Arguments>
+                                                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InBanksPerRegionList" />
+                                                        <InArgument x:TypeArguments="scg:Dictionary(x:String, s:DateTime)" x:Key="InJobAddTimePerRegionList">[New Dictionary(Of String, DateTime) From { { InRegion, vJobCreationTime } }]</InArgument>
+                                                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InRPAConstants">[InRPAConstants]</InArgument>
+                                                        <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">[OutErrorMessage]</OutArgument>
+                                                        <InArgument x:TypeArguments="x:String" x:Key="InWorkDirectory">[InWorkDirectory]</InArgument>
+                                                        <InArgument x:TypeArguments="x:Boolean" x:Key="InGetJobResults">False</InArgument>
+                                                        <InArgument x:TypeArguments="x:String" x:Key="InUDCForTimeInterval">SAP_JOB_EXTRACTO_INTERVAL_MINUTES_BETWEEN_EXECUTION</InArgument>
+                                                        <InArgument x:TypeArguments="x:String" x:Key="InUDCForMaxRetryCount">SAP_JOB_EXTRACTO_RETRY_COUNT_ON_EXECUTION</InArgument>
+                                                      </ui:InvokeWorkflowFile.Arguments>
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                    </ui:InvokeWorkflowFile>
+                                                  </Sequence>
+                                                </If.Then>
+                                              </If>
+                                            </Sequence>
+                                            <FlowStep.Next>
+                                              <FlowStep x:Name="__ReferenceID0">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <av:Point x:Key="ShapeLocation">220,1639</av:Point>
+                                                    <av:Size x:Key="ShapeSize">200,52</av:Size>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:KillProcess AppliesTo="{x:Null}" Process="{x:Null}" ContinueOnError="True" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="200,52" sap2010:WorkflowViewState.IdRef="KillProcess_16" ProcessName="saplogon" />
+                                              </FlowStep>
+                                            </FlowStep.Next>
+                                          </FlowStep>
+                                        </FlowStep.Next>
+                                      </FlowStep>
+                                    </FlowDecision.True>
+                                    <FlowDecision.False>
+                                      <FlowStep x:Name="__ReferenceID6">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <av:Point x:Key="ShapeLocation">370,1267</av:Point>
+                                            <av:Size x:Key="ShapeSize">200,168</av:Size>
+                                            <av:PointCollection x:Key="ConnectorLocation">470,1435 470,1465 320,1465 320,1639</av:PointCollection>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Sequence sap2010:Annotation.AnnotationText="Si el largo de la ruta del extracto convertido excede los 128 caracteres, se retorna error y no se continúa con el proceso" DisplayName="Invalid File Path Length" sap:VirtualizedContainerService.HintSize="200,168" sap2010:WorkflowViewState.IdRef="Sequence_85">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <au:GetValueFromDictionary InIgnoreError="{x:Null}" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="GetValueFromDictionary_32" InDefaultValueOPTIONAL="LA RUTA ORIGEN DEL ARCHIVO DE ESTADO DE CUENTA PROCESADO POR EL CONVERTIDOR EXCEDE EL TAMAÑO MÁXIMO PERMITIDO DE 128 CARÁCTERES. RUTA ORIGEN: {0}." InDictionary="[InRPAConstants]" InParameterName="EMAIL_MESSAGE_FORMAT_MAX_LEN_PATH_CONVERTED_EXC" OutValue="[vEmailMsgFormatMaxLenPathConvExcUDC]" />
+                                          <Assign DisplayName="Assign OutErrorMessage" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Assign_58">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[String.Format(vEmailMsgFormatMaxLenPathConvExcUDC, vConvertedFilePath)]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="LogMessage_49" Level="Error" Message="[OutErrorMessage]" />
+                                        </Sequence>
+                                        <FlowStep.Next>
+                                          <x:Reference>__ReferenceID0</x:Reference>
+                                        </FlowStep.Next>
+                                      </FlowStep>
+                                    </FlowDecision.False>
+                                  </FlowDecision>
+                                </FlowStep.Next>
+                              </FlowStep>
+                            </FlowDecision.True>
+                            <FlowDecision.False>
+                              <FlowStep x:Name="__ReferenceID10">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <av:Point x:Key="ShapeLocation">400,1029</av:Point>
+                                    <av:Size x:Key="ShapeSize">200,52</av:Size>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:KillProcess AppliesTo="{x:Null}" Process="{x:Null}" ContinueOnError="True" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="200,52" sap2010:WorkflowViewState.IdRef="KillProcess_17" ProcessName="saplogon" />
+                              </FlowStep>
+                            </FlowDecision.False>
+                          </FlowDecision>
+                        </FlowStep.Next>
+                      </FlowStep>
+                    </FlowDecision.True>
+                    <FlowDecision.False>
+                      <FlowStep x:Name="__ReferenceID13">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">359,659</av:Point>
+                            <av:Size x:Key="ShapeSize">262,61</av:Size>
+                            <av:PointCollection x:Key="ConnectorLocation">490,719 490,759</av:PointCollection>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Error" sap:VirtualizedContainerService.HintSize="262,61" sap2010:WorkflowViewState.IdRef="Assign_59">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[OutErrorMessage]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[String.Format("No se puede generar el extracto bancario en la transacción ZMXFTRTR_0025 de SAP, porque ha ocurrido un inconveniente al tratar de ingresar en SAP: {0}", OutErrorMessage)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <FlowStep.Next>
+                          <FlowStep x:Name="__ReferenceID12">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <av:Point x:Key="ShapeLocation">390,759</av:Point>
+                                <av:Size x:Key="ShapeSize">200,52</av:Size>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:KillProcess AppliesTo="{x:Null}" Process="{x:Null}" ContinueOnError="True" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="200,52" sap2010:WorkflowViewState.IdRef="KillProcess_18" ProcessName="saplogon" />
+                          </FlowStep>
+                        </FlowStep.Next>
+                      </FlowStep>
+                    </FlowDecision.False>
+                  </FlowDecision>
+                </FlowStep.Next>
+              </FlowStep>
+            </FlowDecision.True>
+          </FlowDecision>
+        </FlowStep.Next>
+      </FlowStep>
+      <x:Reference>__ReferenceID1</x:Reference>
+      <x:Reference>__ReferenceID2</x:Reference>
+      <x:Reference>__ReferenceID3</x:Reference>
+      <x:Reference>__ReferenceID4</x:Reference>
+      <x:Reference>__ReferenceID5</x:Reference>
+      <x:Reference>__ReferenceID6</x:Reference>
+      <x:Reference>__ReferenceID7</x:Reference>
+      <x:Reference>__ReferenceID8</x:Reference>
+      <x:Reference>__ReferenceID9</x:Reference>
+      <x:Reference>__ReferenceID10</x:Reference>
+      <x:Reference>__ReferenceID0</x:Reference>
+      <x:Reference>__ReferenceID11</x:Reference>
+      <x:Reference>__ReferenceID12</x:Reference>
+      <x:Reference>__ReferenceID13</x:Reference>
+    </Flowchart>
+  </Sequence>
+</Activity>

@@ -1,0 +1,359 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="FilterApprovalByCACCollection" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:ad="clr-namespace:Apptividad_Core.DataTableFilter;assembly=Apptividad.Core" xmlns:au="clr-namespace:Apptividad_Core.Utils;assembly=Apptividad.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="InBitacoraRecoleccionCACInputFilePathList" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="InRPAConstants" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="OutErrorMessage" Type="OutArgument(x:String)" />
+    <x:Property Name="InHomologacionDataTable" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="OutHomologacionDataTableFilteredList" Type="OutArgument(scg:Dictionary(x:String, sd:DataTable))" />
+    <x:Property Name="OutBitacoreRecoleccionDataTableFilteredList" Type="OutArgument(scg:Dictionary(x:String, sd:DataTable))" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1299.33333333333,3967.33333333333</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>FilterApprovalByCACCollection_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="48">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>Apptividad_Core.DataTableFilter</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>Apptividad_Core.Utils</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="50">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Data.Entity</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>Apptividad.Core</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="1) Leer por región el contenido de la hoja de trabajo &quot;RPA Desc Días&quot; del archivo fuente de entrada de Bitácora Recolección de las CAC's&#xA;2) Filtrar el contenido de Homologacion_CAC_ETV por fecha de Bitácora Recolección de las CAC's por región" DisplayName="FilterApprovalByCACCollection" sap:VirtualizedContainerService.HintSize="1267.33333333333,3742.66666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="vIsListHasElements" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <au:ValidateListHasElements sap2010:Annotation.AnnotationText="Evaluar si se tiene el listado de archivos fuente de entrada de Bitácora Recolección de las CAC's por región" DisplayName="EvaluateBitacoraRecoleccionCACInputFilePathList" sap:VirtualizedContainerService.HintSize="1225.33333333333,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[InBitacoraRecoleccionCACInputFilePathList]" OutIsListHasElements="[vIsListHasElements]" />
+    <If Condition="[vIsListHasElements]" DisplayName="ValidateBitacoraRecoleccionCACInputFilePathList" sap:VirtualizedContainerService.HintSize="1225.33333333333,3543.33333333333" sap2010:WorkflowViewState.IdRef="If_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="845.333333333333,3379.33333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap2010:Annotation.AnnotationText="Se inicializa listado de DataTable&#xA;Key=Región&#xA;Value=DataTableByRegion" DisplayName="InitBitacoraConciliacionETVDataTableList" sap:VirtualizedContainerService.HintSize="803.333333333333,124" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[OutHomologacionDataTableFilteredList]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[New Dictionary(Of String, DataTable)]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="Se inicializa listado de DataTable&#xA;Key=Región&#xA;Value=DataTableByRegion" DisplayName="InitBitacoraConciliacionETVDataTableList" sap:VirtualizedContainerService.HintSize="803.333333333333,124" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[OutBitacoreRecoleccionDataTableFilteredList]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[New Dictionary(Of String, DataTable)]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Recorrer el listado de archivos fuente de entrada de Bitácora Recolección de las CAC's por región para obtener el contenido de RPA Desc Días y filtrar el contenido de Homologacion_CAC_ETV" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="803.333333333333,2959.33333333333" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[InBitacoraRecoleccionCACInputFilePathList]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="vBitacora" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="766.666666666667,2775.33333333333" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="sd:DataTable" Name="vDataTableFiltered" />
+                    <Variable x:TypeArguments="s:String[]" Default="[{ &quot;MM/dd/yyyy HH:mm:ss&quot;, &quot;MM/dd/yyyy HH:mm:ss tt&quot;, &quot;dd/MM/yyyy HH:mm:ss&quot;, &quot;dd/MM/yyyy HH:mm:ss tt&quot; }]" Name="DATE_FORMATS" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vBitacoraRecoleccionCACDataTable" />
+                    <Variable x:TypeArguments="x:String" Default="dd/MM/yyyy" Name="DATE_FORMAT_DEFAULT" />
+                    <Variable x:TypeArguments="sd:DataTable" Name="vDataTableDescuentoDias" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Obtener el contenido de la hoja de trabajo RPA Desc Días&#xA;&#xA;Filtro por Filas:&#xA;* Fecha (Columna D o Column3) Distinct Empty&#xA;&#xA;Filtro por Columnas:&#xA;* ETV (Columna B o Column1)&#xA;* CAC (Columna C o Column2)&#xA;* Fecha (Columna D o Column3)&#xA;* Importe (Columna E o Column4)&#xA;* Comprobante (Columna E o Column5)" DisplayName="GetDataTableFromExcel" sap:VirtualizedContainerService.HintSize="724.666666666667,282" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="States/Utils/DataTable/GetDataTableFromExcel.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:Boolean" x:Key="InAddHeaders">
+                        <Literal x:TypeArguments="x:Boolean" Value="True" />
+                      </InArgument>
+                      <InArgument x:TypeArguments="x:Int32" x:Key="InDeleteUnnecessaryRowsOPTIONAL" />
+                      <InArgument x:TypeArguments="x:String" x:Key="InExcelFilePath">
+                        <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="vBitacora.Value" />
+                      </InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InExcelFileTitle">
+                        <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="String.Format(&quot;BITÁCORA RECOLECCIÓN {0}&quot;, vBitacora.Key)" />
+                      </InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="InExcelSheetName">
+                        <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="InRPAConstants(&quot;BITACORA_RECOLECCION_SHEET_NAME&quot;)" />
+                      </InArgument>
+                      <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="InFilterOPTIONAL">
+                        <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:String)" ExpressionText="New Dictionary(Of String, String) From&#xA;{&#xA;&#x9;{ &quot;Fecha|Distinct&quot;, String.Empty }&#xA;}" />
+                      </InArgument>
+                      <InArgument x:TypeArguments="x:Boolean" x:Key="InKillExcelProcessWhenFinished">
+                        <mva:VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Convert.ToBoolean(InRPAConstants(&quot;KILL_PROCESS&quot;).ToString)" />
+                      </InArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="OutDataTableFiltered">
+                        <mva:VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="vBitacoraRecoleccionCACDataTable" />
+                      </OutArgument>
+                      <OutArgument x:TypeArguments="x:String" x:Key="OutErrorMessage">
+                        <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="OutErrorMessage" />
+                      </OutArgument>
+                      <InArgument x:TypeArguments="s:String[]" x:Key="InFilterHeadersOPTIONAL">
+                        <mva:VisualBasicValue x:TypeArguments="s:String[]" ExpressionText="{}{&quot;REGION&quot;,&quot;ETV&quot;, &quot;CAC&quot;, &quot;Fecha&quot; }" />
+                      </InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:InvokeWorkflowFile>
+                  <au:ValidateListHasElements DisplayName="EvaluateBitacoraRecoleccionCACDataTable" sap:VirtualizedContainerService.HintSize="724.666666666667,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[vBitacoraRecoleccionCACDataTable]" OutIsListHasElements="[vIsListHasElements]" />
+                  <If Condition="[vIsListHasElements]" DisplayName="ValidateBitacoraRecoleccionCACDataTable" sap:VirtualizedContainerService.HintSize="724.666666666667,905.333333333333" sap2010:WorkflowViewState.IdRef="If_6">
+                    <If.Then>
+                      <Sequence sap:VirtualizedContainerService.HintSize="478.666666666667,741.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:CommentOut DisplayName="// no requiere descontar miles" sap:VirtualizedContainerService.HintSize="436.666666666667,304.666666666667" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="242,226" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ad:FilterDataTableByLinQExpresion sap2010:Annotation.AnnotationText="Filtrar el contenido de Homologacion_CAC_ETV&#xA;Si en Homologacion se encuentra en Bitácora Recolección, entonces se quita del contenido" DisplayName="QueryByBinnacle" sap:VirtualizedContainerService.HintSize="200,134" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_3" InDataTable="[InHomologacionDataTable]" InLinQExpresion="[(From vHomologacion In InHomologacionDataTable.AsEnumerable Where vHomologacion(&quot;REGION&quot;).ToString.Trim.Equals(vBitacora.Key.Replace(&quot;R&quot;,&quot;&quot;)) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;ETV&quot;).ToString) And Not vHomologacion(&quot;ETV&quot;).ToString.Trim.Equals(&quot;N/A&quot;) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString) And Not vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString.Trim.Equals(&quot;N/A&quot;) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;FECHA&quot;).ToString) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;IMPORTE&quot;).ToString) And Not (From vBitacoraCac In vBitacoraRecoleccionCACDataTable.AsEnumerable Where Not String.IsNullOrWhiteSpace(vBitacoraCac(&quot;ETV&quot;).ToString) And Not String.IsNullOrWhiteSpace(vBitacoraCac(&quot;CAC&quot;).ToString) And Not String.IsNullOrWhiteSpace(vBitacoraCac(&quot;Fecha&quot;).ToString) And Not String.IsNullOrWhiteSpace(vBitacoraCac(&quot;Importe &quot;).ToString) And vHomologacion(&quot;ETV&quot;).ToString.Trim.Equals(vBitacoraCac(&quot;ETV&quot;).ToString.Trim) And vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString.Trim.ToUpper.Equals(vBitacoraCac(&quot;CAC&quot;).ToString.Trim.ToUpper) And vHomologacion(&quot;IMPORTE&quot;).ToString.Trim.Equals(vBitacoraCac(&quot;Importe &quot;).ToString.Trim)).FirstOrDefault IsNot Nothing).Distinct.ToArray]" OutDataTableFiltered="[vDataTableFiltered]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ad:FilterDataTableByLinQExpresion>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:CommentOut>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="436.666666666667,304.666666666667" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="242,226" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ad:FilterDataTableByLinQExpresion sap2010:Annotation.AnnotationText="Filtrar el contenido de Homologacion_CAC_ETV&#xA;Si en Homologacion se encuentra en Bitácora Recolección, entonces se quita del contenido" DisplayName="QueryByBinnacle" sap:VirtualizedContainerService.HintSize="200,134" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_6" InDataTable="[InHomologacionDataTable]" InLinQExpresion="[(From vHomologacion In InHomologacionDataTable.AsEnumerable Where vHomologacion(&quot;REGION&quot;).ToString.Trim.Equals(vBitacora.Key.Replace(&quot;R&quot;,&quot;&quot;)) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;ETV&quot;).ToString) And Not vHomologacion(&quot;ETV&quot;).ToString.Trim.Equals(&quot;N/A&quot;) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString) And Not vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString.Trim.Equals(&quot;N/A&quot;) And (From vBitacoraCac In vBitacoraRecoleccionCACDataTable.AsEnumerable Where Not String.IsNullOrWhiteSpace(vBitacoraCac(&quot;ETV&quot;).ToString) And Not String.IsNullOrWhiteSpace(vBitacoraCac(&quot;CAC&quot;).ToString) And vHomologacion(&quot;ETV&quot;).ToString.Trim.Equals(vBitacoraCac(&quot;ETV&quot;).ToString.Trim) And vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString.Trim.ToUpper.Equals(vBitacoraCac(&quot;CAC&quot;).ToString.Trim.ToUpper)).FirstOrDefault IsNot Nothing).ToArray]" OutDataTableFiltered="[vDataTableDescuentoDias]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ad:FilterDataTableByLinQExpresion>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                        </ui:CommentOut>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <ad:FilterDataTableByLinQExpresion sap2010:Annotation.AnnotationText="Filtrar el contenido de Homologacion_CAC_ETV sólo por región" DisplayName="QueryByRegion" sap:VirtualizedContainerService.HintSize="200,84" sap2010:WorkflowViewState.IdRef="FilterDataTableByLinQExpresion_5" InDataTable="[InHomologacionDataTable]" InLinQExpresion="[(From vHomologacion In InHomologacionDataTable.AsEnumerable Where vHomologacion(&quot;REGION&quot;).ToString.Equals(vBitacora.Key.Replace(&quot;R&quot;,&quot;&quot;)) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;ETV&quot;).ToString) And Not vHomologacion(&quot;ETV&quot;).ToString.Equals(&quot;N/A&quot;) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString) And Not vHomologacion(&quot;CAC HOMOLOGADO&quot;).ToString.Equals(&quot;N/A&quot;) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;FECHA&quot;).ToString) And Not String.IsNullOrWhiteSpace(vHomologacion(&quot;IMPORTE&quot;).ToString)).Distinct.ToArray]" OutDataTableFiltered="[vDataTableFiltered]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ad:FilterDataTableByLinQExpresion>
+                    </If.Else>
+                  </If>
+                  <au:ValidateListHasElements DisplayName="EvaluateDataTableFiltered" sap:VirtualizedContainerService.HintSize="724.666666666667,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_2" InObjectList="[vDataTableFiltered]" OutIsListHasElements="[vIsListHasElements]" />
+                  <If Condition="[vIsListHasElements]" DisplayName="ValidateDataTableFiltered" sap:VirtualizedContainerService.HintSize="724.666666666667,288" sap2010:WorkflowViewState.IdRef="If_7">
+                    <If.Else>
+                      <Assign sap2010:Annotation.AnnotationText="Si no se obtiene resultado del query, entonces devolver contenido de Homologacion_CAC_ETV sin filtros" DisplayName="WithoutFilter" sap:VirtualizedContainerService.HintSize="262,124" sap2010:WorkflowViewState.IdRef="Assign_1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="sd:DataTable">[vDataTableFiltered]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="sd:DataTable">[InHomologacionDataTable]</InArgument>
+                        </Assign.Value>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Assign>
+                    </If.Else>
+                  </If>
+                  <InvokeMethod sap2010:Annotation.AnnotationText="Se agrega el DataTable con el contenido filtrado&#xA;Key=Región&#xA;Value=DataTableByRegion" DisplayName="AddDataTableToList" sap:VirtualizedContainerService.HintSize="724.666666666667,216" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Add">
+                    <InvokeMethod.TargetObject>
+                      <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[OutHomologacionDataTableFilteredList]</InArgument>
+                    </InvokeMethod.TargetObject>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <InArgument x:TypeArguments="x:String">[vBitacora.Key]</InArgument>
+                    <InArgument x:TypeArguments="sd:DataTable">[vDataTableFiltered]</InArgument>
+                  </InvokeMethod>
+                  <Assign sap:VirtualizedContainerService.HintSize="724.666666666667,62" sap2010:WorkflowViewState.IdRef="Assign_3">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[vIsListHasElements]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <au:ValidateListHasElements DisplayName="EvaluateDataTableFiltered" sap:VirtualizedContainerService.HintSize="724.666666666667,22" sap2010:WorkflowViewState.IdRef="ValidateListHasElements_3" InObjectList="[vDataTableDescuentoDias]" OutIsListHasElements="[vIsListHasElements]" />
+                  <If Condition="[vIsListHasElements]" DisplayName="ValidateDataTableFiltered" sap:VirtualizedContainerService.HintSize="724.666666666667,288" sap2010:WorkflowViewState.IdRef="If_8">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Else>
+                      <Assign sap2010:Annotation.AnnotationText="Si no se obtiene resultado del query, entonces devolver contenido de Homologacion_CAC_ETV sin filtros" DisplayName="WithoutFilter" sap:VirtualizedContainerService.HintSize="262,124" sap2010:WorkflowViewState.IdRef="Assign_4">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="sd:DataTable">[vDataTableDescuentoDias]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="sd:DataTable">[new DataTable]</InArgument>
+                        </Assign.Value>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Assign>
+                    </If.Else>
+                  </If>
+                  <InvokeMethod sap2010:Annotation.AnnotationText="Se agrega el DataTable con el contenido filtrado&#xA;Key=Región&#xA;Value=DataTableByRegion" DisplayName="AddDataTableToList" sap:VirtualizedContainerService.HintSize="724.666666666667,216" sap2010:WorkflowViewState.IdRef="InvokeMethod_3" MethodName="Add">
+                    <InvokeMethod.TargetObject>
+                      <InArgument x:TypeArguments="scg:Dictionary(x:String, sd:DataTable)">[OutBitacoreRecoleccionDataTableFilteredList]</InArgument>
+                    </InvokeMethod.TargetObject>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <InArgument x:TypeArguments="x:String">
+                      <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="vBitacora.Key" />
+                    </InArgument>
+                    <InArgument x:TypeArguments="sd:DataTable">
+                      <mva:VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="vBitacoraRecoleccionCACDataTable" />
+                    </InArgument>
+                  </InvokeMethod>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ForEach>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,94.6666666666667" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[String.Format(&quot;NO SE OBTUVO EL LISTADO DE ARCHIVOS FUENTE DE ENTRADA DE BITÁCORA POR REGIÓN DE RECOLECCIÓN DE LAS CAC'S CON LAS FECHAS QUE NO FUERON VISITADOS POR LOS ETV'S &quot;&quot;{0}&quot;&quot;.{1}POR LO TANTO, NO SE VAN A DESCONTAR IMPORTES DE CAC'S POR ETV Y EL RPA PUEDE CONTINUAR SIN ÉSTOS INSUMOS.&quot;, InRPAConstants(&quot;INPUT_FORMAT_BITACORA_RECOLECCION&quot;), System.Environment.NewLine)]" />
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

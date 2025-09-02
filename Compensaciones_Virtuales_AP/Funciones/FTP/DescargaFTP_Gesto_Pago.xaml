@@ -1,0 +1,294 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="DescargaFTP_Gesto_Pago" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:p="http://schemas.uipath.com/workflow/activities/ftp" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_Password" Type="InArgument(x:String)" />
+    <x:Property Name="In_User" Type="InArgument(x:String)" />
+    <x:Property Name="In_IPServer" Type="InArgument(x:String)" />
+    <x:Property Name="In_Port" Type="InArgument(x:String)" />
+    <x:Property Name="In_Fecha_Ejecucion" Type="InArgument(s:DateTime)" />
+    <x:Property Name="Out_Business_Rule_Exception" Type="OutArgument(ui:BusinessRuleException)" />
+    <x:Property Name="In_Ruta_Log" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Temp_Descarga_Insumo" Type="InArgument(x:String)" />
+    <x:Property Name="In_Ruta_Ftp_Insumo" Type="InArgument(x:String)" />
+    <x:Property Name="In_Nombre_Insumo_FTP" Type="InArgument(x:String)" />
+    <x:Property Name="In_Estado" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:DescargaFTP_Gesto_Pago.In_Password>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_Password>
+  <this:DescargaFTP_Gesto_Pago.In_User>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_User>
+  <this:DescargaFTP_Gesto_Pago.In_IPServer>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_IPServer>
+  <this:DescargaFTP_Gesto_Pago.In_Port>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_Port>
+  <this:DescargaFTP_Gesto_Pago.In_Ruta_Log>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_Ruta_Log>
+  <this:DescargaFTP_Gesto_Pago.In_Ruta_Temp_Descarga_Insumo>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_Ruta_Temp_Descarga_Insumo>
+  <this:DescargaFTP_Gesto_Pago.In_Ruta_Ftp_Insumo>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_Ruta_Ftp_Insumo>
+  <this:DescargaFTP_Gesto_Pago.In_Estado>
+    <InArgument x:TypeArguments="x:String" />
+  </this:DescargaFTP_Gesto_Pago.In_Estado>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1192,833</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>DescargaFTP_Gesto_Pago_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.FTP</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.FTP.Enums</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.FTP.Activities</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.FTP</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Python.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="DescargaFTP_Gesto_Pago" sap:VirtualizedContainerService.HintSize="558,491" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="Val_Descarga" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign sap:VirtualizedContainerService.HintSize="496,61" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[Val_Descarga]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">0</InArgument>
+      </Assign.Value>
+    </Assign>
+    <p:WithFtpSession ClientCertificatePassword="{x:Null}" ClientCertificatePath="{x:Null}" ClientCertificateSecurePassword="{x:Null}" SecurePassword="{x:Null}" CertificatePasswordInputModeSwitch="Password" ContinueOnError="False" DisplayName="FTP Scope" sap:VirtualizedContainerService.HintSize="496,279" Host="[In_IPServer]" sap2010:WorkflowViewState.IdRef="WithFtpSession_1" Password="[In_Password]" PasswordInputModeSwitch="Password" Port="[cint(In_Port)]" UseSftp="True" Username="[In_User]">
+      <p:WithFtpSession.Body>
+        <ActivityAction x:TypeArguments="p:IFtpSession">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="p:IFtpSession" Name="FtpSession" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="462,192" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Descarga de insumo FTP" sap:VirtualizedContainerService.HintSize="400,81" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:Boolean" Name="Val_FileExists" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence DisplayName="Existe insumo Gestopago en FTP" sap:VirtualizedContainerService.HintSize="722,81" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <p:FileExists ContinueOnError="False" DisplayName="Validar si existe insumo en FTP" Exists="[Val_FileExists]" sap:VirtualizedContainerService.HintSize="362,90" sap2010:WorkflowViewState.IdRef="FileExists_1" RemotePath="[In_Ruta_Ftp_Insumo+In_Nombre_Insumo_FTP]" />
+                <If sap2010:Annotation.AnnotationText="Valida si existe el archivo sobre el FTP, si no existe modifica la variable In_Nombre_Insumo para buscarlo nuevamente con esas modificaciones sobre el nombre" Condition="[In_Nombre_Insumo_FTP.Contains(&quot;Reporte_complemento&quot;) AND Val_FileExists = False]" DisplayName="¿Existe el archivo con el primer nombre identificado?" sap:VirtualizedContainerService.HintSize="362,109" sap2010:WorkflowViewState.IdRef="If_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <Sequence DisplayName="Existe el archivo" sap:VirtualizedContainerService.HintSize="400,504" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="x:String" Name="Fecha_Insumo" />
+                        <Variable x:TypeArguments="x:String" Name="Fecha_Insumo_Ant" />
+                      </Sequence.Variables>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_6">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[Fecha_Insumo]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">["_"+In_fecha_ejecucion.Year.ToString+"_"+StrConv(In_fecha_ejecucion.ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es")).ToString,VbStrConv.ProperCase)+".csv"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_7">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[Fecha_Insumo_Ant]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">["_"+In_fecha_ejecucion.Year.ToString+"_"+StrConv(In_fecha_ejecucion.AddMonths(-1).ToString("MMMM", System.Globalization.CultureInfo.CreateSpecificCulture("es")).ToString,VbStrConv.ProperCase)+".csv"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap:VirtualizedContainerService.HintSize="338,61" sap2010:WorkflowViewState.IdRef="Assign_8">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[In_Nombre_Insumo_FTP]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[In_Nombre_Insumo_FTP.Replace(Fecha_Insumo, Fecha_Insumo_Ant)]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <p:FileExists ContinueOnError="False" DisplayName="Validar si existe insumo en FTP" Exists="[Val_FileExists]" sap:VirtualizedContainerService.HintSize="338,90" sap2010:WorkflowViewState.IdRef="FileExists_2" RemotePath="[In_Ruta_Ftp_Insumo+In_Nombre_Insumo_FTP]" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+              <If Condition="[Val_FileExists]" DisplayName="Si existe, se copia a la carpeta temporal" sap:VirtualizedContainerService.HintSize="722,296" sap2010:WorkflowViewState.IdRef="If_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <If.Then>
+                  <p:DownloadFiles ContinueOnError="False" Create="False" DisplayName="Descarga la información a carpeta temporal" sap:VirtualizedContainerService.HintSize="334,138" sap2010:WorkflowViewState.IdRef="DownloadFiles_1" LocalPath="[In_Ruta_Temp_Descarga_Insumo]" Overwrite="True" Recursive="False" RemotePath="[In_Ruta_Ftp_Insumo+In_Nombre_Insumo_FTP]" />
+                </If.Then>
+                <If.Else>
+                  <If Condition="[In_Nombre_Insumo_FTP.ToUpper.Contains(&quot;GESTOPAGO&quot;)]" DisplayName="Manda la excepción según el insumo inexistente " sap:VirtualizedContainerService.HintSize="343,52" sap2010:WorkflowViewState.IdRef="If_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Funciones\BusinessRuleException.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Funciones\BusinessRuleException.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="In_RutaLog">
+                            <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Log" />
+                          </InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="In_Mensaje_Excepción">
+                            <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;No se ha encontrado insumo Gestopago sobre el FTP con fecha del &quot;+In_Fecha_Ejecucion.ToString(&quot;dd/MM/yyyy&quot;)+&quot;. Por favor revise el FTP y reinicie la ejecución.&quot;" />
+                          </InArgument>
+                          <OutArgument x:TypeArguments="ui:BusinessRuleException" x:Key="Out_BusinessException">
+                            <mva:VisualBasicReference x:TypeArguments="ui:BusinessRuleException" ExpressionText="Out_Business_Rule_Exception" />
+                          </OutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="In_Estado">
+                            <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Estado" />
+                          </InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </If.Then>
+                    <If.Else>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Funciones\BusinessRuleException.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Funciones\BusinessRuleException.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="In_RutaLog">
+                            <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Ruta_Log" />
+                          </InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="In_Mensaje_Excepción">
+                            <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;No se ha encontrado insumo Complemento sobre el FTP para el mes de &quot;+In_Nombre_Insumo_FTP.Substring(In_Nombre_Insumo_FTP.LastIndexOf(&quot;_&quot;)+1).Replace(&quot;.csv&quot;,&quot;&quot;)+&quot;. Por favor revise el FTP y reinicie la ejecución.&quot;" />
+                          </InArgument>
+                          <OutArgument x:TypeArguments="ui:BusinessRuleException" x:Key="Out_BusinessException">
+                            <mva:VisualBasicReference x:TypeArguments="ui:BusinessRuleException" ExpressionText="Out_Business_Rule_Exception" />
+                          </OutArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="In_Estado">
+                            <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="In_Estado" />
+                          </InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </If.Else>
+                  </If>
+                </If.Else>
+              </If>
+            </Sequence>
+          </Sequence>
+        </ActivityAction>
+      </p:WithFtpSession.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </p:WithFtpSession>
+  </Sequence>
+</Activity>
